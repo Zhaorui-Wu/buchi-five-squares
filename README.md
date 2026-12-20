@@ -2,6 +2,10 @@
 
 **Zhaorui Wu · Research notes · 20 December 2026**
 
+**Manuscript:** [Read the paper (PDF)](paper/buchi.pdf) · [Download the LaTeX source and checks](paper/Buchi-v1-source.zip) · [Browse the source](paper/buchi.tex)
+
+The integrated manuscript presents the 22-slot proof of the bound $T_3(216)$. The appendix on Xiao's preprint is independent of the proof. To rebuild, run `pdflatex buchi.tex` three times from `paper/`. Run `python budget.py` for the numerical bounds and `python minors.py` for the appendix calculations (requires SymPy).
+
 These notes give an explicit upper bound for the size of a possible counterexample to the five-square problem over the integers. The bound is finite but far too large to search. **The notes do not prove that there are no counterexamples.**
 
 ## Statement

@@ -1,0 +1,1419 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\let\mathscr\mathcal
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,56,84}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={An Explicit Height Bound for Integer Buchi Quintuples},pdfauthor={Zhaorui Wu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{claim}[lemma]{Claim}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ai}{The mathematical proof presented in this paper was developed by OpenAI's GPT Astra models through a coordinated multi-agent research process, including the discovery of the proof strategy, mathematical derivations, intermediate lemmas, and explicit constant calculations. Additional AI agents independently reviewed the arguments. The human author defined the research objectives, provided strategic direction, determined which research avenues to prioritize, and coordinated the overall research process.}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small Zhaorui Wu\hfill Integer B\"uchi quintuples\qquad}
+\begin{document}
+\begin{center}
+{\small\scshape Number theory \quad / \quad Draft for review \quad / \quad v1}\par
+\vspace{12mm}
+{\LARGE\bfseries An Explicit Height Bound for\\[4pt] Integer B\"uchi Quintuples\par}
+\vspace{6mm}
+{\large Zhaorui Wu\par}
+\end{center}
+\thispagestyle{plain}
+\begin{abstract}
+We give an explicit bound for the absolute values of the square roots in a nonconsecutive sequence of five integer squares with constant second difference two. The bound is a tower of three twos with top argument 216. We use a dichotomy in the two coefficients of the quadratic that generates the squares. A short polynomial relation puts the point on a curve on the B\"uchi surface. The difficult genus-one case is treated by passing to a ramified cover and descending a small plane model to the rationals. In the absence of a short relation, a shifted congruence supplies a nonsingular Hankel matrix before the choice of a prime. A weighted intersection estimate then bounds the degree needed for the moment test in only one coordinate. The argument uses quantitative arithmetic inputs on curve heights and prime vanishing. It gives a finite range, not an exhaustive search or a proof that the range is empty. An independent appendix examines two matrix implications in Xiao's public version~3.
+\end{abstract}
+\section{Introduction}
+How many consecutive square values force a monic quadratic to be a square?
+Four do not suffice. The squares of $6,23,32,39$ have first differences
+$493,495,497$, yet they are not the squares of consecutive integers.
+The five-squares conjecture says that one further square value always
+forces the polynomial to be a square. Our aim is to bound the size of
+any exception at precisely this length.
+
+\paragraph{The logical question.}
+B\"uchi's original problem asks for \emph{some} finite length at which
+this rigidity holds over the integers. Its motivation comes from
+Hilbert's tenth problem: how far can one restrict the form of a system
+of Diophantine equations without recovering decidability?
+The reduction described by Lipshitz \cite{lip,ppv} explains why even
+systems of diagonal quadratic equations suffice if such a length exists.
+Indeed, for a fixed sufficient length $m$, introduce square variables
+$z_i^2$ and impose
+\[
+ z_i^2=y+2ix+i^2\qquad(0\le i<m).
+\]
+Rigidity forces $y=x^2$ by comparison of coefficients, and conversely
+$z_i=x+i$ works when $y=x^2$. Thus one can express squaring with
+addition and a predicate for squares. The identity
+$2xy=(x+y)^2-x^2-y^2$ then expresses multiplication. To pass to
+diagonal equations, represent each integer variable as a difference
+of two sums of four squares and each square by a single square.
+The reduction needs a fixed length, not a small one.
+\vfill
+{\footnotesize\noindent\rule{.24\linewidth}{.4pt}\par\smallskip\noindent\textbf{AI contribution disclosure.} \ai\par}
+\clearpage
+
+\paragraph{Length and height.}
+An integer B\"uchi sequence is a list of integer roots $Y_i$ whose
+squares have constant second difference two. Summing twice gives
+\[
+ Y_i^2=f(i),\qquad f(X)=X^2+SX+T,\quad
+ T=Y_0^2,\quad S=Y_1^2-Y_0^2-1.
+\]
+The sequence is trivial if $f(X)=(X+v)^2$ for some $v\in\Z$.
+The original question allows one to increase the number of tests
+$f(0),\ldots,f(m-1)$. The five-squares conjecture fixes $m=5$
+and asks that there be no exceptions. Even a sharp result at six
+would say nothing about a nontrivial quintuple for which $f(5)$
+is not a square. We keep all five tests fixed and bound the height
+$\max_i|Y_i|$ instead.
+
+\paragraph{Earlier work.}
+Vojta \cite{vojta} related the consecutive problem at eight or more
+inputs to the geometry of surfaces and deduced a conditional answer
+to the length question from Bombieri--Lang non-density. Pasten
+\cite[Theorems 2.7 and 7.9]{pasten} treated the geometry and conditional
+finiteness at eight distinct inputs without the consecutiveness
+assumption. Ryan \cite{ryan} proved that on the consecutive seven-input
+surface the only integral curves of geometric genus at most one are
+the sign lines. Under the effective Vojta inequality specified there,
+Ryan also obtained computable sufficient lengths over number fields
+of bounded degree. A statement about curves on the seven-input
+surface is not a height bound on the five-input surface: forgetting
+the last two roots need not cover its integer points.
+
+Xiao \cite{xiao} addresses the stronger, five-input assertion directly.
+Appendix~\ref{xia} examines two steps in the public third version,
+distinguishing the cofactor argument from the issue noted by Ryan.
+We do not use Xiao's argument or the alternative proof reported
+in \cite{xiaomo}. In particular, the bound below is independent of
+how those questions are resolved.
+
+\paragraph{Arithmetic inputs.}
+We use the explicit plane-curve height and rational $abc$ theorems of
+Alp\"oge, Anonymous and Claude \cite{aac11}, together with specific
+polynomial and elimination results from their Project~06 \cite{aac6}.
+The distinction matters: our proof uses the prime criterion and its
+quantitative constants, not a qualitative appeal to a conjectural
+exceptional set. Section~\ref{inputs} identifies the source statements
+and the scope of the published kernel checks. The reduction from
+five squares to those statements is a paper proof.
+
+\subsection{Main result}
+Write $T_0(t)=t$ and $T_{j+1}(t)=2^{T_j(t)}$. A window is consecutive if its squares are $(v+i)^2$ for a single $v\in\Z$, $0\le i\le4$. This definition allows any signs on the roots.
+\begin{theorem}\label{thm}
+Suppose $Y_0,\ldots,Y_4\in\Z$ satisfy
+\[
+Y_{i+2}^2-2Y_{i+1}^2+Y_i^2=2\qquad(0\le i\le2).
+\]
+If the window is not consecutive, then
+\[
+\boxed{\displaystyle H=\max_{0\le i\le4}|Y_i|<T_3(216)=2^{2^{2^{216}}}.}
+\]
+\end{theorem}
+No distinctness, positivity, monotonicity or extension hypothesis is imposed. The theorem concerns integer roots, not rational ones.
+
+\clearpage
+\subsection*{Consequences at fixed and variable length}
+\begin{corollary}[Effective finiteness]
+The set of nontrivial integer B\"uchi quintuples is effectively finite.
+\end{corollary}
+\begin{proof}
+Put $U=T_3(216)$. Enumerate the integers $Y_0,Y_1$ with
+$|Y_0|,|Y_1|<U$. They determine $f$ uniquely. Discard $f$ if
+$S^2=4T$ (then $S$ is even and $f$ is a square). Test whether
+$f(2),f(3),f(4)$ are nonnegative perfect squares smaller than $U^2$,
+and list all choices of their integer roots when they are. Every
+output is nontrivial, and Theorem~\ref{thm} ensures that none is missed.
+\end{proof}
+
+\begin{corollary}[An effective B\"uchi length bound]
+Every integer B\"uchi sequence of length at least
+$M=2T_3(216)+1$ is trivial.
+\end{corollary}
+\begin{proof}
+Again write $U=T_3(216)$. If any five consecutive terms are trivial,
+then $f$ agrees with a translated square at five arguments and hence
+is that square identically. Otherwise every term belongs to a
+nontrivial five-term window, so $|Y_i|<U$ throughout. But
+\[
+ Y_0^2+Y_{2U}^2=2Y_U^2+2U^2\ge 2U^2,
+\]
+contradicting the strict bounds at the two endpoints.
+\end{proof}
+The second corollary connects the height bound to the logical
+question; it is not an attempt to optimize the length. The first
+gives a terminating search, not a feasible one. In particular,
+neither corollary asserts that the exceptional set at length five
+is empty.
+\clearpage
+\tableofcontents
+\subsection*{Strategy}
+The equations determine $Y_i^2=T+iS+i^2$, where $T=Y_0^2$ and $S=Y_1^2-Y_0^2-1$. Convexity places a maximum at an endpoint. Reverse the window if necessary and take absolute values so that $Y_4=H$. Put $h=\log H$ with natural logarithms. Throughout the proof assume a nonconsecutive window with $H\ge T_3(216)$.
+
+A height bound must control points \emph{on} exceptional curves. We first exclude every relation in $T,S$ of a specified small degree and coefficient height. The input to the subsequent prime argument is precisely this exclusion, not a height bound for windows with a larger tower argument. A shift in $T$ then allows us to test factors of bounded $S$-degree without restricting their total degree to that same small bound. This distinction is what makes the weighted intersection calculation useful.
+
+We choose the arithmetic data once. At a single prime the first null space supplies ordinary relations through a flow on the five square equations. A putative common factor must lift over its generic point. Counting the distinct values in the second coordinate bounds its degree. The second null space removes that factor using a moment row. The last null space gives a polynomial which must vanish but has nonzero evaluation. Appendix~\ref{xia} is logically independent of this argument.
+\clearpage
+\subsection{Arithmetic dependencies and verification boundary}\label{inputs}
+The table separates the two exported statements from the intermediate
+results used inside Project~06. The file names and declarations are
+links to the source at the following commit of
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude}{\texttt{AndrewVSutherland/alpoge-anon-claude}}:
+\begin{center}\small\texttt{91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14}.\end{center}
+\newcommand{\aacbase}{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects}
+\newcommand{\elevenfile}[2]{\href{\aacbase/11-abc-roth-subspace-class-groups/src/Statements/#1.lean}{\texttt{#2}}}
+\newcommand{\sixfile}[2]{\href{\aacbase/06-vojta/src/P/AbcPolynomialMethod/#1.lean}{\texttt{#2}}}
+\newcommand{\elimfile}[2]{\sixfile{DerivativeIdealElimination/#1}{#2}}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{.425\linewidth}@{\hspace{.03\linewidth}}p{.545\linewidth}@{}}
+\hline
+\textbf{Input and source declaration} & \textbf{Use and parameter choices in this paper}\\
+\hline
+Plane curves, Project 11\par
+\elevenfile{MordellPlaneCurves}{MordellPlaneCurves.Statement}
+& Sections 2--4, \eqref{mordell}, over $\Q$. Use $(b,\eta)=(B,\cL-1)$ in Section 2, $(B,B^{49}\cL)$ in Section 3 and $(1600B,B^{250}\lambda)$ for the descended model in Section 4.\\
+Rational $abc$, Project 11\par
+\elevenfile{AbcInequalityRationals}{AbcInequalityRationals.}\par\texttt{Statement}
+& Section 3.2. Divide $x^3-y^2=m_0$ by the common gcd and reorder the terms. Use $n=10$, $\varepsilon=1/11$, exponent $12/11$ and $K=T_3(210)$.\\
+Prime vanishing, Project 06\par
+\sixfile{AbcOverRationals/RationalAbcTheorem}{cardConditionArithmetic\_2}
+& Sections 5.3--5.5 and 11.3. Take $s=3$, $n=22$, $a'=71+4D$, $k=R^{100}/c$, $J=16M_1h$; use $J_0=Q=F(a',s,n,k)$.\\
+Slot removal, Project 06\par
+\elimfile{FactorialConditionMonicCondition}{PrimeIsAlgClosedCondition\_5}
+& Section 8, used in Section 9. Remove 42 slots with $(\gamma,\delta,e)=(4A,A/2^{40},2^{43})$. The complement size before the last removal is 41.\\
+Supported power, Project 06\par
+\elimfile{FactorialConditionMonicCondition}{PrimeInfiniteCondition\_4}
+& Section 8. Now $d=42$ and $(\gamma,\delta,e)=(4A,A/2^{15},2^{18})$. This step uses a new value of $\delta$.\\
+Contraction, Project 06\par
+\elimfile{ArithmeticCondition}{PrimeIsAlgClosedCondition\_6}
+& Section 8. There are $3n=66$ scalar variables before dehomogenization, giving the factor $3n+2=68$.\\
+\hline
+\end{tabular}
+\end{center}
+\paragraph{Project 11.}
+The directory \texttt{projects/11-abc-roth-subspace-class-groups/} contains
+the targets under \texttt{src/Statements/}. The corresponding
+\texttt{Proved.lean} files supply the proofs:
+\begin{quote}\small
+\elevenfile{MordellPlaneCurvesProved}{MordellPlaneCurvesProof.theoremProved}\\
+\elevenfile{AbcInequalityRationalsProved}{AbcInequalityRationalsProof.theoremProved}
+\end{quote}
+The
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/projects/11-abc-roth-subspace-class-groups/}{readable-edition report}
+identifies tree \texttt{c59dd96eff422c720546b70d35812fba382bbbe2}.
+See also the \href{https://math.mit.edu/~drew/alpoge-anon-claude/release/project-11/index.html}{release report}
+for the independent statement comparisons and kernel replays.
+
+\paragraph{Project 06.}
+Use the base path \texttt{projects/06-vojta/src/P/AbcPolynomialMethod/}.
+The prime criterion belongs to the namespace \texttt{Arithmetic.AbcPolynomialMethod}
+in \sixfile{AbcOverRationals/RationalAbcTheorem}{AbcOverRationals/RationalAbcTheorem.lean}.
+The three support
+conditions are types, not independent proof certificates. In
+\texttt{DerivativeIdealElimination/}, specialize
+\elimfile{FactorialConditionMonicCondition}{FactorialConditionMonicCondition.lean}
+(\texttt{detRem}, lines 98--108) as in \elimfile{Elim}{Elim.lean}, lines 34--39.
+The local term \texttt{hp} supplies the supported power, the second
+argument of \texttt{evalGt} supplies removal, and
+\texttt{traceEqSum (red dep inlEqMvPolynomial)} supplies contraction
+(type in \elimfile{ArithmeticCondition}{ArithmeticCondition.lean}, lines 83--87).
+For the vertical application in Section~9.3 the length is instead $21$.
+After dividing the weights by $p$, the top weight is $P/p$.
+Use $(\gamma,\delta,e')=(100R,1,100R+1)$: twenty removals
+and one supported power cost $41$ units. Contraction uses
+$21+2=23$, rounded up to $24$.
+The \href{https://math.mit.edu/~drew/alpoge-anon-claude/projects/06-vojta/}{verification report}
+identifies tree \texttt{8f75ef2b2a963aa16e3e219455b499b09801ba9b}.
+Its checks concern the published targets, not separate replays of our
+specializations. Neither report certifies Theorem~\ref{thm}.
+
+
+
+\clearpage
+\section{The short-relation alternative}\label{short}
+Set
+\[
+\begin{aligned}
+ M&=1500817361548655254536905144482021033383991463864258455627,\\
+ B_s&=2^{194},\quad B=256 M,\quad
+ K_0=252\lceil\log_2 B\rceil+2\cdot10^9\lceil\log_2(24000B)\rceil,\\
+ C_0&=12+4\cdot194+K_0=426000050684,\quad c=2^{-C_0}.
+\end{aligned}
+\]
+\begin{proposition}\label{shortprop}
+There is no nonzero $P\in\Z[T,S]$ of total degree at most $8M$ vanishing at our point with log maximum coefficient at most $B_s^4(1+4ch)$.
+\end{proposition}
+The argument occupies the next three sections. The small coefficient of $h$ matters: none of the curve estimates will be used merely as a finiteness theorem. We use the four strict lower bounds on $\log_2 h$ given by
+\[
+\begin{gathered}
+ K_0+\max(3\lceil\log_2(16M)\rceil,4\cdot194+3)+14,\\
+ 4\cdot10^{16}\lceil\log_2(24000 B)\rceil+10,\\
+ (4\cdot10^{16}+10)\lceil\log_2(15B)\rceil,\\
+ 2^{210}+\lceil\log_2(24 B)\rceil+10 .
+\end{gathered}
+\]
+Indeed $\log_2 h\ge 2^{216}+\log_2(\log 2)>2^{216}-1$. Also $32B_s^4c\,2^{K_0}=1/128$. For later use put $R=2^{2048}$ and $k=R^{100}/c$, so $ch>R^{200}$.
+\subsection{Projection with controlled height}
+Assume such a relation exists. Through the projection and eliminant estimates, let $R'=8M$, $B'=B_s^4(1+4ch)$ and $m=2R'$. Write $D'=16m=B$. We distinguish the degree ceiling $B$ from the degree of an actual plane component.
+Replace the roots by their absolute values. Write $X=Y_0$ and $Y=Y_1$. For a relation $P$ in Proposition~\ref{shortprop}, form
+\[
+ A(X,Y)=P(X^2,Y^2-X^2-1).
+\]
+The substitution is injective. First make an invertible affine change of the two variables, then substitute their squares. With $m=2R'$ one has
+\[
+ \deg A\le m,\qquad
+ \log\|A\|_1\le B'+2\log(R'+1)+R'\log 3\le B'+3m,
+\]
+where $\|\cdot\|_1$ is the sum of absolute coefficients.
+
+Use the degree-eight surface defined by the window equations in projective coordinates $[w:Y_0:\cdots:Y_4]$, given by the three second differences of the squares equal to $2w^2$. On $w=1$ the map to $(X,Y)$ is finite and dominant, with the other three roots satisfying
+\[
+ Y_i^2=f_i=(1-i)X^2+iY^2+i(i-1),\qquad i=2,3,4.
+\]
+The equations are monic in the three other roots, so the preimage of $A=0$ has curve components, and $A$ does not vanish identically on the surface. Choose a reduced irreducible curve over $\mathbb Q$ through our point in this section and denote its projective closure by $C$. Its degree $d$ is at most $8m$ by B'ézout. It cannot be a signed consecutive line since its given point is nonconsecutive.
+
+At least one of $X,Y$ is nonconstant on $C$. Call it $x$, and call the other $y$, exchanging arguments of $A,f_i$ as needed. Put
+\[
+ U=8(8m)^2+10,\qquad C_*=U^4,\qquad Z=\sum_{i=0}^4 t^i Y_i.
+\]
+Choose an integer $1\le t\le U$ such that $x,Z$ generate $\mathbb Q(C)$, $Z$ has the largest pole order among the five roots at every boundary branch, and the two limiting slopes $Z/x$ are distinct in the case of a rational curve with two rational boundary points and distinct images. Here all roots are viewed as functions $Y_i/w$.
+
+For existence, $\mathbb Q(C)$ is a separable extension of $\mathbb Q(x)$ of degree at most $d$ by hyperplane intersection. Each pair of distinct embeddings excludes at most four values of $t$ since the five functions generate the field. There are at most $d$ geometric boundary branches by the degree of the hyperplane section on the normalization, and each excludes at most four values by the leading Laurent coefficient. At a rational boundary image the five homogeneous coordinates have squares in arithmetic progression. The four rational squares theorem forces the progression to be constant, so the image is a sign vector up to scale. Thus $x$ has maximal pole at both such branches, and distinct images give different normalized sign vectors. Equality of slopes excludes at most four more values. In total $4(\binom d2+d+1)<U$. At the integer point we have $Z\ge H$ since all roots are nonnegative.
+
+\subsection{Coefficient estimate}
+
+Let $V(x,y,Z)$ be the product of the eight expressions
+\[
+ Z-X-tY-\sum_{i=2}^4 t^i\epsilon_i\sqrt{f_i}
+\]
+over the independent signs, reducing even powers by the equations. This is monic in $Z$ and has total degree at most eight. Each $f_i$ has coefficient sum at most 19, so charging each radical a factor 5 gives $\|V\|_1\le(1+17 C_*)^8$. The eliminant $J=\operatorname{Res}_y(A,V)$ is nonzero, since over $\mathbb Q(x)$ the roots of $A$ are algebraic and $V$ remains monic in the independent variable $Z$. The polynomial $A$ depends on $y$ because $x$ is nonconstant on $C$.
+
+In the Sylvester matrix there are at most eight rows from $A$ and at most $m$ from $V$. In particular, putting $D'=16m$,
+\[
+ \deg J\le D',\qquad
+ \|J\|_1\le W=(m+8)!\exp(8B'+24m)(1+17 C_*)^{8m}. \tag{P}
+\]
+The coefficient of $B'$ in $\log W$ is independent of $m$. The primitive irreducible equation $F(x,Z)$ of the projected curve divides $J$ over the integers by Gauss's lemma. The substitution $(x,Z)=(v,v^{D'+1})$ preserves its individual coefficients. The univariate degree is at most $(D'+1)^2$, the Mahler measure is at most $W$ by multiplicativit\allowbreak{}y and the specialized complementary factor having measure at least one, and the binomial coefficient bound gives
+\[
+ \log\max|\operatorname{coeff} F|\le L=(D'+1)^2\log2+\log W.
+\]
+Here and below the maximum concerns all coefficients of $F$. For $m\ge2^{21}$,
+\[
+ U\le513m^2,\quad \log(1+17 C_*)\le40\log m,\quad
+ \log((m+8)!)\le4m\log m,\quad (D'+1)^2\log2\le201m^2 .
+\]
+These inequalities in (P) give $L+1\le m^3+8B'$, using $\log m\le m$ and $201m^2+324m^2+24m+1\le m^3$.
+Consequently the plane model has coefficient parameter
+\[
+ 1+\log\|F\|_\infty\le\cL=(16M)^3+8B_s^4+32B_s^4ch .
+\]
+\subsection{Singular points and boundary orbits}
+The projection $[w:x:Z]$ can also separate all distinct boundary images with $x\ne0$. In homogeneous coordinates the squares at infinity are in arithmetic progression, so at most one coordinate vanishes there. For a single Galois orbit choose $x=Y_0$ or $Y_1$ nonzero throughout it. For two chosen orbits choose $x$ nonzero on at least one; its pole makes it nonconstant. The condition $Z\ne0$ at every image prevents base points. For each pair where $x\ne0$ equality of $Z/x$ excludes at most four parameters. Counting these along with the embeddings and boundary points costs at most $4(2\binom d2+d)<U$.
+
+The projection is finite birational. If the source is geometrically reducible, distinct conjugate components in the image meet at our rational point. This is a singular point, as is any point with multiple branches. At a singular point $\operatorname{Res}_x(F,F_x)$ vanishes at $Z$. This is a nonzero polynomial by irreducibility in characteristic zero and nonconstancy of $Z$. The Sylvester matrix has size at most $2B$, with entry coefficient sums at most $B(B+1)e^{\cL}$. The elementary root bound gives $h\le B^{10}(\cL+1)$. Otherwise the point is smooth and lifts uniquely to the normalization.
+
+For geometric genus at least two we use the following result of \cite{aac11}: for an absolutely irreducible plane polynomial over $\Q$ of degree at most $b$ whose geometric function field has genus at least two, a rational affine zero satisfies
+\begin{equation}\label{mordell}
+\max(h_{\rm abs}(x),h_{\rm abs}(y))\le (15b)^{2\cdot10^9}(1+\eta)+(15b)^{4\cdot10^{16}},
+\end{equation}
+where $\eta$ bounds the absolute logarithmic heights of its individual coefficients. Here the distinguished first function is transcendental and the two coordinates generate the field. Take $b=B$ and $\eta=\cL-1$.
+
+Two boundary orbits yield two disjoint projected orbits, even if one collapses to $[0:1]$ in the two coordinates at infinity. Thus the top form has two coprime rational factors. Among the directions $(1,r)$, $0\le r\le 2B+1$, some consecutive pair avoids its zeros. Use these columns for an integral unimodular change of variables. Both partial degrees now equal the total degree; the log coefficient bound increases by at most $2B\log(4B+4)$ and the new maximum is at least $H/(4B+4)$. The quantitative Runge bound \cite[Theorem 3]{hab} gives $h\le B^{10}(\cL+1)$. We next show that a single remaining orbit has at least three points.
+
+
+
+\subsection{One or two points at infinity}\label{boundary}
+Use centered indices $-2,\dots,2$ for this paragraph. Write $\mathscr X$ for the projective surface and $D_\infty$ for its hyperplane section $w=0$. There $x_j^2=A+jB_0$. At most one coordinate vanishes, so the Jacobian of the three independent relations has rank three. The complete intersection is connected and hence geometrically integral. Its rational points are the sign points by the four rational squares theorem.
+
+The 32 lines $L_s:x_j=s_j(v+jw)$, $s\in\{\pm1\}^5$, meet $D_\infty$ at $P_s=P_{-s}$. By \cite[Proposition 4.2]{alt}, write the rational curve class of our component as $[C]=\sum_s a_s[L_s]$ in the rational Picard group, clearing denominators when restricting divisors. Set $d=\sum a_s$ and $h_s=C\cdot L_s\ge0$. The diagonal of the intersection matrix is $-2$ by adjunction; direct substitution gives off-diagonal entry one at Hamming distances one and five, zero otherwise. On the character $\chi_I(s)=\prod_{i\in I}s_i$ its eigenvalue is $3-2|I|+(-1)^{|I|}$. Hence
+\[
+ \sum h_s=4d,\quad \sum h_s\chi_I(s)=
+ \begin{cases}0&|I|=2,\\ -4\sum a_s\chi_I(s)&|I|=4.\end{cases}
+\]
+A singleton must be a rational point $P_u$. For $I=\{-2,-1,0,2\}$ put $\lambda=B_0/A$ and $Y=\prod_{j\in I}x_j/x_0^4$. The functions $(4\lambda,4Y)$ give a morphism to $y^2=x^3-4x^2-4x+16$ by properness. Reflection gives a second morphism for $J=-I$. Both send $P_s$ to the corresponding character times $P=(0,4)$. This point has infinite order: $x(3P)=480/289$ and on the integral short model with $X=9x-12$, $Y'=27y$, the abscissa of $3P$ is nonintegral, so Nagell--Lutz applies.
+Push $dP_u\sim\sum a_sP_s$ forward under both maps. Each character is constant on the positive support of $h_s$ by equality in the triangle inequality. Their product is a character of weight two, contradicting the zero sum above.
+
+For a conjugate pair use indices $0,\ldots,4$. By \cite[Corollary 2.2 and Lemmas 3.1, 3.2, 6.1]{gx}, after scaling and possible reversal the coordinates except $x_3$ are rational and $x_3$ is a rational multiple of the quadratic generator in square-root form. Here $x_4\ne0$, since otherwise $x_0^2=2x_2^2$ forces both zero. At the two conjugates the map
+\[
+ (6x_0^2/x_4^2,24x_0x_1x_2/x_4^3)\ \in\ \{kT:k\text{ odd}\},
+ \quad T=(6,24),\qquad y^2=x(x+2)(x+6)
+\]
+has the same value, with $T$ of infinite order. At a sign point its value is $s_0s_1s_2s_4T$. Pushing the intersection divisor forward gives $dk=\sum_s a_s s_0s_1s_2s_4$. Its absolute value is at most $d$, so $k=\pm1$ and $x_0^2=x_4^2$. The progression is constant, contrary to a quadratic orbit.
+
+
+\section{The rational normalization}
+Use the projection above with $V=8M$, $d=32V=B$ and $L=\cL$. The projected curve $F(X,Z)=0$ is geometrically integral of total degree $\le d=32V$, smooth at the rational point under consideration, with $Z\ge H$ and primitive coefficients of log size at most $L-1$, where $L=(2V)^3+8B_{s}^{4}(1+4ch)$, $h=\operatorname{log}$ $H$. Choose $X=Y_0$ or $Y_1$ nonzero at the sole remaining orbit of boundary images. The birational basepoint-free projection separates every distinct image there, so we still have $\ge 3$ distinct geometric projective infinity points, each with residue degree $\ge 3$. An affine integer pair gives a rational point on the normalization even if some other points of the image are singular.
+
+Suppose the genus is zero. Poulakis \cite{poul}, Theorem 2.3, applies since the homogenization has a nonsingular rational point. Apply it first with the actual degree, which is at least three by intersection with the line at infinity. Enlarge this degree to $d$ only in the upper bounds. It supplies over $Q$ the inverse birational parametrization by four polynomials, individual degrees $<30d^{3}$ and projective log heights $\le 3\cdot 10^7$ $d^{31}(\operatorname{log}$ $9+(5d+4)\operatorname{log}$ $d+L)$. Here as elsewhere our coarse $d$ is $\ge 2^{20}$, irrespective of the actual component degree. Replace each by a primitive integer polynomial, and separately clear common factors in each fraction. The factor bound $\operatorname{log}||g||\infty \le \operatorname{log}||p||\infty +\operatorname{deg}(p)\operatorname{log}2+\operatorname{log}(1+\operatorname{deg}$ $p)$, from multiplicativity of Mahler measure, bounds the surviving primitive $p_i$ by $d^{37}$ $L$. This change might have lost different rational scalars in the four coefficients: write $X=c_{1}$ $p_{1}/p_{2}$ and $Z=c_{2}$ $p_{3}/p_{4}$. They cannot simply be ignored.
+
+The implicit primitive equation $K(U,V)$ of ($p_{1}/p_{2},p_{3}/p_{4})$ divides the nonzero resultant $\operatorname{Res}_t(U$ $p_{2}-p_{1},V$ $p_{4}-p_{3})$. The two primitive pairs have no common zero; the independent variables $U,V$ give no generic common solution. Entries have degree in $U$ or $V$ $\le 1$, determinant size $\le 60d^{3}$, so its log coefficient sum is $\le d^{42}$ $L$. For factors substitute $U=T$, $V=T^{(60d^{3}+1)}$, injectively on individual exponents for each factor. The resulting integer factors have nonnegative log Mahler measure and degree $\le (60d^{3}+1)^2$; hence $\operatorname{log}||K||\infty \le d^{43}$ $L$. The change of coordinates yields $K(U,V)$ proportional to $F(c_{1}$ $U,c_{2}$ $V)$. The differences of exponent vectors of $F$ span $Q^{2}$: otherwise its Laurent part would factor through one primitive monomial; geometric irreducibility makes it a binomial on the torus (neither axis can be the whole image). Its two functions would then be monomials in one parameter, with poles only at zero/infinity. That cannot have $\ge 3$ distinct infinity images. Comparing two coefficient ratios with independent exponent differences, each $\le d$ in absolute value, therefore bounds $h(c_{1}),h(c_{2})\le 4d(L+\operatorname{log}||K||\infty )\le d^{45}$ $L$: invert the $2\times 2$ integer system by its adjugate, and use $h(x^a)=|a|h(x)$.
+
+Use common denominators to write the projective parametrization as [$W:N_X:N_Z]$ with integer binary forms of equal degree, no common geometric zero. Multiplying against the two rational scalars and homogenizing gives height $\le 3d^{45}$ $L+4d^{37}$ $L+O(d^{3})$. After removing the common homogeneous primitive factor and global content the bound $\le d^{47}$ $L$ follows from the same factor bound on polynomials in one variable (the possible homogeneous factor at infinity is a power of a coordinate). The map $P^{1}\to plane$ is birational and basepoint-free, so these three final forms have common degree equal to the plane degree (call it $a)$, hence $a\le d$.
+
+\subsection{A small nonzero value of an irreducible binary form of degree at least three}
+
+The actual smooth integer point has a parameter ($r:s)$ with $\operatorname{gcd}(r,s)=1$, and $W(r,s)\ne 0$. Among the integers $\lambda =0,\ldots ,a$ choose one for which $W,N_X+\lambda N_Z$ have no common projective root: each of the at most a zeros of $W$ forbids at most one $\lambda $ (or none), since $N_X,N_Z$ do not vanish simultaneously there. Their homogeneous resultant $R_{0}$ is a nonzero integer with $\operatorname{log}|R_{0}|\le d^{49}$ $L$ by the determinant. There are Sylvester identities for $R_{0}R^{(2a-1)}$ and $R_{0}S^{(2a-1)}$ in the ideal of the two forms over $Z[R,S]$. Both $W$ and $N_X+\lambda N_Z$ at the primitive pair are divisible by $W(r,s)$ since $X,Z$ are integers. Thus $W(r,s)|R_{0}$, not just a high unbounded homogeneous factor of $R_{0}$.
+
+Above any projected infinity point of degree $\ge 3$ the parameter lies in an extension of its residue field. Some primitive irreducible integral binary factor $J$ of $W$ thus has degree $j\ge 3$, at most $d$, and $J(r,s)=\mu $ is a nonzero integer dividing $R_{0}$. We have log $\operatorname{max}(1,|\mu |)\le d^{49}$ $L$ and $\operatorname{log}||J||\infty \le d^{48}$ $L$. If $j\ge 4$ then $J(R,S)-\mu T^j=0$ is a geometrically smooth plane curve: over $C$, $\mu \ne 0$ and all binary roots simple, so the gradient cannot vanish either at infinity or in the affine part. Its degree $j$ gives genus $\ge 3$. Use project 11 MordellPlaneCurves over $Q$ at ($r,s)$, with coefficient log height $\le d^{49}L$.  The bound on $h(Z)$ follows from $h(Z)\le d\cdot \operatorname{log}$ $\operatorname{max}(|r|,|s|)+d^{47}L+\operatorname{log}(d+1)$, since the denominator $W(r,s)$ is a nonzero integer.
+
+\subsection{Cubic factor}
+
+For $J=A$ $R^{3}+B$ $R^{2}S+C$ $RS^{2}+E$ $S^{3}$, let $Q=(B^{2}-3AC)R^{2}+(BC-9AE)RS+(C^{2}-3BE)S^{2}$ and $G=J_R$ $Q_S-J_S$ $Q_R$. By expansion $4Q^{3}=G^{2}+27$ $\operatorname{disc}(J)$ $J^{2}$. Set $x=4Q(r,s)$, $y=4G(r,s)$, $m_{0}=432$ $\operatorname{disc}(J)$ $\mu ^{2}\ne 0$; then $x^{3}-y^{2}=m_{0}$. Put $u=\operatorname{max}(|x|^{3},|y|^{2},|m_{0}|)$. If a term is zero $u=|m_{0}|$; otherwise after dividing the three nonzero terms by their gcd $g\le |m_{0}|$ and ordering absolute values, we have a primitive positive rational abc equation. Its radical is $\le u^{(5/6)}|m_{0}|$. Use project 11 AbcInequalityRationals, $n=10$, $\varepsilon =1/11$, $K=T_{3}(210)$ and the rational abc inequality. Thus $u/g\le K(u^{(5/6)}|m_{0}|)^{(12/11)}$, $i.e$. $u\le K^{11}|m_{0}|^{23}$.
+
+The cubic and its quadratic Hessian have no common root over $\overline{\mathbb Q}$: at a simple root the binary Hessian evaluates to a nonzero square times an invertible scalar in coordinates sending the root to ($0:1)$. Their nonzero homogeneous resultant gives identities for $\operatorname{Res}\cdot R^4$ and $\operatorname{Res}\cdot S^4$ as a degree-one linear multiplier of $J$ plus a degree-two multiplier of $Q$. The $4\times 4$ cofactors have log norm $\le 20(1+\operatorname{log}||J||\infty )$, using |$Q_i|\le 10||J||\infty ^{2}$. Evaluating at $r,s$ and dividing by $\operatorname{max}(|r|,|s|)^2$ gives log $\operatorname{max}(|r|,|s|)\le 11$ log $K+d^{52}L$. Consequently $h\le d^{54}$ $L+12d$ log $K$ for this cubic case.
+For the degree at least four case, \eqref{mordell} with $b\le B$ and $\eta\le B^{49}\cL$ gives, after recovering $Z$, the upper bound
+\[
+ (15B)^{2\cdot10^9+100}\cL+(15B)^{4\cdot10^{16}+10}.
+\]
+For the cubic case use $K=T_3(210)$ from \cite{aac11}. Then $\log_2\log K<2^{210}$, which explains the fourth height threshold.
+
+\section{A cover of the genus-one residual}
+The remaining case calls for a curve to which \eqref{mordell} applies. A cover can raise the genus, but an application over a large auxiliary field would also enlarge the exponent in the estimate. We therefore descend a field generated by marked covers to $\Q$. In this section $\lambda=\cL$, $\xi=Z$ is the positive projection, and $C$ denotes the normalization. Coefficient-vector heights are absolute logarithmic heights with a coordinate 1 adjoined unless explicitly projective. For the local series estimates we use \cite{bb}.
+\subsection{Plane input and selected place}
+
+For the $22-slot$ application take $V=8M$ and $B=32V=256M>10^{50}$ as above, not the actual component degree. The estimates below use this fixed upper bound. A hypothetical large positive integer window of logarithmic height $h$ gives a primitive geometrically integral plane model through a smooth point, with degree $a\le B$, genus one, and coefficient log-plus $H_{0}=1+\operatorname{log}$ $\operatorname{max}(1,||F||\infty )\le \lambda =(2V)^3+8B_{s}^{4}(1+4ch)$. The other genera, singular rational points and geometrically split factors are handled in the earlier short-relation/physical-genus argument. Choose the small positive integer projection parameter as in that argument, making $\xi =\sum t^i$ $Y_i$ nonzero at every projective boundary direction and $\ge H$ at the physical integral point. The other coordinate is $x$, one of the two original ordinates. Thus the plane top form is nonzero at [$\xi :x]=[0:1]$: indeed the finite birational projective projection has image the whole plane curve, and no preimage of that point at infinity. Hence $F$ has a nonzero integer constant leading coefficient $a_{0}$ of $x^a$. Set $y=a_{0}x$. Replacing $F$ by $a_{0}^{(a-1)}F(\xi ,y/a_{0})$ makes it monic in $y$ over $Z[\xi ]$, with log coefficient $1-norm$ $\le B^{2}H_{0}$. Genus one ensures $a\ge 3$. Its $y-discriminant$ $\Delta $ has degree $\le 2B^{2}$, and log coefficient $1-norm$ $\le B^{4}H_{0}$ (Sylvester determinant, size $\le 2B$, arch $1-norm$ multiplicative upper bound). Both coordinate denominators and specializations at $\Delta =0$ will be treated without dividing by $\Delta $ at a point.
+
+At infinity put $z=1/\xi $, $v=zy$. Then $P(z,v)=z^a$ $F(1/z,v/z)$ stays monic, separable in $v$ with integral polynomial coefficients of bidegree $\le a$. Choose one Puiseux series in $z^{(1/e)}$; its coefficients generate a number field $E$. Every embedding of $E$ sends this same expansion (formally fixing $z^{(1/e)})$ to one of the $\le a$ roots. Thus [$E:Q]\le a$ and its corresponding normalized point $q$ at infinity is rational over $E$, even if some conjugate expansions parametrize the same branch. To bound its absolute discriminant apply Bilu--Borichev, Remarks on Eisenstein, Theorem $8.5$. Their sum of the normalized relative logarithmic discriminants of all coefficient fields is $\le 2(a-1)(h_p(P)+4a)+(8a-1)\operatorname{ord}_{0}$ $Disc_v(P)(h_p(P)+5a+\operatorname{log}$ $\operatorname{deg}_z$ $P)$. All terms on the left are nonnegative here (base $Q)$, $\operatorname{ord}\le 2B^{2}$, $h_p\le B^{2}H_{0}$ and [$E:Q]\le B$, so $\operatorname{log}|\operatorname{disc}$ $E|\le B^{8}H_{0}$. The $\operatorname{deg}_z=0$ case cannot be geometrically integral with $a\ge 3$.
+
+\subsection{The exact spaces of functions and heights of their coordinates}
+
+For $r=2,3$, every $f\in L(rq)$ is integral over $E[\xi ]$: the normalization of the finite affine monic plane cover is precisely the complement of the poles of $\xi $, and $f$ has no poles there. Conversely on the smooth proper curve the geometric place inequalities are the definition of $L(rq)$. At infinity $y=O(\xi )$ on every branch, and $f=O(\xi ^r)$. The $a$ polynomial traces $Tr(f$ $y^j)$, $0\le j<a$, have degree at most $r+j$: they have no finite poles and those are their growth orders. Similarly $Tr(y^{(i+j)})$ has degree $\le i+j$. The determinant of this latter power-basis trace matrix is $\Delta $ (sign convention immaterial). Cramer's rule therefore shows that every $f$ in $L(rq)$ has a unique representation
+
+\begin{center}\small $f=N/\Delta $,   $N=\sum $ $b_{ij}$ $\xi ^i$ $y^j$,   $0\le i\le J=4B^{2}+8$, $0\le j<a$.\end{center}
+
+Indeed replacing column $j$ gives total degree $\le a(a-1)+r$. Dividing out $\Delta $ only in the function field is legitimate here; the prescribed space is obtained by additional linear constraints, not by asserting that every such combination is regular.
+
+For every root $\alpha $ of $\Delta $, every geometric branch over $\xi =\alpha $, work in $\tau =(\xi -\alpha )^{(1/e)}$. Integrality of $f$ there means that all coefficients of $N$ below $e$ $\operatorname{ord}_\alpha \Delta $ vanish; $y$ has a power series with no negative terms by monicity. There are no other finite conditions. At infinity substitute $v=z$ $y$, $\tau =z^{(1/e)}$, multiply $N$ by $z^{(J+a)}$. The lower numerator coefficients with index $<e(J+a-\operatorname{deg}$ $\Delta )-r_q$ must vanish, where $r_q=r$ at the selected place and 0 otherwise; this sign is from $f=N/\Delta $ and $\Delta \sim \mathrm{const}\cdot z^{-\deg\Delta}$. Impose on all conjugate parameterizations as needed, always retaining the same place allowance. These linear conditions over $\overline{\mathbb Q}$ describe exactly $L(rq)$. There are fewer than $6B^{3}$ coefficient columns and only series coefficients of index $\le 6B^{3}$ occur. The row space is stable under $\operatorname{Gal}(\overline{\mathbb Q}/E)$, because its kernel is the Riemann--Roch space at the rational over $E$ $q$.
+
+Here is the explicit height control independent of any splitting-field degree. Use the absolute logarithmic height (divide local sum by absolute field degree); every finite $\alpha $ has $h(\alpha )\le B^{5}H_{0}$ by the usual polynomial root bound on $\Delta $. Hence $h_p(F(\alpha +z,y))\le B^{7}H_{0}$ by binomial expansion and the previous common coefficient maximum. For each Puiseux series with $k\ge \kappa \ge 0$, Bilu--Borichev, Theorem $6.3$ gives common per-place bounds $A'A^{k/e-\lfloor\kappa/e\rfloor}$, with $h(A')\le h_p(P)+\operatorname{log}3$, $h(A)\le (3a-1)h_p(P)+3a$ $\operatorname{log}(\operatorname{deg}_z(P)\cdot a)+7ea$. These are absolute heights of effective divisors and hold on all prolongations of a place. If a coordinate series vanishes identically that column expansion is immediate. For a row coefficient of $N$, the product of $j$ series and $(\alpha +\tau ^e)^i$ is bounded place-by-place by $\operatorname{max}(1,|\alpha |)^J$ $A'^a$ $A^{(6B^{3})}$ times an archimedean only factor $\le 2^J(6B^{3}+2)^{(2B+J)}$. Indeed at a fixed coefficient index all nonnegative contributing indices sum to at most that index; do not sum individual coefficient heights over exponentially many terms. The same argument for $F$ at infinity has no $\alpha $. Thus each entry is $\le B^{14}H_{0}$ in absolute logarithmic height, without restricting the total number of rows or their splitting-field degree.
+
+Select a full-row-rank submatrix with pivot/free columns. For each free coordinate set it to 1 and the other free coordinates to 0; Cramer determines every pivot coordinate. The rank is $<6B^{3}$, so determinant/quotient heights $\le B^{25}H_{0}$: for an $r\times r$ determinant use the sum of $r^{2}$ entry heights plus $\log(r!)$, then both minors for a ratio. Uniqueness of these free-coordinate vectors and the rational over $E$ kernel imply their coefficients are in $E$. By Riemann--Roch on a genus-one curve, dim $L(2q)=2$ and dim $L(3q)=3$: take one nonconstant basis vector $f$ of the first space and one $g$ of the second outside the first. They have exact pole orders $2,3$ and no other poles. In particular $E(C)=E(f,g)$: $E(C)/E(f)$ has degree 2, whereas a rational function of $f$ cannot have a pole of odd order at $q$. This also justifies using the corresponding Weierstrass cubic's unique pole.
+
+\subsection{Integrality at physical points, size of relations, and height return}
+
+For $j=f,g$, form the monic norm polynomial $P_j(\xi ,T)=\operatorname{Norm}(T-j)$ over $E(\xi )$. Its coefficients lie in $E[\xi ]$ by integrality. Algebraically it satisfies $\Delta ^a$ $P_j=\operatorname{Res}_y(F,\Delta T-N_j)$, even at a zero of $\Delta $ as a polynomial identity. The $\xi -degree$ is $<B^{5}$ and $T$-degree $\le a$. The height of its complete affine coefficient vector is $\le B^{45}H_{0}$. Details: at most $6B^{3}$ numerator entries each have height $\le B^{25}H_{0}$, hence the entire coefficient vector of each input matrix row has height $\le B^{30}H_{0}$; the size $\le 2B$ Sylvester determinant costs $\le 2B$ times such a common height plus the arch factorial/convolution ($\le B^{4})$. The division by $\Delta ^a$ may be bounded using Gauss at finite places and a univariate factor-height bound at infinity. Encode bidegrees into $X$ by ($\xi ,T)=(X,X^{(B^{5}+1)})$, with both input and factor degrees in $\xi $ $<B^{5}$, so coefficient vectors are unchanged; total encoded degree $<B^{7}$. At any arch place, a factor's maximal-coefficient log $\le \operatorname{log}$ $Mahler(factor)+B^{7}\operatorname{log}2$; Mahler is multiplicative and comparable to sup coefficients. Equivalently for projective heights use the splitting into both factors, nonnegative projective heights and the same additive arch error. Because $P_j$ has a $T^a$ coefficient exactly 1, its projective coefficient height is its affine coefficient-vector height. This argument controls all places without making the norm depend on the physical point. If $T_{0}\in E$, $P_j(\xi ,T_{0})$ is not the zero polynomial: norm of $T_{0}-j$ $\ne 0$, since $j$ is nonconstant. At the integral point the coefficients of $P_f(\xi ,f(P))$ have projective height $\le B^{45}H_{0}+B$ $h(f(P))+\operatorname{log}(B+1)$; the one-variable root bound therefore gives
+
+\begin{center}\small $h(\xi (P))$ $\le $ $B^{55}H_{0}$ + $B$ $h(f(P))$.\end{center}
+
+Here at $\Delta (P)=0$, evaluate the polynomial relation in regular functions on the normalization; never use the possibly undefined formula $N(P)/\Delta (P)$.
+
+The unique affine relation on $1,f,g,f^{2},fg,f^{3},g^{2}$ has nonzero coefficients of both $f^{3}$ and $g^{2}$, since the others have distinct pole orders $0,2,3,4,5$. It generates a plane cubic, necessarily smooth since its function field has genus one. Clear $\Delta ^{3}$ and reduce $y^j$ modulo $F$. For each monomial replace $y^a$ by its lower polynomial; $\le 3a$ eliminations suffice by processing descending powers, each elimination costs locally at most $1+||F||_{1}$ at arch and at most $\operatorname{max}(1,||F||)$ elsewhere. The entire resulting coefficient array has affine-vector height $\le B^{36}H_{0}$. There are just seven columns; six minors normalized at $g^{2}$ give relation coefficients of height $\le B^{40}H_{0}$. This is an explicit bound on ratios, not an appeal to a dimension-dependent unspecified constant.
+
+For both norm polynomials choose a single nonzero ordinary integer $h_{0}$ clearing all algebraic denominators of their coefficients. The leading coefficient of each primitive integral minimal polynomial suffices for that coefficient; its logarithm is at most [$E:Q]$ times the coefficient height. There are $\le 2(B^{5}+1)(B+1)$ coefficients and consequently log $h_{0}\le B^{55}H_{0}$. Then $f_{1}=h_{0}f(P)$, $g_{1}=h_{0}g(P)$ are algebraic integers: substitute into the corresponding monic polynomial with integral coefficients after scaling and use that $\xi (P)$ is an ordinary integer. This use of $h_{0}$ does not change pole orders. The cubic for ($f_{1},g_{1})$ has coefficient heights $\le B^{60}H_{0}$; it retains genus 1 and exactly one common infinity place. Choose signs in
+
+\begin{center}\small $g_{1}^{2}+a_{1}f_{1}g_{1}+a_{3}g_{1}=b_{3}f_{1}^{3}+b_{2}f_{1}^{2}+b_{1}f_{1}+b_{0}$.\end{center}
+
+Complete the square with $Y_{0}=2g_{1}+a_{1}f_{1}+a_{3}$. Write $Y_{0}^{2}=A$ $f_{1}^{3}+B_{1}f_{1}^{2}+C$ $f_{1}+D_{1}$, $A\ne 0$. Taking $X_{0}=A$ $f_{1},Y_{1}=A$ $Y_{0}$ gives $Y_{1}^{2}=X_{0}^{3}+B_{1}X_{0}^{2}+AC$ $X_{0}+A^{2}D_{1}$. Finally scale $X=u^{2}X_{0},Y=u^{3}Y_{1}$ by a common ordinary integer $u$ clearing denominators of the finitely many coefficient/coordinate multipliers (including $A,Aa_{1},Aa_{3})$; log $u\le B^{63}H_{0}$ by the same leading-coefficient trick. Now $Y^{2}=X^{3}+b_{2}'X^{2}+b_{1}'X+b_{0}'$ has integral coefficients over $E$ and gives an integral point at the original physical specialization. Every coefficient has height $\le B^{65}H_{0}$, and
+
+\begin{center}\small $h$ $\le $ $h(\xi (P))$ $\le $ $B^{70}H_{0}+B$ $h(X)$.\end{center}
+
+The finitely supported denominator choice is independent of the point's local behavior; neither a divisor $\Delta (\xi (P))$ nor an uncontrolled parameter denominator is ever inserted.
+\subsection{A field of controlled discriminant}
+Here $E$ is the coefficient field of the integral cubic, of degree at most $B$. Use $H_{0}$ = $\lambda $ from the projection estimate. The selected field is $K$ = $L(S,u)$, so [$K:Q]$ $\le $ $6\cdot2\cdot2\cdot B$. The splitting extension is unramified away from the cubic discriminant by separability of the reduced monic polynomial.
+
+All constructions below are applied only to the integral cubic specialization forced by the physical window above. Let $L$ split its three distinct integral roots; [$L:E]\le 6$ and roots' heights are $\le B^{67}H_{0}$ by the polynomial root bound. Translate $X$ by one of the three roots, retaining an integral affine point $P$. Call the two nonzero roots $\alpha ,\beta $, and let $A=-\alpha -\beta $, $J=\alpha \beta $, $G=(\alpha -\beta )^{2}$. If $P$ has order 2, its abscissa was one of the three roots and the crude inequality $h\le B^{70}H_{0}+B$ $h(X)$ gives $h\le B^{72}H_0$. Since $P$ is affine it is not $O$. For the remainder of the construction assume $P$ is not of order two. The two Weierstrass equations are
+
+\begin{center}\small $E_{1}$: $y^{2}=x(x^{2}+A$ $x+J)$,      $E_{2}$: $y'^{2}=x'(x'^{2}-2A$ $x'+G)$.\end{center}
+
+Here $\phi :E_{2}\to E_{1}$ is the dual to the usual quotient by ($0,0)$; its $x-coordinate$ is ($x'-2A+G/x')/4$. For $T=(\alpha ,0)$, the reversed image of $T$ has abscissa $c_{0}=\alpha -\beta $, since $x(\phi S)=\alpha $ gives ($x'-c_{0})^{2}=0$. The cubic $f_{2}$ evaluated at $c_{0}$ is $4\alpha c_{0}^{2}\ne 0$, so the two preimages are a pair of opposite points, and $c_{0}$ is not a root of $f_{2}$. These formulas are identities over this characteristic-zero number field and need no order computations on finite groups.
+
+Take one preimage $S$ of $P-T$ under $\phi $ and one square root $u$ of $x'(S)-c_{0}$. Both are finite and $x'(S)\ne 0$ since $P\ne T$. At each finite prime of $L$ away from 2 and the original cubic discriminant all roots and their differences are integral, with differences units. Both curves have good reduction and $\phi $ is finite étale of degree 2 on their smooth elliptic models: it extends as an isogeny of abelian schemes, its degree invertible in the residue field (or the degree-2 kernel is finite étale and its quotient extends). Properness extends $P-T$ to a section; the fiber is finite étale there, proving that $L(S)/L$ is unramified there. After extension, if $x'(S)-c_{0}$ had positive valuation, $S$ would reduce to one of the two points over $c_{0}$ (distinct, unit ordinate at good odd primes); $\phi (S)$ would reduce to $T$, so $P$ would reduce to $O$, impossible at our integral specialization. Negative valuation occurs only when $S$ reduces to $O$, and is then even by the Weierstrass parameter at $O$. At other finite primes with good reduction the valuation is zero. Hence adjoining $u$ is also unramified there (odd residue characteristic and even valuation). Put $K=L(S,u)$: [$K:Q]\le 24B$. The splitting field extension $L/E$ is unramified away from the monic cubic discriminant, since the monic cubic algebra is étale at good primes. This argument is local at integral $P$ only: no claim that the cover over the whole projective curve is unramified.
+
+Let $N$ be $2\cdot |\operatorname{disc}$ $E|\cdot |\operatorname{Norm}_{(E/Q)}$ $\operatorname{disc}(x^{3}+b_{2}'x^{2}+b_{1}'x+b_{0}')|$. Its logarithm $\le B^{72}H_{0}$ by the integral coefficient and norm bounds. $K$ is unramified outside its rational prime divisors. For any degree $e$ absolute number field one has $v_p(\operatorname{disc})\le e(1+\operatorname{log}_{2}$ $e)$: pass to the maximal unramified subfield locally, write the ramified generator as a uniformizer with an Eisenstein polynomial, and use the derivative estimate $v(different)\le e_p-1+e_pv_p(e_p)$. At a uniformizer the valuations of distinct derivative terms occupy distinct residue classes modulo $e_p$, so the leading derivative term supplies that explicit upper bound. Sum residue degrees and bound $e_p\le e$. Consequently $\operatorname{log}|\operatorname{disc}$ $K|\le B^{76}H_{0}$, including all primes over 2.
+
+\subsection{The common integral specialization and the marked cover}
+
+Let $C/Q$ be the smooth proper normalization of the projected geometrically integral genus-one curve through the particular large rational physical window $P$. Its finite projection $\xi $ has degree $a\le B=256M$, $\xi (P)$ is an ordinary integer $\ge H$, and its other ordinate $y$ is given by the monic degree-a polynomial of total degree a in $\xi ,y$. The plane coefficient input is $\lambda \ge 1$; the monic equation has log $1-norm$ $\le B^{2}\lambda $. We need no rational place at infinity. The previous argument used a place $q$ over $\xi =\infty $, coefficient field $E$ of degree $\le B$, integral Weierstrass functions with origin $q$, and the resulting elliptic curve over $E$.  At a point corresponding to $2-torsion$, the abscissa is a root of the bounded monic cubic, so $h\le B^{72}\lambda $ directly; this short branch is not used to select the cover below. We therefore suppose $P$ is not $2-torsion$ in that particular origin. Every conjugate has the same property. Our tuple in the following product is an arithmetic point, not an arbitrary choice of a geometric component.
+
+Use the notation of the prior cubic argument: over the splitting field of the three integral cubic roots, translate a root to zero and write the others $\alpha ,\beta $. Set $A=-\alpha -\beta $, $c_{0}=\alpha -\beta $, $G=c_{0}^{2}$, and let $E_{2}$ be given by its cubic in $s$, $s(s^{2}-2As+G)$. The étale degree-two isogeny $\phi $ to the original elliptic curve has abscissa ($s-2A+G/s)/4$. Postcompose this isogeny with translation by $T=(\alpha ,0)$, obtaining $\pi :E_{2}\to C$; thus $\pi (S)=\phi (S)+T$. Write $O_{2}$ for the origin on $E_{2}$. The single pole of $s$ on $E_{2}$ is $2O_{2}$; its image $p_{1}=\pi (O_{2})$ is the geometric point $T$ on $C$, which is not $q$. There is no requirement $\xi (p_{1})$ be finite. The equation $\phi (S)=T$ has the two distinct points with abscissa $c_{0}$, as its quadratic is ($s-c_{0})^{2}$ and the cubic at $c_{0}$ equals $4\alpha c_{0}^{2}\ne 0$. Thus the divisor of $s-c_{0}$ has simple zeros at both points of $\pi ^{-1}(q)$ and even pole at $O_{2}$. Let $Y\to E_{2}$ be normalization in $U^{2}=s-c_{0}$. This is a connected degree-two cover, ramified precisely at those two points, and its composite $Y\to C$ is étale outside $q$. The generic degree-two étale subfield over $C$ is generated by $s$: the deck map sends its abscissa to $G/s$, not $s$ identically.
+
+Apply this at $P$. As established for the integral point at every good prime, one can take $K$ containing the indicated curve coefficients, an actual $S$ above $P$, and $U$ with $U^{2}=s(S)-c_{0}$. In the canonical choice $K=L(S,U)$ its absolute degree is $N\le 24B$ and $\operatorname{log}|\operatorname{disc}$ $K|\le B^{76}\lambda $. The good-prime input is essential: this bound on the extension $K$ at $P$ is not inferred from the geometry of $Y\to C$ globally. The selected $K$-point of $Y$ is over the original $Q$-point $P$. The $q$ and $p_{1}$ data are defined over $K$. Let $L^{\ast}$ be the normal closure of this $K$.
+
+\subsection{Obtain an actual stable subfield, not just a field of moduli}
+
+Over $Q$ form the finite cover of $C$ whose base change to $\overline{\mathbb Q}$ is the fiber product over $C$ of the $N$ conjugate covers $Y_{\sigma }$ for $\sigma :K\to \overline{\mathbb Q}$. It is the diagonal pullback of the Weil restriction from $K$; alternatively descend this tensor product by permutation of its labeled factors. The tuple of all conjugates of the specified actual point of $Y(K)$ is $Q$-rational and lies over $P$. The cover is finite étale in a neighborhood of this tuple, since the only branch places are the conjugate $q$, all over $\xi =\infty $, whereas $P$ is affine there. $C$ is smooth at $P$ by normalization. Hence the point is smooth on that product and belongs to one and only one geometric irreducible component. That component and its normalization $W$ are defined over $Q$, geometrically integral, and have a $Q$-point above $P$. Every projection $W\to Y_{\sigma }$ is finite dominant over $\overline{\mathbb Q}$: it maps nonconstantly to $C$ and each $Y_{\sigma }$ is a connected curve. We make NO degree or height assumption about $W$. Its role is to supply embedded function fields, with genuine common Galois action and an arithmetic point.
+
+Inside $\overline{\mathbb Q}(W)$ form $\overline{Z}$ by composing all the fields $\overline{\mathbb Q}(C)(s_{\sigma })$. These are quadratic étale subextensions of a genus-one function field. Their geometric squareclasses lie in the unramified subgroup $Pic^{0}(C)[2]$, of order four: an even divisor $div(f)=2D$ yields [$D]\in Pic^{0}[2]$; the kernel consists of squares because constants are squares over $\overline{\mathbb Q}$. Thus $\overline{Z}/\overline{\mathbb Q}(C)$ is étale of degree $e\in \{2,4\}$, and $\overline{Z}$ is the function field of a genus-one curve. The collection of subfields is Galois-stable. On $\overline{Z}$, the odd divisor of $s_{\sigma }-\sigma (c_{0})$ is the full $e-point$ fiber over $\sigma (q)$ and nothing else: the map from the curve of $\overline{Z}$ to the indicated $E_{2}$ is unramified, pulls back both simple zeros with multiplicity one, and keeps pole orders even. If several embeddings have the same $\sigma (q)$, retain exactly one for that geometric point, in a set I. Set $\eta =\prod _{\sigma \in I}$ $U_{\sigma }$ in $\overline{\mathbb Q}(W)$. Then $\eta ^{2}\in \overline{Z}$ has exactly the disjoint union of the full $e-point$ fibers over all distinct $\sigma (q)$ as its odd divisor. In particular it is not a square. Any conjugate of $\eta ^{2}$, as an element of the identified field $\overline{Z}$, has the same parity divisor. The ratio therefore belongs to one of the four unramified squareclasses of $\overline{Z}$, since it too has genus one. Two elements in the same squareclass define the same quadratic subfield inside $\overline{\mathbb Q}(W)$. The field $\overline{T}=\overline{Z}(\eta )$ has at most four distinct Galois conjugates over $Q$. Its degree over $\overline{\mathbb Q}(C)$ is $2e\le 8$. If $r=|I|\ge 1$, Riemann--Hurwitz gives $g(\overline{T})=1+er/2\ge 2$.
+
+Let $K_{0}\subset L^{\ast}$ be the fixed field of the stabilizer of $\overline{T}$ in $\operatorname{Gal}(L^{\ast}/Q)$. All the original generators are already in $L^{\ast}(W)$ and $\operatorname{Gal}(\overline{\mathbb Q}/L^{\ast})$ fixes $\overline{T}$. Thus [$K_{0}:Q]\le 4$. More explicitly, set $T^{\ast}=L^{\ast}(C)(s_{\sigma },\eta )\subset L^{\ast}(W)$. Both $W$ and $T^{\ast}$ are regular over $L^{\ast}$: the constants of $L^{\ast}(W)$ are just $L^{\ast}$, and our fields are separable in characteristic zero. We have
+
+\begin{center}\small $T^{\ast}=L^{\ast}(W)\cap \overline{T}$.\end{center}
+
+Indeed any element in the intersection has an expression in the stated generators with finitely many algebraic constants; fixing $L^{\ast}$ in $\overline{\mathbb Q}$ fixes that element and all the generators. By regular constant extension, the invariant field of $\overline{\mathbb Q}\cdot T^{\ast}$ under $\operatorname{Gal}(\overline{\mathbb Q}/L^{\ast})$ is $T^{\ast}$. One can first use a finite normal constant field containing the expression and express it in a constant-field basis. Consequently the stabilizer acts semilinearly on $T^{\ast}$, and ordinary finite Galois descent gives a field $T_{0}/K_{0}$ with $T^{\ast}=L^{\ast}\cdot T_{0}$; equivalently take fixed functions inside $L^{\ast}(W)$. This construction avoids passing from an abstract field of moduli without descent data. The map from $W$ to its smooth proper model sends the rational point to a $K_{0}-point$, with $\xi $ the same underlying integer. All these maps are finite dominant between smooth proper normalizations. Since $L^{\ast}/Q$ is unramified outside the primes dividing disc $K$ (local composita of unramified extensions remain unramified), $K_{0}$ is unramified there as well. For degree $\le 4$ its local absolute discriminant exponents are $\le 4(1+\operatorname{log}_{2}4)=12$, so
+
+\begin{center}\small $\operatorname{log}|\operatorname{disc}$ $K_{0}|\le 12$ $\operatorname{log}|\operatorname{disc}$ $K|\le B^{80}\lambda $.\end{center}
+
+\subsection{Descent of all conjugates to the rationals}
+
+Take the compositum $\overline{X}$ of all conjugates of $\overline{T}$ over $\overline{Z}$. The ramified squareclasses belong to one translate of the dimension-two unramified subgroup, so their span has dimension $\le 3$. Hence [$\overline{X}:\overline{Z}]\le 8$ and [$\overline{X}:\overline{\mathbb Q}(C)]\le 32$. It is itself Galois-stable inside $\overline{\mathbb Q}(W)$, hence descends to a smooth proper geometrically integral $X/Q$: use the same regular constant-extension intersection as in part I (over the normal closure $L^{\ast}$ of $K)$. One generator $\eta '$ per distinct conjugate field suffices. One may alternatively retain every conjugate $\eta '$; the local estimates below use maxima over their common set of $N$ factors and not their cardinality. Since $X$ dominates $\overline{T}$, $g(X)\ge 2$ by Riemann--Hurwitz. $X$ has a rational point above the integral physical point, as an image of the actual rational $W$-point. Write $\pi :X\to C$. On $X_{L^{\ast}}$, the functions $y$, the $N$ abscissas $s_{\sigma }$, and the finitely many products $\eta '$ (one representative of each of $\le 4$ subfields) generate the function field over $L^{\ast}(\xi )$.
+
+Keep the generically defined coordinate $w$ in this section unscaled. Descend generators by weighted traces. Choose a primitive integral element $\theta $ of $K$ with $h(\theta )\le B^{82}\lambda $ as follows. Each nonzero integral element in the Minkowski embedding has sup norm $\ge 1$, by the product formula. Minkowski's upper product-of-successive-minima bound for the convex real/complex sup body, with the usual discriminant lattice covolume, supplies $N$ linearly independent integral elements of sup $\le (2N)^N$ $sqrt(|\operatorname{disc}$ $K|)$. Their $Q$-span is $K$. Linear combinations with coefficients $1,t,\ldots ,t^{(N-1)}$ separate all embeddings for some integer $1\le t\le N^{3}+1$: each of the $\binom{N}{2}$ nonidentical difference polynomials has degree $\le N-1$. The asserted height follows from $\operatorname{log}|\operatorname{disc}$ $K|\le B^{76}\lambda $. The monomials $\beta =\prod _{\sigma }$ $\sigma (\theta )^{j_{\sigma }}$ with all $0\le j_{\sigma }<N$ span $L^{\ast}$ as $Q$-vector space: each conjugate adjoined to an intermediate field has degree at most $N$. Their common local majorant at a place $v$ is $\prod _{\sigma }$ $\operatorname{max}(1,|\sigma \theta |_v)^{(N-1)}$; its height is $\le N^{2}$ $h(\theta )$.
+
+For each of the generators $g=y,s_{\sigma },\eta '$ use
+
+\begin{center}\small $w_{\beta ,g}=\sum _{\tau \in \operatorname{Gal}(L^{\ast}/Q)}$ $\tau (\beta g)$.\end{center}
+
+These are genuine $Q$-functions on $X$. After extending constants to $L^{\ast}$ they linearly span each generator $g$. Indeed the matrix ($\tau (\beta ))_{\beta ,\tau }$ has independent columns over $L^{\ast}$: the $\beta $ span $L^{\ast}$ and distinct field embeddings are linearly independent as linear functionals with coefficients in $L^{\ast}$. Thus a linear combination extracts the identity term. This also proves all the trace functions together generate the full geometric field over $\overline{\mathbb Q}(\xi )$, not just a subfield which might have lower genus. Since $n=[\overline{\mathbb Q}(X):\overline{\mathbb Q}(\xi )]\le 32a\le 32B$, choose for every pair of distinct embeddings over $\overline{\mathbb Q}(\xi )$ one of these functions distinguishing the pair. Retain $r\le \binom{n}{2}$ of them. There is an integer $1\le s\le (n^{2}+1)^{2}+1$ such that $w=\sum _{j=0}^{r-1}$ $s^j$ $w_j$ separates all embeddings: each pair excludes at most $r-1$ roots. Consequently $\xi ,w$ generate the geometric function field; [$1:\xi :w]$ is birational onto an irreducible plane image. No local averaging over independent rational windows is involved.
+
+\subsection{A linear rather than quadratic degree for the true image}
+
+Write $p_{\sigma }$ for the conjugate marked point $\pi _{\sigma }(O_{2})$ on $C$, where the abscissa $s_{\sigma }$ has its double pole on its intermediate covering curve. On $W$ (and on any intermediate field containing the function in question), poles are bounded by pullbacks of the following divisors on $C$: $s_{\sigma }$ by $2[p_{\sigma }]$, and $U_{\sigma }$ by [$p_{\sigma }]$. For the latter, its square differs from $s_{\sigma }$ by a constant, so the order relative to the base ramification index is at most one. The same bounds remain true at a $p_{\sigma }$ which is a branch point for another cover: all orders and base pullbacks are multiplied by the same relative index. Each $\eta '$ is a product of some of these distinct-embedding factors and has polar divisor bounded by pullback of $\sum _{\sigma }[p_{\sigma }]$, counting repeated geometric points with multiplicity. Also $y$ has polar divisor $\le (\xi )_\infty $: its equation is monic of total degree a, or use $y/\xi $ regular at every $\xi -infinity$ place. Hence $1,\xi ,w$ are sections of a common line bundle with effective divisor
+
+\begin{center}\small $\pi^*((\xi )_\infty +2\sum _{\sigma }[p_{\sigma }])$.\end{center}
+
+Its degree is $\le 32(a+2N)\le 1568B$. Taking the gcd of any common zeros of these sections can only reduce the degree. The map is birational by Section~4.7, so the actual irreducible plane-image equation has total degree $\delta \le 1600B$. At the rational point, the unscaled $w$ is regular: $P\ne p_{\sigma }$ since $P$ is rational and the original $P$ was not its marked $2-torsion$ point, and $\xi (P)$ is finite. This gives an affine rational point on the actual plane image lying over the very same $\xi (P)\ge H$.
+
+\subsection{Physical coordinate denominators and quantitative local bounds}
+
+Here we deliberately allow a larger secondary polynomial degree to bound the HEIGHT, not the degree, of that irreducible image. First set
+
+\[d_1(X)=\prod_{\sigma:\xi(p_\sigma)\ne\infty}(X-\xi(p_\sigma))^2\ \in\Q[X].\]
+
+In this section, all marked data at $p_{\sigma }$ are conjugated together: write $f_{\sigma }=\sigma (f)$, $P_{f_{\sigma }}=\sigma (P_f)$, $x_{\sigma }=\sigma (x)$ and $\alpha _{\sigma }=\sigma (\alpha )$. The coordinates $\xi ,y$ and their rational plane equation are fixed. Conjugation permutes places and preserves absolute heights. In particular, it is $f_{\sigma }$, not necessarily $f$, that takes the prescribed scaled root value at $p_{\sigma }$.
+
+The polynomial $d_{1}$ is invariant and monic, including $d_{1}=1$. Its degree $\le 2N$ and logarithmic affine-vector height $\le B^{75}\lambda $, because at each finite $p_{\sigma }$ the abscissa of the first Weierstrass curve is a known integral cubic root of height $\le B^{67}\lambda $. The norm polynomial for $f_{\sigma }$ from the previous argument is $P_{f_{\sigma }}(\xi ,T)$ of vector height $\le B^{45}\lambda $. At the fixed ordinate $f_{\sigma }(p_{\sigma })$, whose height $\le B^{70}\lambda $ incorporates the previously bounded nonzero scalar $f\mapsto X$, it is a NONZERO univariate polynomial in $\xi $ (norm of a nonconstant $f$ minus a constant). Its true evaluation at $p_{\sigma }$ is zero; the root bound gives $h(\xi (p_{\sigma }))\le B^{73}\lambda $. This argument also works when the original plane discriminant vanishes there. The factor-height bound for $d_{1}$ follows alternatively by summing root heights and the arch binomial. At finite places of the FUNCTION FIELD, $d_{1}(\xi )s_{\sigma }$ and $d_{1}(\xi )\eta '$ have no poles: its zero multiplicity at any finite numerical pole value is at least twice the number of conjugate $p_{\sigma }$ with that value. Every $d_{1}w_j$ is therefore integral over $\overline{\mathbb Q}[\xi ]$. At an infinity valuation, relative to the pole order of $\xi $, $s_{\sigma }$ has pole order at most 2, each $U_{\sigma }$ at most 1, $y$ at most 1, and $d_{1}$ has order $\le 2N$. Hence $w'=d_{1}(\xi )w$ has pole order $\le 3N$ times that of $\xi $ and no finite poles. If $N=1$ and the possible order-2 pole of $s$ is at infinity, that label contributed nothing to $d_{1}$; otherwise in the $N=1$ case the only extra infinity order beyond $d_{1}$ is at most one. Its monic minimal equation $P(\xi ,Z)$ over $Q(\xi )$ has coefficients in $Q[\xi ]$ by normality. Their $\xi -degrees$ are at most $3Nn\le 2304B^{2}$: after passing to a common Galois closure over $\overline{\mathbb Q}(\xi )$, normalized pole orders of conjugates of $w'$ relative to $\xi $ are $\le 3N$, and take elementary symmetric functions. The primitive degree in $Z$ remains $n$. This auxiliary polynomial need not have linear total degree.
+
+For clarity, the uniform local estimates at small integer $\xi =m$ can be made without explicitly expanding any function on $W$. Distinguish the following \emph{height-only} denominator from $d_{1}$. Write $x_{\sigma }-\alpha _{\sigma }=n_{\sigma }(\xi ,y)/\Delta (\xi )$ on $C$ as in the integral cubic argument. Here $x$ is the translated ordinary abscissa and $n_{\sigma }$ is a nonzero polynomial modulo the monic $F$, $\operatorname{deg}_y<a$, $\operatorname{deg}_\xi <6B^{2}$, with coefficient-vector height $<B^{75}\lambda $: its numerator is a scalar times the earlier $f-numerator$ (at most $6B^{3}$ coefficients of height $\le B^{25}\lambda )$ plus a root times $\Delta $. The multipliers $h_{0},u,A$ there have total logarithmic size $<B^{70}\lambda $. Form
+
+\begin{center}\small $R_{\sigma }(\xi )=\operatorname{Res}_y(F,n_{\sigma })$ $\ne 0$,     $R_{\sigma }$ = $j_{\sigma }$ $n_{\sigma }$ modulo $F$.\end{center}
+
+The standard adjugate of the Sylvester matrix gives $j_{\sigma }$ with $\operatorname{deg}_y<a$, and both $R_{\sigma },j_{\sigma }$ have $\operatorname{deg}_\xi <B^{4}$ and vector height $<B^{80}\lambda $: matrix size $\le 2B$ with polynomial entries of degrees $\le 6B^{2}$, common matrix-entry vector height $\le 2B^{75}\lambda $; use polynomial $1-norm$ at arch places, Gauss norm elsewhere, and the arch factorial and coefficient-convolution of degree $\le 12B^{3}$. If $n_{\sigma }$ is constant in $y$ the same bounds follow immediately using its $a-th$ power. Set $d_{2}=\prod _{\sigma }$ $R_{\sigma }$, a nonzero $Q[\xi ]$ of degree $<B^{6}$ and vector height $\le B^{83}\lambda $. It is not used in our linear degree estimate.
+
+Indeed, the chord through $(x_\sigma,y_\sigma)$ and $(\alpha_\sigma,0)$ on the translated cubic gives
+\[
+ x(P_{\rm gen}-T)_\sigma
+ =\alpha_\sigma+\frac{\sigma(\alpha c_0)}{x_\sigma-\alpha_\sigma}.
+\]
+Here $P_{\rm gen}$ denotes the generic point of $C$. Substitute this expression into the isogeny formula and use $R_\sigma=j_\sigma n_\sigma$ modulo $F$. Clearing with $d_2$ gives the monic equations
+
+\begin{center}\small ($d_{2}s_{\sigma })^{2}-J_{\sigma }(\xi ,y)(d_{2}s_{\sigma })+G_{\sigma }$ $d_{2}^{2}=0$,\end{center}
+
+
+\begin{center}\small ($d_{2}U_{\sigma })^{2}=d_{2}(d_{2}s_{\sigma })-\sigma (c_{0})d_{2}^{2}$,\end{center}
+
+where $J_{\sigma }=(2\sigma (A)+4\sigma (\alpha ))d_{2}+4\sigma (\alpha c_{0})\Delta $ $j_{\sigma }$ $\prod _{\tau \ne \sigma }R_\tau $. All polynomials here have $\operatorname{deg}_\xi <B^{8}$, $\operatorname{deg}_y\le B$, and coefficient-vector heights $\le B^{90}\lambda $ by these product and $1-norm$ bounds. Choose any integer $m\ge 0$ avoiding $d_{2}(m)=0$. The following estimates hold for all fibers, not a fixed sheet with unstated choices:
+* At each number-field place $v$ choose the monic root bound for $F(m,y)$, $e.g$. $2(a+1)$ at arch places times $\operatorname{max}(1,||F||_v)$ $\operatorname{max}(1,|m|_v)^a$ at all places, omitting $2(a+1)$ at nonarch places. It bounds $\operatorname{max}(1,|y|)$ on every root at every prolongation. Its summed log is $<B^{3}(\lambda +\operatorname{log}(m+2))$.
+* For all $\sigma $ simultaneously, bound coefficient values of the displayed two equations by Gauss sup at $v$, multiplied by $\operatorname{max}(1,|m|_v)^{B^{8}}$ times the preceding $y-bound$ to power $B$. Take the maximum over all $N$ coefficient vectors, with no arch triangle except at most ($B^{8}+1)(B+1)$ terms. The summed logs of these coefficient maxima are bounded by the SUM of $N\cdot O(1)$ original vector heights $\le B^{93}\lambda $. The monic quadratic root bound then supplies a simultaneous bound on $d_{2}s_{\sigma }$ and $d_{2}U_{\sigma }$ of logarithmic height $<B^{95}(\lambda +\operatorname{log}(m+2))$, allowing the extra evaluation of the coefficient $d_{2}s_{\sigma }$ in the last equation. This bound is common to every root, not merely to coordinates at the physical point.
+* Recover $s_{\sigma },U_{\sigma }$ by multiplying locally by $\operatorname{max}(1,1/|d_{2}(m)|_v)$. Its summed logarithm is the absolute height of $d_{2}(m)$, $<B^{84}(\lambda +\operatorname{log}(m+2))$. For products $\eta '$ raise this combined bound to at most $N$, and for $d_{1}(m)$ use its stated coefficient bound and degree. Thus $y,s_{\sigma },\eta '$ and the same terms times $d_{1}(m)$ have a common place-by-place majorant with summed log $<B^{99}(\lambda +\operatorname{log}(m+2))$. All statements use absolute normalized local weights; compatibility under extension makes the estimates independent of [$L^{\ast}:Q]$.
+
+\subsection{Traces, interpolation and returning the small-degree factor}
+
+Every conjugate of a term $\beta g$ in Section~4.7 is bounded by the same placewise product of the conjugate-$\theta$ bound and the last common local majorant. Consequently the trace adds log |$\operatorname{Gal}(L^{\ast}/Q)|$ $\le $ $\log(N!)$ at arch places only, and zero to the nonarch logarithmic bound. It would be wrong to sum the absolute heights of all trace terms separately. The primitive rational coefficients $s^j$ and the $\le n^{2}$ contributions add $<B^{5}$ to the normalized logarithm. This gives a common local bound, summed height $\le B^{105}(\lambda +\operatorname{log}(m+2))$, on all values of $w'$ over every $\xi =m$ with $d_{2}(m)\ne 0$. Every point in this fiber of $X$ has a geometric lift to $W$ by finiteness and surjectivity, and the conjugate functions in the sums are finite there by the monic specialized equations. At points of ramification repeated roots cause no larger supremum. Equivalently the coefficients are the values of the characteristic polynomial of integral $w'$ on the finite flat normal curve over $A^{1}$; the fiber roots count all evaluations with multiplicity. The elementary symmetric formulas give each coefficient value of the monic $P(m,Z)$ the bound $B^{108}(\lambda +\operatorname{log}(m+2))$.
+
+Let $M=3Nn\le 2304B^{2}$. Among the integers from 0 through $M+\operatorname{deg}$ $d_{2}+1$, at least $M+1$ avoid the nonzero polynomial $d_{2}$. Therefore $\operatorname{log}(m+2)\le 10$ log $B$ for our samples. The $\xi -coefficients$ of $P$ have degree $\le M$; Lagrange interpolation with these distinct integers gives height of each coefficient $\le B^{118}\lambda $. For example each Lagrange denominator and numerator coefficient has absolute logarithm $\le 2M$ $\operatorname{log}(2+M+\operatorname{deg}$ $d_{2})$; multiply by sample values and sum at most $M+1$ terms via the elementary height bound sum of all summand heights plus $\operatorname{log}(M+1)$. The full affine-vector height of $P$ is then $\le B^{125}\lambda $ by summing over $\le (M+1)(n+1)$ coefficients. Substitute $Z=d_{1}(\xi )Y$. The resulting nonzero bivariate polynomial has variable bidegrees $<B^{4}$ in each variable and affine-vector height $<B^{135}\lambda $: coefficient convolutions cost $n\cdot h(d_{1})+O(B^{4})$ in addition to the preceding raw vector height; even an extra count $B^{4}$ is absorbed in the exponent. Divide out the univariate content and primitive-normalize the unique factor that defines the original ($\xi ,w)-plane$ image. It divides this polynomial in $Q[\xi ,Y]$ up to integer scalars ($d_{1}\ne 0$; over $Q(\xi )$ the substitution merely rescales a primitive element). It is geometrically irreducible by the field-generation proof. A quick check on factor height: substitute ($\xi ,Y)=(X,X^{(B^{4}+1)})$; coefficient vectors of both factors and product are unchanged, by bounding each partial degree by that of the product. Their univariate encoded degree $<2B^{8}$. The arch Mahler bound for a primitive integral factor of an integer polynomial gives log coefficient supremum $\le projective$ coefficient height of the product + $O(B^{8})$, since the other primitive integer factor has Mahler measure $\ge 1$. This applies after clearing its rational coefficient vector. In particular the true primitive image $G$ satisfies
+
+\begin{center}\small deg $G\le 1600B$,    log $\operatorname{max}(1,||G||\infty )\le B^{250}\lambda $.\end{center}
+
+The degree bound is from the polar divisor in Section~4.8, not from the monic clearing or interpolation degree. $\xi $ is the first coordinate and transcendental; geometric genus $\ge 2$ and generation in Section~4.7 verify the function-field premise of the literal external theorem.
+
+\subsection{Conclusion of the height reduction}
+The singular, split, rational and higher-genus estimates above and the last elliptic estimate are all bounded by
+\[
+ 2^{K_0}\cL+ (24000B)^{4\cdot10^{16}}+
+ (15B)^{4\cdot10^{16}+10}+12B\log T_3(210).
+\]
+The term proportional to $h$ is at most $h/128$. The first of the four thresholds covers the constant part of $2^{K_0}\cL$ with room to spare, and each remaining term is less than $h/4$ by the other three. This contradicts the definition of $h$ and proves Proposition~\ref{shortprop}.
+
+
+
+\section{Arithmetic data and one prime}\label{prime}
+Reverse the window so $Y_4=H$, using convexity. The identity
+\[Y_i^2=(1-i/4)Y_0^2+(i/4)H^2-i(4-i)\]
+gives $Y_i\ge H/3$ for $i=1,\ldots,4$. If $Y_0=0$, then $H$ is even and $(H/2)^2-Y_1^2=3$, impossible at this height. Let $x=(T,S)$, $r=\log Y_0/h$ and $w_z=\log\max(1,|z|)/h$. Then $0\le r\le1$, $w_T=2r$, $w_S\le 2$ by $4S=H^2-T-16$.
+
+Assign each prime dividing $\prod_i Y_i$ to the unordered pair $\nu$ of indices with the two largest root valuations, breaking ties by index. For each $i\in\nu$ include that prime to its full valuation in $Y_i$ in the integer $d_{\nu i}$. Take empty products equal to one. The products $u_\nu=\prod_{i\in\nu}d_{\nu i}$ are coprime across distinct pairs. Within a pair the two factors need not be coprime. Write
+\[ M_i(x)=T+iS+i^2=d_{\nu i}^2 q_{\nu i},\quad q_{\nu i}\in\mathbb Z.\]
+For the top three indices $i,j,l$ and third valuation $v$, the determinant of columns $1,t,Y_t^2$ at those marks shows the prime to power $2v$ divides $|(j-i)(l-i)(l-j)|\in\{2,6,12,16\}$. The only loss occurs at 2 and is at most $6\log 2$. Therefore
+\[4+r-12/h\le\sum_\nu w_{u_\nu}\le5.\]
+Here $M_i$ denotes a mark, not the auxiliary height scale $M$. We also have $T\ne4$ by Proposition~\ref{shortprop}. Since $H^2-4Y_1^2=12-3T\ne0$, factoring gives $T\ge H/4$. If $|S|<H/4$ then $Y_0>H/2$ and $|Y_1^2-Y_0^2|=|S+1|<H/2$, so $S=-1$, making $Y_2^2-Y_0^2=2$ impossible.
+\subsection{A shift in the first coordinate}
+Fix $D=3002700430423764826139892154305384059<M/4$. This is a bound on the degree in $S$ alone. Its derivation is given in Section~\ref{nef}.
+We claim that for some $1\le i\le24M$, $t_0=T-i>H^{8/9}$ divides no $P(S)$ for nonzero integral $P$ of degree at most $2D$ and coefficients at most $\exp(4ch)$ in absolute value. Otherwise select such a polynomial $P_i$ for every shift. Interpolate
+\[
+ Q(i,Y)=P_i(Y)U_i(Y),\qquad
+ \deg Q\le8M,\quad\deg U_i\le8M-2D
+\]
+in the ordinary unshifted coordinates $X,Y$. The excess of unknowns is $\binom{8M+2}2-24M(2D)>0$. A nonzero solution has $Q\ne0$. There are fewer than $B_s^2$ rows with log coefficient bound $8M\log(24M)+4ch$. A full-rank minor and one further column give integral coefficients of log size at most $L=B_s^4(1+4ch)$ by the factorial determinant bound. This includes the rank-zero case by taking a coordinate vector.
+
+The lcm of the $T-i$ divides $Q(T,S)$ and has log at least
+\[
+ (8/9)24Mh-\binom{24M}2\log(24M)>16Mh+L+2\log B_s.
+\]
+Indeed pairwise gcds divide the shift differences and $4B_s^4c<1/1024$. The right side bounds $\log^+ |Q(T,S)|$, so the evaluation vanishes. This contradicts Proposition~\ref{shortprop}.
+\subsection{Univariate moments}
+Use the successful shift and put $t=t_0$, $y=S$.
+Set $l=2D+1$, $z=(1,y,\ldots,y^{2D})$, and use the lattice
+\[
+ \Lambda=\mathbb Z z+t\mathbb Z^l .
+\]
+Its dual consists of $b/t$ with $b\in\mathbb Z^l$ and $t\mid b\cdot z$. The preceding exclusion implies its first minimum exceeds $\exp(4ch)/t$. Minkowski's second theorem for the lattice and its dual, using the inscribed cube in the unit ball, bounds the product of all paired Euclidean minima by $l^l$. Each paired product is at least 1 by dimension and integrality of the dual pairing. Thus there are $l$ independent vectors of norm at most $l^l t\exp(-4ch)$.
+
+The polynomial $\det(v_{i+j})_{0\le i,j\le D}$ is nonzero since setting $v_D=1$ and all other entries zero gives an anti-diagonal permutation matrix. After the independent change of variables it is still nonzero and has degree $D+1$. By univariate interpolation in succession there is a combination of the independent vectors with coefficients in $\{0,\ldots,D+1\}$ giving a nonzero determinant $\Delta$. Therefore one obtains integers
+\[
+ v_j=u y^j+t w_j\quad(0\le j\le2D),\qquad
+ 0\le u<t,\quad |v_j|\le t\exp(-2ch),\quad |w_j|\le1+|y|^j,
+\]
+using $l^{l+1}(D+1)<\exp(2ch)$. In particular all these data precede the prime.
+The numerical margin is $l^{l+1}(D+1)<\exp(2ch)$, since its logarithm is less than $R^2$. All these integers precede the choice of prime.
+
+\subsection{Integer prime vanishing}
+We state the criterion from \cite{aac6} in the normalization used here. The source is the theorem \texttt{cardConditionArithmetic\_2} in the rational polynomial method. In this statement only, $a$ denotes a cardinality bound and $M$ an exclusion integer.
+For three finite types $\iota,\kappa,\phi$ each of cardinality at most $a$, $0<a\le k$, $0<n\le k$ and $s\le k$, one gets \textbf{IntegerPrimeVan\allowbreak{}ishingCriterion} for $n,s,k$ with both $J_0$ and $Q$ equal to the same natural number $F(a,s,n,k)$ defined below.
+
+Let $\lambda(z)=\log\max(1,|z|)$ for integers, with natural logarithm here. The real $J$ satisfies $J_0\le J$. There are an integer tuple $z$, integer polynomials $\rho_i,u_{jf}$, natural exponents $g_{jf}$, real weights $\tau_l,\gamma_j$ and an integer $M$.
+
+\par\smallskip\noindent$\bullet$ For all $l$, $\lambda(z_l)\le\tau_lJ$ and $\tau_l\le1/4$.
+\par\smallskip\noindent$\bullet$ Every $\rho_i$ has degree at most $k$, every coefficient $b$ satisfies $Q\lambda(b)\le J$, and $\rho_i(z)=0$.
+\par\smallskip\noindent$\bullet$ For each $0\le j<s$, every $u_{jf}$ satisfies the same degree and coefficient bounds, $g_{jf}\le k$, $u_{jf}(z)>0$ and $\lambda(u_{jf}(z))\le J/4$. The values at each fixed $j$ are pairwise coprime as $f$ varies. The inequalities are $0\le\gamma_j$ and $\gamma_j+1/k\le\sum_f g_{jf}\lambda(u_{jf}(z))/J$.
+\par\smallskip\noindent$\bullet$ $M\ne0$ and $\lambda(M)\le kJ$.
+
+Then some prime $p>k$ not dividing $M$ gives vanishing for every member of the indicated depth-$s$ \textbf{null} subspace at the Witt evaluation of $z$. The statement supplies one such prime. Replacing both $J_0,Q$ by a common larger bound makes all input requirements at least as strong.
+For depth $s=3$ the source constant is as follows. Here $c'$ is local to this formula.
+
+\[
+\begin{aligned}
+k'&=1000k^8,\quad c'=126a,\quad d=c'n,\qquad Z=2k'+2,\\
+U&=Z^{26d+50},\qquad E=Z^{24},\\
+v&=2\left\lfloor\sqrt{\lfloor\log_2(6d)\rfloor+1}\right\rfloor+3,\\
+W&=4\cdot2^{c'(\lfloor\log_2 n\rfloor+2)n^2v^2}
+       (128n^3v^2d^4E^4)^d,\\
+m&=(U+1)W^2,\\
+L&=\left((100m^3)^{200}3^{100n^2}\right)^{530(84n+94+2000)},\\
+F(a,3,n,k)&=\left(10^4k^8\left((L+1)U+1\right)\right)^2.
+\end{aligned}
+\]
+
+
+This is the specialization of the factors $(4s+2)(2s+3)a$, $(4s+14)d+10(s+2)$ and $4s+12$ in the depth formulas of \cite{aac6}. The innermost maximum is 2000 since $n=22$.
+
+\subsection{A dictionary for the vanishing spaces}
+Use Witt length $n$, recursion depth three, and $P=p^{n-1}$. Over the algebraic closure of $\mathbb F_p$, idealMvPowerSer\allowbreak{}ies is the polynomial ring in slots $Z_{lj}$, $0\le j<n$, with slot weights $p^j$. The function natDegreeBound divides by $P$, so submoduleDep $\tau,\gamma$ means every monomial satisfies $\sum_{lj}\tau_l p^j I_{lj}\le\gamma P$. Denote the space with $\tau=1,\gamma=k$ by $D_k$. The index third submodule with parameters $1,1$ means weight \textbf{at least} $P$. Write $r_i=\rho_i(Z)$ using Witt operations. Then the discrepancy space is the span $A_r$ of products of slots of $r_i$ indexed by discrepancy monomials of weight in $[P,kP]$. In particular $r_{i0}^P\in A_r$. The scalar polynomial grpOver of an integral polynomial $u$ reduced modulo $p$ is $u(Z_0^P)$, using ordinary arithmetic. Truncation to length $n$ does not affect any slot used here. Evaluation ev at wittVector\_2 uses the integer homomorphism into Witt vectors, so base slots reduce modulo $p$.
+
+Starting with the zero subspace, null at step $j+1$ includes every polynomial $F\in D_k$ of $\tau$-weight at most $\gamma_jP$ satisfying, for every factor $f$ separately,
+\[F\in\big(\langle U_{jf}\rangle+A_r+N_j\big)D_k,\qquad U_{jf}=u_{jf}(Z_0^P)^{g_{jf}}.\]
+Products are linear spans of products. Each $N_{j+1}$ includes $N_j$. Merely requiring jets to vanish at listed points would not justify this membership.
+
+We use $\mathcal D_u$ for the normalized degree space and $\mathcal A=A_r$. Weights for a label $z$ are $\tau_z=w_z h/J$; thus the cost of a monomial is its normalized degree in each label multiplied by $w_z$, summed over labels. A cap $C'$ means $\gamma=C'h/J$. An ordinary polynomial is a polynomial in powered base slots. We use $N_0$ below also for a numerical exponent, never for the zero space in a membership formula.
+
+\subsection{The three tests}
+Write $n=22$, $A=2^{200}$, $\sigma=0.801880$, $b=\lfloor\sigma A\rfloor-24$. The first 42 labels are $T,S$ and twenty pairs $d_{\nu i},q_{\nu i}$ with the twenty equations above. Add the five roots and twenty quotients $h_{\nu i}=Y_i/d_{\nu i}$ with equations $M_i=Y_i^2$, $Y_i=d_{\nu i}h_{\nu i}$. Include $t_0=T-i$ and $v_j=uS^j+t_0w_j$ as equations in the enlarged system. Here the subscripted $w_j$ in the moments are integers, not costs.
+
+Put $M_1=8(D+2)^2$, $J=16M_1h$, depth 3. To the 67 labels just listed add $t_0,u$ and the $2(2D+1)$ moment and quotient labels, with the shift and moment equations. This gives $71+4D$ labels. All equation and divisor counts are smaller. Use the exclusion integer $TS t_0\Delta\prod_iY_i$, nonzero with log absolute value below $(12+3(D+1))h+\log((D+1)!)<kJ$. Costs use the actual log-plus weights divided by $h$. All label weights are at most $4M_1$. The shift coefficient has $\log(24M)<16M_1$. The bound $h>F_{\rm AAC}$ thus suffices for its coefficient condition too.
+
+Take the first ten pair divisors with exponent $b$ and cap $b\sum_\nu w_{u_\nu}-1$. Use $t_0$ to exponent $g_0=N_0-2R^2+1$ at step two, where
+\[ N_0=R^4/c,\quad w=\log(t_0)/h,\quad
+ \text{cap}=N_0(w-c)+4R^2 . \]
+Here $8/9<w\le2$. Slack is at least $R^4-10R^2>1$. At step three use the positive signed product of $T,S$ to exponent $K=R^{80}/c$, with cap $K(w_T+w_S)-1$. Pad by unit positions to ten. Since $16M_1<k$ these slacks suffice, and all degrees and positive divisor sizes satisfy the criterion. These data precede the choice of \textbf{one} prime $p>k$ for all three steps. 
+In the first step $u_\nu$ is the product of its two divisor labels. The weights of all original labels are at most 2; the moments and quotient labels have weights at most $4M_1$ by their size bounds. Thus every $\tau$ is at most $1/4$. All exponents are below $k$ and every coefficient has log-plus at most $\max(\log(24M),\log16)$. The cost slack of one suffices since $J/h<k$. The ceiling $h>F_{\rm AAC}=F(71+4D,3,22,k)$ is verified at the end. Fix the resulting $p$ and put $P=p^{21}$.
+
+
+\section{Five square contacts}\label{contact}
+In this section only, $D=AP$ denotes a degree in raw units and $b=\sigma q$ denotes a contact length, not the integer exponent in Section~\ref{prime}. All degrees in a specified Witt vector are weighted slot degrees.
+Set
+\[
+ n=22,\quad m=2n-1,\quad A=2^{200},\quad
+ q=27,\quad C=2q,\quad L=10.83,\quad b=.801880q .
+\]
+For any prime $p>4$ write $P=p^{n-1}$, $D=AP$, $d=D/q$. Work over the algebraic closure of $\mathbb F_p$. On two Witt vectors of length $n$ each slot $j$ has degree $p^j$ and energy $jp^j$ for $0\le j<n$. These quantities are added over the factors of a monomial. Write $M_i=T+iS+i^2$ for the five Witt affine forms, with $i=0,\ldots,4$.
+
+There is a nonzero scalar polynomial $f(T,S)$ in the slots with degree $\le Cd=2D$ and energy $\le md$. It has the following properties.
+
+\par\smallskip\noindent$\bullet$ In coordinates $U=M_i,V=S$ every monomial has degree at least $Ld$ in $U$. In particular its $T$ degree in the original coordinates is at least $(L/q)D$.
+\par\smallskip\noindent$\bullet$ In each such coordinate system, after substituting $U=G^2$ by Witt operations, all terms are divisible by $G_0^{\lceil bd\rceil}=G_0^{\lceil .801880D\rceil}$.
+
+Each assertion remains true with complement $V=M_j$ for any $j\ne i$. Changing a complement while fixing $U$ cannot lower the $U$ degree of an existing factor, or remove a power of $G_0$ after substitution. Consequently in pair coordinates $U=M_i,V=M_j$ one may substitute both squares independently, obtaining divisibility by the product of the two powers of the respective base slots.
+
+The Witt coordinate facts used here are the usual ones. Affine changes with constant Witt coefficients and their affine inverses preserve the upper degree and energy bounds. Substituting $G^2$ doubles the degree of the affected Witt variable term by term and does not increase energy. To see the latter, addition is homogeneous in the slot degrees and a slot $j$ uses only slots $\le j$. In characteristic $p$ split each vector into a sum of shifted Teichmüller vectors. The product of summands at slots $a_1,a_2$ has a single entry $x^{p^{a_2}}y^{p^{a_1}}$ at slot $a_1+a_2$ if this is below $n$, and is zero otherwise. Its energy is $(a_1+a_2)p^{a_1+a_2}$. Addition then gives the asserted energy bound. Multiplication by constants is covered by assigning their variables degree and energy zero after specialization.
+
+\subsection{The shared low-degree conditions}
+
+Let $\mathcal V$ be the full space with the stated upper degree and energy bounds. In the dual space let $B_i$ be the span of the coefficient functionals in the first bullet that must vanish, indexed by degrees $<Ld$ in $M_i$. This span is independent of the choice of complementary affine form, since its annihilator is independent of that choice. Every pair of distinct marks gives an invertible affine transformation since $p>4$.
+
+Impose $B_0,\ldots,B_4$ in order. The total codimension is the sum of their dimensions minus
+\[
+ \sum_{i=1}^4 \dim\left(B_i\cap\sum_{j<i}B_j\right). \tag{6.1}
+\]
+For each $j<i$, all coefficient functionals in coordinates $(M_i,M_j)$ having both degrees $<Ld$ lie in $B_i\cap B_j$. We lower-bound the rank of these combined lists as $j$ varies.
+
+Fix $i$ and write $U=M_i,V=S$, $V_j=M_j=U+(j-i)V+(j^2-i^2)$. Group monomials in the source by their entire $U$ monomial and the exponent vector of their positive $V$ slots, leaving the base exponent in $V_0$ free. Group target monomials in the same way with $V_j$ replacing $V$. For each group write $u$ for the entire $U$ degree divided by $d$, and $v$ for the positive $V$ degree divided by $d$. Use only groups satisfying the energy bound and $u<L,v<L$. For a group the number of source columns is
+\[
+ a_0=\lfloor(C-u-v)d\rfloor+1,
+\]
+and for each of the $i$ target lists there are $a_1=\lceil(L-v)d\rceil$ rows. All these rows are allowed since $2L<C$.
+
+In the inverse transformation every slot of $V$ is a nonzero constant times the same slot of $V_j$, plus an expression involving lower $V_j$ slots and $U$. Order first by the positive $V$ exponents lexicographical\allowbreak{}ly starting at the highest slot. A coefficient with unchanged positive exponents can arise only from taking every diagonal term on those slots. For this diagonal part the positive $U$ exponents stay unchanged. The base transformation
+\[
+ V_0=\frac{(V_j)_0-U_0-(j^2-i^2)}{j-i}
+\]
+can only increase the $U_0$ exponent. Thus the grouped matrix is block triangular, ordering the $U_0$ exponents in the appropriate direction after the positive exponents.
+
+In each diagonal block the map on polynomials in $V_0$ of degree $<a_0$ extracts the first $a_1$ Taylor coefficients at each point $-i-j$ with $j<i$, up to nonzero scalar factors. These centers are distinct modulo $p$. Its kernel consists exactly of the polynomials divisible by $\prod_{j<i}(V_0+i+j)^{a_1}$. Its rank is $\min(a_0,i a_1)$ in every characteristic here. Choosing a full-rank square minor in each diagonal block and taking their union proves the rank lower bound obtained by adding the block ranks. This reasoning does not require any independence assumption about three different coefficient systems.
+
+Write $X,Y$ for the normalized \textbf{positive-slot} degrees of $U,V$ respectively. At fixed positive exponents there are at least $(L-X)_+d$ choices of the $U_0$ exponent in the groups above, where $x_+=\max(x,0)$. For each such choice the rank is at least $d\,b_i(Y)$, with
+\[
+ b_i(Y)=\min\{i(L-Y)_+,(C-L-Y)_+\}.
+\]
+Thus (6.1) saves at least $d^2 S(X,Y)$ per positive exponent array, where
+\[
+ S(X,Y)=(L-X)_+\sum_{i=1}^4 b_i(Y). \tag{6.2}
+\]
+
+\subsection{Dimension and the other constraints}
+
+Normalize counts by the number of positive-slot exponent arrays with energy $\le md$, times $d^2$. Use uniform expectation on those arrays. The complete dimension is bounded below by the expectation of
+\[
+ D_0(X,Y)=\tfrac12(C-X-Y)_+^2
+\]
+by counting base exponents in a right triangle. For each mark the low-degree cost is bounded above, up to lattice rounding, by the expectation of
+\[
+ D_1(X,Y)=\int_0^L {\bf1}_{X\le t}(C-t-Y)_+\,dt .
+\]
+Here $t$ is total degree in $U$ divided by $d$.
+
+After imposing all the low-degree conditions, put $U=G^2$ in a single mark system. In this new expansion use $X,Y$ for the normalized positive-slot degrees of $G,V$. If $t$ is half the normalized total degree of $G$, then $t\ge L$, and $V$ has normalized degree at most $C-t$. To remove an offending term, its base-slot exponent in $G$ must be $<bd$. Thus $2t-X<b$.
+
+\paragraph{A second interpolation after squaring}
+
+Work modulo $G_0^{\lceil bd\rceil}$. Let $\mathcal W$ be the space of possible offending monomials subject to these bounds, energy $\le md$ and even total $G$ degree. The four changes of complementary variable
+\[
+ V_j=G^2+(j-i)V+(j^2-i^2),\qquad j\ne i,
+\]
+act invertibly on this space of residue classes. Indeed they preserve the ideal defining the quotient, cannot lower the $G$ degree, and preserve its parity. They cannot increase the degree bound when the $G$ degrees are counted with factor $1/2$, or the energy bound with the ordinary energy weights. The same applies to their inverses. These assertions follow by expressing each change as a Witt affine operation on $(U,V)$ followed by $U=G^2$, leaving existing $G$ factors unchanged.
+
+In each of these four systems all the coefficients with total $V_j$ degree $<Ld$ are already zero on the actual image. Before squaring this is the low condition for mark $j$ in coordinates $(M_i,M_j)$. Substituting for $M_i$ and reducing modulo a power of $G_0$ preserve it. Thus the rank of the remaining contact conditions at $i$ is bounded by the dimension of the common kernel of the four new low-degree coefficient maps on $\mathcal W$.
+
+\paragraph{Earlier contacts supply additional rows}
+
+Impose the five square-contact conditions successively in order $i=0,\ldots,4$, always restricting the source to the common kernel of the preceding conditions. In addition to the four low-degree maps just described, the current image in $\mathcal W$ is killed by the following maps for $j<i$. Change from $V$ to $V_j$, then substitute $V_j=B^2$ with an independent Witt variable $B$, and reduce modulo $B_0^{\lceil bd\rceil}$. Indeed the resulting residue, already taken modulo $G_0^{\lceil bd\rceil}$, can equally be formed in coordinates $(M_i,M_j)$ by first substituting $M_j=B^2$ and reducing, and only then substituting $M_i=G^2$ and reducing. The first of these operations gives zero by the preceding contact at $j$. The two substitutions commute in the two independent coordinates.
+
+Group the source columns by a fixed entire $G$ monomial of normalized half-degree $t$ and fixed positive exponents of $V$ with normalized degree $Y$. For $Y\le C-t$ there are $a_0=\lfloor(C-t-Y)d\rfloor+1$ columns. For all four $j\ne i$ there are ordinary target rows with the same $G$ and positive exponents, and base exponent $r$ in $V_j$ satisfying $0\le r<a_0$ and $r<(L-Y)d$. For each $j<i$ add rows for the contact map to the residue in $B$, with the same $G$ and positive exponents, and exponent $2r+Yd$ in $B_0$, for
+\[
+ 0\le r<a_0,\qquad (L-Y)d\le r<(b-Y)d/2.
+\]
+Such a row survives since $2r+Yd<bd$. The inputs with lower $r$ are already covered by the ordinary rows.
+
+The selected maps together are block triangular by the preceding argument. In a positive slot $u$ the square of $B$ has the form $2B_0^{p^u}B_u$ plus terms in lower slots, as follows by the shifted Teichmüller product formula. Thus the positive exponent vector can only decrease lexicographical\allowbreak{}ly starting at the highest slot, both during the complement change and in squaring. To keep it unchanged, every positive factor must use its diagonal term twice. For the unchanged positive vector, the $G$ monomial remains fixed except that the $G_0$ exponent can increase when expanding the base change with $G_0^2$. The base power $r$ of $V_j$ maps in the diagonal part of squaring to base exponent $2r+Yd$, with a nonzero constant factor. Reduction merely deletes terms with excessive base exponents. Selected rows from distinct groups are distinct since their positive exponents and entire $G$ monomials label them. Consequently the diagonal block for each group again extracts initial Taylor coefficients of the free base polynomial at the distinct centers $-i-j$, up to nonzero scalars. The initial segment lengths may differ by center.
+
+Let
+\[
+ A_*(Y)=\big((Y+b)/2-\max(Y,L)\big)_+,\qquad
+ H_i(Y)=Y+4(L-Y)_++i A_*(Y).
+\]
+At each of the $4-i$ ordinary centers the number of initial orders before capping at $a_0$ is at least $d(L-Y)_+$. At each of the $i$ remaining centers it is at least $d\max((L-Y)_+,(b-Y)/2)$. These assertions follow by counting all integers from 0 below the respective real thresholds. By Hermite interpolation the rank in the group is at least the minimum of $a_0$ and the sum of these lower bounds. Therefore the number of remaining columns is at most
+\[
+ d(C-t-H_i(Y))_++1.
+\]
+This gives the following upper bound on the normalized dimension cost of contact $i$, up to rounding, by taking expectations over the positive exponent arrays.
+\[
+ D_{2,i}(X,Y)=\int_L^C {\bf1}_{2t<X+b}(C-t-H_i(Y))_+\,dt.
+\]
+The admissible half-degrees $t$ have mesh $1/d$ because the full degree in $G$ is even. We have dropped $2t\ge X$, which only increases the upper count. The argument never assumes surjectivity onto $\mathcal W$.
+
+It suffices therefore to prove positivity, including rounding errors, of the mean of
+\[
+ W(X,Y)=D_0-5D_1+S-\sum_{i=0}^4D_{2,i}.\tag{6.3}
+\]
+Each of the ten upper counts costs at most $10(C+1)/d$ in additional rounding error. Indeed the sections for the base variable are decreasing in $t$ on the relevant interval, bounded by $C$, over a range of length at most $C$. Endpoint rounding costs at most two mesh intervals, and rounding the free base exponent costs at most one extra lattice point per section. The lower counts require no rounding deduction.
+
+\subsection{Passage to a simplex}
+Take cells of widths $jp^j/d$ with lower ends $jp^j I_{\ell j}/d$ for all positive-slot exponents $I_{\ell j}$, $1\le j<n$ and $\ell=1,2$. Their union contains the simplex of nonnegative coordinates summing to at most $m=43$ and lies in the simplex of radius $m+\eta$, where
+\[
+ \eta=5nq/(2A)<10^{-50}.
+\]
+Indeed $\sum_{j=1}^{n-1}jp^j/P\le n\sum_{r\ge0}p^{-r}\le 5n/4$. The excess volume relative to the smaller simplex is at most $\exp(\eta)-1\le 2\eta$. Define $X,Y$ at continuous points by summing each block with weights $1/j$. Each differs from its value at the cell's lower corner by at most $5q/(4A)<10^{-50}$.
+To check the transfer to discrete arrays, the signed integrand is at least $-5C^2>-15000$, since the ten negative counts are bounded by $C^2/2$ and the overlap savings are nonnegative. A Lipschitz bound is $2C+5(C+L)+20L+(35/2)(C-2L)<1500$ by bounding the piecewise slopes. The shell width $\eta=5nq/(2A)$, volume excess at most $2\eta$, corner displacement $\le5q/(4A)$, and rounding bound $200(C+1)q/(A5^{21})$ together cost less than $10^{-40}$ by the script.
+\subsection{A joint distribution on the simplex}
+
+Add a slack coordinate so the $m$ nonnegative coordinates sum to $m$. Then $X,Y$ have the joint law of the two maxima of disjoint blocks of $n-1$ coordinates on this simplex. To see this, order each block in decreasing order $s_1\ge\cdots\ge s_{n-1}$ and set $s_n=0$. The transformation to $t_j=j(s_j-s_{j+1})$ maps the ordered region onto the nonnegative orthant, has constant Jacobian, and preserves the block sum. In addition $s_1=\sum_j t_j/j$. Symmetry and constant density give the claimed joint law.
+
+Put $F(x,y)=\Pr(X\le x,Y\le y)$ and $F_y(y)=\Pr(Y\le y)$. For $x,y\ge0$ inclusion-exclusion gives
+\[
+ F(x,y)=\sum_{i,j=0}^{n-1}(-1)^{i+j}
+ {n-1\choose i}{n-1\choose j}
+ \left(1-\frac{ix+jy}{m}\right)_+^{m-1}. \tag{6.5}
+\]
+Each specified intersection translates the simplex by $x$ in $i$ coordinates and $y$ in $j$ others. The marginal uses only $i=0$. All terms are included.
+
+Write $R(z)=\int_0^L\int_0^{z_+}F(x,y)\,dy\,dx$, $z_i=((i+1)L-C)/(i-1)$ for $i=2,3,4$, and $\Omega_i=\{t\ge L,\ y\ge0,\ t+H_i(y)\le C\}$. The expectations in (6.3) satisfy
+\[
+\begin{aligned}
+\mathbb E D_0 &=\int_0^C \int_0^{C-x} F(x,y)\,dy\,dx,\\
+\mathbb E D_1 &=\int_0^L \int_0^{C-x} F(x,y)\,dy\,dx,\\
+\mathbb E S &=10R(L)-\sum_{i=2}^4(i-1)R(z_i),\\
+\mathbb E D_{2,i} &=\int_{\Omega_i}H_i'(y)\big(F_y(y)-F(2t-b,y)\big)\,dt\,dy .
+\end{aligned} \tag{6.6}
+\]
+The first two formulas follow by integrating indicators. For the saving, $b_1(Y)=(L-Y)_+$ and $b_i(Y)=i(L-Y)_+-(i-1)(z_i-Y)_+$ for $i\ge2$. For the last formula, $2L\ge b$ and
+\[
+ (C-t-H_i(Y))_+=\int_Y^\infty H_i'(y){\bf1}_{t+H_i(y)<C}\,dy.
+\]
+This follows by integrating the derivative of the left side as a function of $Y$, using that it vanishes for $Y$ large. The factor $H_i'$ can have either sign. On the four intervals with endpoints $0,2L-b,L,b,C-L$ its doubled slopes are $-6,i-6,2-i,2$ respectively, meaning $2H_i'(y)$ takes these four constant values. Each interval cuts the domain into a trapezoid, a triangle or the empty set by intersecting $L\le t\le C-H_i(y)$ with that interval. Endpoints have measure zero. This describes all integrals by polygons with rational vertices.
+
+\subsection{Reproducible integration}
+
+The script \textbf{budget.py} uses only integer arithmetic for all bounds. Floating-point numbers occur only in the printed diagnostics. Every integral of a term in (6.5) is evaluated over triangles. Use the common coordinate denominator $U=3\cdot10^{10}$, making even the intersection coordinates and the three $z_i$ integral after scaling. For a triangle let $\Delta$ be the absolute determinant of its two edge vectors in scaled coordinates. At its three vertices evaluate the affine function $mU-iUx-jUy$, with $(x,y)$ the CDF arguments, and denote the values in sorted order by $a,b',c$. For a marginal set $i=0$. Define
+\[
+ f(z)=z^2\left(\frac{z_+}{mU}\right)^{m-1}.
+\]
+The required integral equals
+\[
+ \frac{\Delta}{U^2 m(m+1)}f[a,b',c], \tag{6.7}
+\]
+where the bracket is the second divided difference. Indeed $f''(z)=m(m+1)(z_+/(mU))^{m-1}$. Integrating the second derivative at a barycentric combination of the three arguments over the unit triangle gives the second divided difference by two applications of the fundamental theorem of calculus. Repeated arguments use $f[a,a]=f'(a)$ and $f[a,a,a]=f''(a)/2$.
+
+In \textbf{budget.py}, use the integer denominator $(mU)^{m-1}$, so each initial power is represented exactly. The script rounds divided differences and all subsequent nonintegral quotients outward by integer division and respects signs, including negative slopes, throughout. For every clipped polygon it checks integrality of the scaled intersection coordinate. 
+Using integer floors for positive lower bounds and ceilings for the subtracted terms gives a mean at least $2762969/10^9$. The triangle computation uses (6.7) also with repeated arguments, taking derivatives in the divided difference.
+\subsection{Restricting the second vector}
+Additionally require the positive-slot energy of $S$ alone to be at most $.824\cdot43d$. The cell argument discards a fraction of arrays bounded in volume units by $1.01$ times the upper tail of $\operatorname{Beta}(21,22)$ at $.8239$. Indeed $.8239(43+\eta)<.824\cdot43$. The exact binomial tail sums from 0 through 20 in 42 trials. The calculation includes index 21 as well for a conservative upper bound. There are fewer than $1460d^2$ choices for base exponents per array, so this costs less than $0.002458748$ in the same units. Therefore a nonzero $f$ remains with the above energy cut, total energy $\le43d$, raw degree $\le2AP$, minimum $T$-degree $\ge Ld$, and all five square contacts $\ge\lceil\sigma AP\rceil$.
+Indeed the 21 coordinates for the second vector and the remaining 22 coordinates have aggregate distribution given by simplex slicing: the slice density is proportional to $z^{20}(1-z)^{21}$. The extra inequality need only be imposed on the initial monomial space. A discarded array removes at most the number of its possible base monomials, bounded by $(54d+1)(54d+2)/2<1460d^2$. The margin after the cut is at least \[
+ \frac{2762969-2458748}{10^9}-10^{-40}
+ =\frac{304221}{10^9}-10^{-40}>0.
+\]
+
+
+\section{Nilpotent flow and first-step membership}
+Return to the divisor exponent $b$ in Section~\ref{prime}. Retain $L=10.83$, $q=27$ and $\sigma=.801880$. Take
+\[
+ a=\lfloor 5\cdot1880 A/(6\cdot10^6)\rfloor-100,\qquad
+ b=\lfloor\sigma A\rfloor-24.
+\]
+Define $D_I f=[U^I]f((T,S)\oplus U)$ and $L_3=\omega/2$.
+
+For ordinary Witt translation coefficients $D_I f$, put
+\[
+ \omega(I)=6\sum_{j=0}^{21}p^j I_{T,j}+6I_{S,0}
+                    +2\sum_{j=1}^{21}p^j I_{S,j}.
+\]
+We will prove there is a single ordinary polynomial $\mathcal U_0$ on the two powered base slots of degree below $2^{50}A$, nonzero at evaluation, such that
+\[
+ \mathcal U_0D_I f\in (N_1+\mathcal A)\mathcal D_{2^{50}A}
+                     \qquad(\omega(I)\le6aP).                    \tag{7.1}
+\]
+In particular all mixed derivatives through ordinary raw order $aP$ are covered. Pure positive-slot increments of $S$ are covered through raw order $3aP$. The profile is subadditive under iteration of translation coefficients. In Witt addition, a slot $j$ uses only slots with indices at most $j$, with ordinary raw weight exactly $p^j$ in each monomial. The cost per unit raw weight in $\omega$ is nonincreasing along either vector. Thus a coefficient of a double translation can only involve single-translation coefficients with $\omega$ at most the sum of the two costs. This observation will be used on the unmodified derivative identities, before multiplying by $\mathcal U_0$.
+
+\subsection{An exact flow preserving the square equations}
+
+On the polynomial ring in $T,S,Y_0,\ldots,Y_4$ over $\mathbb Z[1/21!]$ define the derivation $\mathscr D$ by
+\[
+ \mathscr D T=\mathscr D Y_0=0,\quad \mathscr D S=B=\prod_{i=1}^4Y_i,\quad
+ \mathscr D Y_i=\frac i2\prod_{\substack{1\le j\le4\\j\ne i}}Y_j
+ \quad(1\le i\le4).
+\]
+It annihilates each $M_i-Y_i^2$ by differentiation. Let $\xi$ be the Witt vector with zero base and independent positive slots. Then $\xi^{22}=0$ over every characteristic-$p$ coefficient algebra in use, and $21!$ is a Witt unit. Evaluate the substitutions
+\[
+ S^*=\sum_{l=0}^{21}\frac{\mathscr D^l S}{l!}\xi^l,\qquad
+ Y_i^*=\sum_{l=0}^{21}\frac{\mathscr D^l Y_i}{l!}\xi^l
+\]
+by Witt operations. The higher Leibniz formula modulo $\xi^{22}$ gives
+\[
+ T+iS^*+i^2=(Y_i^*)^2+(M_i-Y_i^2),\qquad (Y_i^*)_0=(Y_i)_0 .
+\]
+The variables $Y_i$ here are independent Witt labels, so these are polynomial identities before imposing any discrepancies.
+
+Use $W_t(T,S^*)=\prod_{i\ne t}(T+iS^*+i^2)$ for $t=0,1$, a free Witt increment $\eta$, and an ordinary scalar increment $\lambda$ with Teichmüller representative $[\lambda]$. Set
+\[
+ T'=T-W_1(T,S^*)\,\eta,\qquad
+ S'=S^*+W_1(T,S^*)\,\eta+W_0(T,S^*)[\lambda].
+\]
+By expansion, $M_i(T',S')$ is a multiple of $T+iS^*+i^2$, since the increment has coefficients $i-1$ and $i$ respectively. The order of the substitutions matters.
+
+\subsection{Coefficients in the first null space}
+
+Assign the increments $\eta_j,\lambda,\xi_j$ the respective costs $6p^j,6,2p^j$ in raw units. Every coefficient of $f(T',S')$ in these increments of cost $\le6aP$ belongs to $N_1$.
+
+For the height check, first treat $S^*$ as an independent variable. by homogeneity, each coefficient at ordinary raw weight $w$ in $(\eta,\lambda)$ has raw degree at most $2AP+3w$, and minimum $T$-degree at least $(L/q)AP$. Indeed $W_1$ contains $T$, so the substitution for $T$ retains this minimum. The original variables in this estimate are assigned raw weight 1 at base and $p^j$ in slot $j$. The expression for $S^*$ is independent of $T$. Moreover $\mathscr D^l S$ has weighted degree at most $2+2l$ on assigning weight 2 to $S$ and 1 to each root. Each differentiation replaces a variable by a polynomial of weight at most 2 more than that variable. After Witt evaluation slot $j$ respects these same upper bounds multiplied by $p^j$, by homogeneity of Witt addition and multiplication. Equivalently, assigning $\xi_j$ negative weight $-2p^j$ bounds the weight of $(S^*)_j$ by $2p^j$. Thus a further coefficient of ordinary raw weight $w'$ in $\xi$ has cost at most
+\[
+ 4A-2(1-r)(L/q)A+(6w+2w')/P .
+\]
+The original estimate therefore still applies. Its gap from $b(4+r)$ is at least $5b-4A-6a\ge20$ since $2L/q\ge\sigma$. The loss from the prime 2 is at most $12b/h<1$. Ordinary normalized degree in the variables of the system is at most $4A+6a<5A$ by the same argument, assigning 2 to both $T,S$ and 1 to all roots.
+
+Here is the discrepancy check for a pair $\nu=\{i,j\}$. Solve the two independent mark equations in the Witt ring, using for $l=i,j$ the substitutions
+\[
+ Y_l=G_l h_{\nu l}+\Lambda_l,\qquad
+ M_l=Y_l^2+\Theta_l .
+\]
+All other roots remain independent. Fix one index $l$ and abbreviate $G=G_l$, $g=G_0$. Scale both $\Lambda_l,\Theta_l$ by $[g]^{24}$. The new base slot of $Y_l^*$ is
+\[ g\,u,\qquad u=(h_{\nu l})_0+g^{23}(\Lambda_l)_0 . \]
+In the polynomial ring localized at $u$, $[g]^{24}$ is divisible by $(Y_l^*)^2$. Indeed $[gu]^{24}$ is divisible by $(Y_l^*)^2$ by the nilpotence calculation below, and $[u]$ is a unit. Therefore $T+lS^*+l^2=(Y_l^*)^2+[g]^{24}\Theta_l$ is a multiple of $(Y_l^*)^2$, as is the final translated mark. Apply the square-contact identity of $f$ with freely varying cofactor and complementary coordinate. The resulting translated polynomial is divisible by $g^{\lceil\sigma AP\rceil}$ in this localization. Since $g\nmid u$, divisibility holds already in the original polynomial ring. Freeness of the quotient label $(h_{\nu l})_0$ is important here.
+
+Removing the scaling for terms of combined discrepancy weight $<P$ costs at most $24P$. The argument for the other index uses independent discrepancy variables and the other free $G$-label, giving the factor $(G_{i0}G_{j0})^{bP}$. Restore $G_l=d_{\nu l}$ and the four discrepancies at their original formal Witt expressions. Higher-weight terms use the discrepancy subspace exactly as in the discrepancy dictionary. The pair substitutions multiply degrees by at most four, and restoration of the degree-two equations by at most two, so $40A$ covers the required degrees. This proves the first-step membership claimed at the start of this section.
+
+\subsection{Inverting the increments with a polynomial degree bound}
+
+Let $U=T'-T$ and $V=S'-S$ in the Witt ring. Regard the map from $(\eta,\lambda,\xi)$ to $(U,V)$ as a polynomial map of the individual slots. Put
+\[
+ \Pi_M=\prod_{i=0}^4 (T_0+iS_0+i^2),\quad
+ \Pi_Y=\prod_{i=0}^4(Y_i)_0,\quad \Pi=\Pi_M\Pi_Y .
+\]
+Localize the coefficient domain of raw slots at $\Pi$ and take formal power series in the slots of $U,V$ about zero. We give the details of the inverse to bound denominator and numerator degrees.
+
+The Witt expressions for $U,V$ before taking slots are sums of monomials in $\eta,[\lambda],\xi$ of positive ordinary degree, with Witt polynomial coefficients in the system labels. In slot $j$ every increment monomial has ordinary raw weight at least $p^j$. Its part of weight exactly $p^j$ comes from the Witt sum of the linear terms. Any monomial involving an increment of slot $j$ either is a single linear term of the slot map or has weight at least $2p^j$. To check the latter assertion, for a monomial of degree $d$ in the Witt expressions, its slot $j$ has increment weight $d p^j$ by separate homogeneity. In the addition law, terms other than the direct sum of slot $j$ involve exclusively lower slots. The same observation shows each monomial in $U_j$ contains $\eta$-variables of total raw weight at least $p^j$, since $U=-W_1(T,S^*)\eta$. Negation here is multiplication by a constant.
+
+The linear matrix is block diagonal by slot. With input order $(\eta_0,\lambda)$ at base, or $(\eta_j,\xi_j)$ at $j>0$, the block is
+\[
+ \begin{pmatrix}
+ -w_1^{p^j}&0\\ w_1^{p^j}&b_j^{p^j}
+ \end{pmatrix},\qquad
+ w_t=(W_t(T,S))_0,\qquad b_0=w_0,\quad b_j=B_0\ (j>0),
+\]
+where $B_0$ here denotes the base of $\prod_{i=1}^4 Y_i$. This follows from the linear term $\mathscr D S=B$ of the flow and Witt multiplication by a fixed vector. The matrix is invertible in the localization. The inverse series exist by recursively solving the equations in increasing ordinary polynomial degree in the input slots $U,V$. The upper row uses only the $U$ equation.
+
+The inverse substitutions for $\eta_j,\lambda,\xi_j$ have minimum $\omega$-weights at least $6p^j,6,2p^j$ respectively. To see this inductively, the first-row nonlinear terms have $\eta$-weight at least $p^j$ in ordinary raw units, yielding $6p^j$ in $\omega$. The second row at $j>0$ uses the weaker bound of $2p^j$ from ordinary raw weight, and at base all increments have weight 6. The linear terms satisfy these bounds as well. In particular all inverse series have minimum ordinary raw weights at least those of the slots they replace, by the same induction with ordinary raw weights.
+
+For an explicit size check, in slot $j$ every coefficient before inversion has normalized-variable raw degree at most $1000p^j$ in the original slots. Indeed $\mathscr D^l S$ has ordinary degree at most $2+2l\le44$ and the products defining $W_t$ have at most four such factors. Each inverse linear block uses denominators dividing $\Pi^{p^j}$. After clearing to this denominator each coefficient in the recursive equations, linear or nonlinear, has original-slot degree at most $2000p^j$. The estimates are raw, with weight $p^i$ for a variable of slot $i$.
+
+For clarity about repeated inversion, expand any term of a coefficient by successive use of the recursive equations. Associate to an occurrence at slot $j$ a weight $p^j$. A leaf is a single input slot. At a nonlinear node of weight $p^j$ the child weights sum to at least $p^j$, or at least $2p^j$ if any child has the same index $j$. All child indices are at most $j$. If the total leaf weight is $w$, the sum of the weights of \textbf{all} nodes is at most
+\[ (j+2)w-p^j \]
+for a tree rooted at $j$. This holds for a leaf. If all child indices are lower, apply the inductive bound $(j+1)w_i-p^{j_i}$ to each child subtree, add $p^j$, and use $w\ge p^j$. If some child has index $j$, use $(j+2)w_i-p^{j_i}$ and $\sum_i p^{j_i}\ge2p^j$. These are finite expansions since each nonlinear node has at least two children. Products of inverse coefficients use forests with the same additive estimate. Thus a coefficient of raw input weight at most $3aP$ has denominator dividing $\Pi^{69aP}$ and numerator of raw degree at most $2000\cdot69aP$ before clearing any unused common denominator.
+
+Let $\mathcal U=\Pi^{120aP}$. For $\omega(I)\le6aP$ the raw input weight is at most $3aP$. Substitute the inverse into the expansion of $f(T',S')$ and extract the increment coefficient $I$. By the minimum-weight bounds only the coefficients proved to be in $N_1$ in the cost calculation occur. Multiplication by $\mathcal U$ clears all denominators, with multiplier degrees below $2^{50}A$ even allowing the unused clearing factors. Thus $\mathcal U D_I f\in N_1\mathcal D_{2^{50}A}$.
+
+Set $\mathcal U_0=\Pi_M^{180aP}$. Since $120a$ is even and $(Y_i)_0^{2P}-(M_i)_0^P$ is the negative $P$-power of a base discrepancy, $\mathcal U-\mathcal U_0$ is a sum of those discrepancy powers times polynomials of degree at most $1200a$ in normalized units. After multiplying by $D_I f$ each such multiplier still has degree below $2^{50}A$. This proves (7.1). The polynomial $\mathcal U_0$ is ordinary in the two powered base variables and its evaluation is nonzero by exclusion of all root divisors.
+\paragraph{Details of the divisibility step.}
+If $G=[G_0]+V$ then $V^{22}=0$. Inverting $G^2$ after localizing at $G_0$ gives
+$\sum_{j=0}^{21}(-1)^j(j+1)V^j[G_0]^{-2-j}$. After multiplication by $[G_0]^{24}$ this is polynomial. Multiplying back gives the identity before localization by injectivity. The square contact also holds for a free cofactor $G^2Q$: over the generic locus $Q_0\ne0$ adjoin a square root of the base unit and lift it through the nilpotent ideal since 2 is invertible. The coefficients of powers of $G_0$ below the cutoff thus vanish identically. The numerical cost comparison uses $5b-4A-6a=481$ and $12b/h<1$.
+
+\section{Eliminating positive slots}
+Let $J_c(F)$ be generated by all Witt translation coefficients of $F$ through raw order $cP$. Here the index is local. A support is a set of allowed slots, downward closed in each vector; an element supported there depends on those slots alone.
+The precise AAC inputs here are \textbf{PrimeIsAlgClose\allowbreak{}dCondition\_5} and \textbf{PrimeInfiniteCo\allowbreak{}ndition\_4} in FactorialCondit\allowbreak{}ionMonicCondition.lean of [AAC06]. In those two types the natural parameters $\gamma,\delta,e$ are universally quantified. In both types the size hypotheses are $0<\delta\le\gamma$ and $\gamma+1\le e\delta$. With $d$ slots outside the current downward closed support $S$, the first input additionally requires $d!e^{d+1}\le p$. In the notation $J_c(F)$ above, the conclusions we use are as follows.
+
+\par\smallskip\noindent$\bullet$ A nonzero element of $J_c(F)$ supported on $S$ guarantees a nonzero element of $J_{c+2\delta}(F)$ after removing one permitted positive slot.
+\par\smallskip\noindent$\bullet$ Given a nonzero element of $J_c(F)$ supported on $S$, there are an integer $\rho>0$ and a nonzero element of $J_{c+\delta}(F)^\rho$ supported on $S$ of normalized degree at most $\gamma d!e^d\rho$.
+
+The hypothesis about support in the second assertion only requires existence at the given $c$. It retains no value of $\delta$ from the earlier removals.
+We also use the supported-power contraction of \cite{aac6}, \texttt{PrimeIsAlgClosedCondition\_6}: for $m$ variables a nonzero supported element of the $\rho$th ideal power of degree at most $d\rho$ gives a nonzero element of the ideal on the same support of degree at most $(m+2)d$. The requisite ideal reduction and extraction are detailed below in the more general hypersurface setting.
+
+
+Use
+\[
+ \Gamma=4A,\quad \Delta_0=A/2^{40},\quad \Delta_1=A/2^{15},
+ \quad e_0=2^{43},\quad e_1=2^{18}.
+\]
+The energy homogenization below fits since $2+43/27<4$. For each removal $\Gamma+1\le e_0\Delta_0$ and $41!e_0^{42}<R<p$. For the separate supported-power step $\Gamma+1\le e_1\Delta_1$. Removing all 42 positive slots of the two vectors costs $84\Delta_0$. In the $3n=66$ slots of the homogeneous computation the contraction factor is $3n+2=68$. Dehomogenize after this contraction and extract the two base residues. With $\lambda=84\Delta_0+\Delta_1$ this gives
+\[
+ E_*=68\Gamma\,42!\,e_1^{42}+\lambda+2<R/2.
+\]
+\subsection{Homogeneous representative}
+
+Work over the same algebraic closure with $Z_0$ inverted. Define
+\[ F(X,Y,Z)= Z_0^{\gamma P} f(X/Z,Y/Z), \]
+where division inside the arguments uses the Witt ring. This is a polynomial. On coordinates through level $j$ write $W=Z-[Z_0]$, where square brackets denote the Teichmüller lift. Then
+\[ X/Z=\sum_{a=0}^j (-1)^a [Z_0]^{-a-1} W^a X \]
+in that truncated ring because $W^{j+1}=0$. In a summand, slot $s$ has denominator dividing $Z_0^{(a+1)p^s}$ since multiplication by a Teichmüller scalar scales each slot separately. Homogeneity of Witt addition gives a common denominator $Z_0^{(j+1)p^j}$ in slot $j$. The same holds for $Y$. Thus on each monomial the total exponent needed is bounded by its weight plus its energy, at most $\gamma P$. This proves polynomiality. Simultaneous Teichmüller scaling of all three inputs leaves the quotients unchanged and scales $F$ by the $\gamma P$ power, hence $F$ is weighted homogeneous. It is nonzero by evaluation at $Z=1$. Also $F(zX,zY,z)=z_0^{\gamma P}f(X,Y)$ for units $z$, which suffices.
+
+Here $\gamma=\Gamma$. Remove the positive slots from the two original vectors, in decreasing order in each vector, leaving $Z$ intact. Applying the supported-power estimate and then contraction gives a homogeneous polynomial $G(X_0,Y_0,Z)$ of normalized degree at most $\kappa=68\Gamma\,42!\,e_1^{42}$ in $J_\lambda(F)$. Take a nonzero homogeneous component and retain the corresponding homogeneous parts of its multipliers.
+Choose a constant Witt vector $z$ over $K$ with $z_0\ne0$ and $G(X_0,Y_0,z)\ne0$. This is possible because $K$ is infinite and some coefficient in $X_0,Y_0$ is a nonzero polynomial in the slots of $Z$. The vector is a unit. Substitute $(zX,zY,z)$ in the representation above. The left side becomes $G(z_0X_0,z_0Y_0,z)$, still nonzero. Each slot of index $j$ in multiplication by a fixed Witt vector is weighted homogeneous of weight $p^j$ in the other vector. This follows from the Witt multiplication polynomials, which are homogeneous separately for either input with those weights. Hence the multiplier bounds are preserved.
+
+For clarity, $D_I F$ after this substitution expands in the derivatives of $F$ at $(X,Y,1)$ of the same weight, with scalar coefficients. Indeed
+\[
+ F((zX,zY,z)+U)
+ =z_0^{\gamma P} F((X,Y,1)+z^{-1}U)
+\]
+by Witt distributivity and homogeneity under scaling by a Witt unit. The scaling identity $F(zA,zB,zC)=z_0^{\gamma P}F(A,B,C)$ holds for unit $C$ by the displayed defining identity with arguments $A/C,B/C$ and multipliers $C,zC$. Here $C=1+(z^{-1}U)_3$ is a Witt unit in the formal increment ring, since its base slot has constant term 1. Comparing increment coefficients proves the expansion.
+\subsection{Derivative transfer at the unit}
+
+In the formal increment ring take Witt increments $U,V,W$ about $(X,Y,1)$, so $1+W$ is a unit. In the first argument the Witt displacement is
+\[ (X+U)/(1+W)-X=(U-XW)/(1+W), \]
+and analogously for $Y,V$. In slot $j$ its increment order is at least $p^j$ and its coefficient degrees in $X$ are at most $p^j$. Indeed the numerator has these bounds by the separate homogeneity of Witt multiplication and joint homogeneity of addition. Multiplication by the inverse of $1+W$ preserves them by homogeneity in the numerator and nonnegative increment orders of the inverse. The outside factor $(1+W_0)^{\gamma P}$ costs no degree in $X,Y$.
+
+Hence the specialized identity gives a nonzero $G_0(X_0,Y_0)$ with multiplier degrees at most $(\kappa+\lambda)P$.
+\subsection{Extracting a polynomial on the $P$-th powers}
+
+Write uniquely
+\[
+ G_0(X_0,Y_0)=\sum_{0\le i,j<P}X_0^iY_0^j B_{ij}(X_0^P,Y_0^P).
+\]
+Pick a coordinatewise maximal pair $(i,j)$ with $B_{ij}\ne0$. Take the Witt derivative at the increment monomial of base exponents $(i,j)$ and all positive-slot exponents zero. On the left this gives exactly $B_{ij}(X_0^P,Y_0^P)$, since the base slots add ordinarily, the $P$-th powers supply no increment of exponent strictly between $0$ and $P$, and no other residue pair dominates $(i,j)$. Its ordinary polynomial degree is at most $\kappa$.
+
+The resulting order is at most $(\lambda+2)P$ and the normalized degree bound $E_*$. Denote the ordinary output by $B_{\rm old}$. As $\lambda+3\le a$, the first-step identity gives
+\[
+ 0\ne B_0=\mathcal U_0 B_{\rm old}\in(N_1+\cA)\cD_R,\qquad \deg B_0<R.
+\]
+Separately, applying the single-slot lemma to $f$ itself, removing only the 21 positive slots of $S$, gives a nonzero polynomial free of those slots in $J_{42\Delta_0}(f)$. This last assertion concerns the original derivatives, without the clearing factor.
+
+
+\section{Lifting a common component}
+Call a nonconstant irreducible polynomial $C(X,Y)$ a survivor if it passes through the evaluation point and divides every nonzero ordinary relation in $(N_1+\cA)\cD_{k/2}$ of degree at most $R^{32}$. In particular $C\mid B_0$, hence $C\mid B_{\rm old}$ since the clearing factor is nonzero at the point. We work over $\overline{\F}_p$, denoted by $K$ locally. Write $x,y$ for the base slots, $Z,W$ for the positive slots and $X=x^P$, $Y=y^P$. It suffices to treat nonlinear $C$ with positive $Y$-degree; $C_Y\ne0$ since $\deg C<R<p$. Let
+\[
+ F(x,y)^P=C(x^P,y^P),\qquad d=\deg C.
+\]
+Coefficient Frobenius is invertible, so $F$ is irreducible and $F_y\ne0$. In this section $J_z$ denotes the ideal of the derivatives of $f$ of charge $L_3\le zP$ before clearing. Now $r$ denotes a reserve, not a logarithmic height ratio.
+Use
+\[
+ r=A/2^{32},\qquad a_1=3(a-r-100),\qquad s=a_1-3\cdot42\Delta_0 .
+\]
+We claim that over the generic point of $F(x,y)=0$ with \textbf{all of $Z$ free}, there is a choice of the remaining coordinates $W$ in an algebraic closure of the corresponding function field at which every generator of $J_{a_1}$ vanishes. The lift is an algebraic assertion at the fixed prime. It need not be a Witt lift of a point on any characteristic-zero curve.
+\subsection{First elimination, modulo the reduced equation}
+In the determinant proving existence use auxiliary weights $(1+i)p^i$ on the 21 positive $S$ slots, raw weights elsewhere, and degree bound $44AP$ since $2+43/27<44$. Take $g$ the least multiple of $\operatorname{lcm}(2,\ldots,22)$ strictly above $44A$, so $g\le45A$ and $g>22r$. If the derivative list at $a_1$ has no common zero in the second positive slots over the generic point with the first positive slots free, the determinant modulo $F$ constructed below gives a nonzero coefficient there independent of the second positive slots. The $21$-dimensional box-to-low-row ratio is at most $21!(g/r)^{21}$ even dropping the weight denominator. The low rows cost at most $rP$ in charge. The homogenized contraction has $45$ variables including the homogenizer, so factor 50 more than suffices. The bound $50\cdot44 A\,21!(g/r)^{21}<R$ gives the corresponding equation (9.2) below with degree and multiplier bounds $2RP$.
+More precisely the vertical weights are $\omega_i=(1+i)p^i$, $d_0=44A$ for this elimination only. Use the deformation and contraction proved later in this section, with vertical variables $W$ and hypersurface $F$. The weights are compatible with addition because nondiagonal terms use lower slots of strictly smaller weight per unit raw order. Use the auxiliary weights for division, but select the low rows by \emph{raw} weight $\sum_i p^i\alpha_i\le rP$. Such rows lie in the box since $(1+i)r<g$; each increment monomial from the last reduction divides its output row monomial, so it too satisfies this raw cutoff. The box has size $(gP)^{21}/\prod\omega_i$, and at least $(rP)^{21}/(21!\prod p^i)$ low rows. Their entries are in the ideal $J_{a_1+r}$ by subadditivity. The contraction in 45 variables costs at most $47d_0P$ times the box ratio plus $d$. Thus
+\[
+ Q_0(x,y,Z)=L_0+F V_0,\qquad F\nmid Q_0,\qquad L_0\in J_{a_1+r}. \tag{9.2}
+\]
+The raw degree of $Q_0$ and of the multipliers is at most $2RP$. The same bound applies to each product in this representation: the low coefficients are obtained by coefficient extraction from the shifted combinations, and their expressions in the original derivatives have scalar coefficients. The variables $W$ can occur on the right of (9.2).
+
+\subsection{Thickening the identity from $F$ to $F^P$ without raising its degree by a factor $P$}
+
+A direct $P$-th power of (9.2) would exceed the permitted degree estimates. Instead introduce a formal parameter $t$ and the truncated series
+\[
+ z(t)=\sum_{i=1}^{P-1} z_i t^i,\qquad
+ F(x,y+z(t))\equiv F(x,y)-t\pmod{t^P}.
+\]
+The coefficients belong to $K[x,y,F_y^{-1}]$. Writing $F^{[j]}$ for the ordinary Hasse coefficients in $y$, use $z_1=-1/F_y$ and
+\[
+ z_i=-F_y^{-1}\sum_{j=2}^i F^{[j]}
+           \sum_{i_1+\cdots+i_j=i,\ i_l\ge1} z_{i_1}\cdots z_{i_j}.
+\]
+With denominator $F_y^{2i-1}$ the numerator of $z_i$ has degree at most $(2i-2)d$. Indeed the product in a summand has denominator exponent $2i-j$, so the extra denominator in the formula and $j-2$ factors of $F_y$ in the numerator give the asserted bound by induction. Thus $[t^i]z(t)^j$ has denominator $F_y^{2i-j}$ and numerator degree at most $(2i-2j)d$ for $j\ge1$. The constant case $i=j=0$ has both bounds zero.
+
+Translate the second Witt vector by a \textbf{base-only} increment $z(t)$; the first vector is unchanged. Truncate modulo $t^P$, clear the common denominator $F_y^{2P}$, and then replace $t$ by $F$. This is a linear operation on the polynomial identity (9.2). Applied to any polynomial $H$ it gives
+\[
+ \sum_{i=0}^{P-1}\sum_{j=0}^i
+    F^i F_y^{2P}([t^i]z(t)^j)\,D_{y,j} H ,
+\]
+where $D_{y,j}$ extracts the Witt base increment of exponent $j$ with positive increments zero. Every multiplier outside the derivative is a polynomial of raw degree $\le3Pd$ by the bounds above. For $H=Q_0$, which is independent of $W$, the result $Q_1$ is still independent of $W$, and is congruent to $F_y^{2P}Q_0$ modulo $F$, hence nonzero there. For $H=L_0$ the result belongs to $J_{a_1+r+3}$ by the product rule and subadditivity: a base increment of exponent $j<P$ costs $3j$ in $L_3$, not $j$. For $H=FV_0$, before specialization the factor $F$ has been replaced by $F-t$ modulo $t^P$. Its contribution is therefore divisible by $F^P$ after specialization, first in the localization at $F_y$ and then in the polynomial ring because $F$ and $F_y$ are coprime. We have proved
+\[
+ Q_1(x,y,Z)\in J_{a_1+r+3}+(F^P),\qquad F\nmid Q_1 .
+\]
+Degrees and multiplier degrees are at most $5RP$, using the product bounds in (9.2) for the transformed expression. The quotient multiplier of $F^P$ also has this bound by weighted degree additivity.
+
+Group $Q_1$ as $\sum_{i<P}y^i G_i(x,v,Z)$ with $v=y^P$. Some $G_i(x,y^P,Z)$ is nonzero modulo $F$. To extract it, apply the derivatives $D_{y,j}$ for $j<P$ to $Q_1$ and invert the triangular system exactly as in the triangular extraction below. It costs less than three further units of charge divided by $P$, not one unit per coefficient. The error ideal $(F^P)$ is preserved since the $P$-th power supplies no positive increment below $P$. We obtain a polynomial $G=G_i$ for which
+\[
+ G(x,v,Z)=L_2+C(x^P,v)V_2,\qquad L_2\in J_{a_1+r+6}, \tag{9.3}
+\]
+with the identity read at $v=y^P$. The degree and multiplier bounds are below $10R$ in normalized units. The selected $G$ is nonzero modulo $C(x^P,v)$, since divisibility there would imply divisibility by $F^P$ upon substitution. This specialization retains the full inseparable thickness needed for the next step.
+\subsection{Vertical elimination}
+Take $e=100R$. Vertical operations fix $C(x^P,v)$; the truncated base action also fixes it through orders less than $P$. Work first modulo this equation.
+Put $C_*=C(x^P,v)$. This polynomial is irreducible. Indeed $K(C)$ is finite separable over $K(X)$ since $C_Y\ne0$. Purely inseparable base change $X=x^P$ preserves this degree, and primitivity in $v$ is preserved since the coefficients in $K[X]$ generate the unit ideal. Write $L=\operatorname{Frac}(K[x,v]/(C_*))$. By the same disjointness the powers $1,x,\ldots,x^{P-1}$ are a basis over the embedded $K(C)$. Thus $G$ has nonzero image in $L[Z_1,\ldots,Z_{21}]$.
+
+Take all vertical Witt derivatives of $G$ of raw weight at most $41P$, meaning the first vector's base increment is zero. The action on the positive slots is exactly Witt translation of length 21 by additivity of Verschiebung and the decomposition $[x]+V(Z)$.
+
+Apply the three support inputs above over $\overline L$ to the single length-21 Witt vector, removing slots $Z_2,\ldots,Z_{21}$. Its weights are the original ones divided by $p$, with top weight $P/p$, so the same degree parameter $e$ applies. No homogenization is needed because here we require only support in the ideal, not multiplier bounds over $L$. This yields a nonzero $g(Z_1)$ in the ideal of those vertical derivatives with
+\[
+     \deg g\le24e\,20!(e+1)^{20}P/p<P
+\]
+since the prefactor is $<R^{22}<p$. Explicitly, take $\delta=1$ and auxiliary parameter $e+1$ for $\gamma=e$; the prime condition follows from $19!(e+1)^{20}<24e\,20!(e+1)^{20}<p$. One may take $g$ and its representation over $L$ by expanding the finitely many coefficients in a basis of their span over $L$ and selecting a nonzero component of $g$.
+
+Let $U$ include all listed vertical derivatives and their further derivatives of first-vector base increment exponents $0\le j<P$, other increments zero. On coefficients this translation acts on $L$ modulo $t^P$ by $x\mapsto x+t,v\mapsto v$, preserving $C_*$ and all inverted denominators. Hence the corresponding derivatives of $g$ belong to $(U)$ over $L$. The linear coefficient on $L[Z_1]$ is the derivation
+\[
+ \partial=\partial_x-x^{p-1}\partial_{Z_1},\quad \partial_x(v)=0.
+\]
+One has $\partial^p=\partial_{Z_1}$ by acting on $x,v,Z_1$ and Wilson's identity. The kernel of $\partial_x$ in $L$ is $L^p$ since $x$ is separating, $[L:L^p]=p$ by comparing $L/K(x)$ with $L^p/K(x^p)$, and $x\notin L^p$.
+
+For each monic irreducible factor $F$ of $g$ over $L$, $\partial F$ has lower degree and is nonzero. Otherwise $\partial_{Z_1}F=0$ and each coefficient lies in $L^p$, making $F$ a $p$-th power. At each root the translated linear coefficient of $F$ is therefore nonzero. At that root the first nonzero translated coefficient of $g$ has order equal to the exponent of $F$ in $g$, strictly below $P$. This also handles inseparable factors. Thus the list $U$ generates the unit ideal in $L[Z]$.
+
+The list $U$ has weighted degree at most $eP$. In raw units, counting from (9.3), the extra raw orders used so far are at most $41P$ and one truncated base unit. A further vertical unit suffices for the low rows. We keep all operations on the unreduced identity, with a multiple of $C_*$ as error.
+\subsection{Deformation determinant over the curve}
+
+Write $m=21$, $w_i=p^i$, $D=eP$, $g_*=(e+1)P$, $a_i=g_*/w_i$. Choose $m+1$ generic $K$-linear combinations $H_0,\ldots,H_m$ of the list $U$. Here are the precise conditions.
+
+Embed the affine $m$-space with variable $Z'$ into the product of the weighted projective compactificatio\allowbreak{}n with weights $(1,w_1,\ldots,w_m)$ and the projective space of the nonvanishing list $[U(Z')]$ by its graph. Over $\overline L$ the closure is integral of dimension $m$, with boundary a proper closed subset of dimension at most $m-1$. Generic combinations have no common zero on affine space, since each point imposes $m+1$ independent conditions. At each boundary point $([0:\zeta],[b])$ require that the vector of combinations applied to $b$ avoid the one-dimensional span of
+\[
+                    (0,\zeta_1^{a_1},\ldots,\zeta_m^{a_m}).
+\]
+This vector is well defined up to common scaling. Bad incidence imposes $m$ independent conditions on the tuple, so generic choices avoid it. These open conditions can be met over $K$ since $K$ is infinite and $K$-tuples are Zariski dense over $\overline L$.
+
+With a fresh vertical Witt increment $\xi$ and parameter $t$, reduce polynomials in $\xi$ modulo
+\[
+          \xi_i^{a_i}+tH_i(Z\oplus\xi),\qquad 1\le i\le m .
+\]
+The monic leading powers have pairwise coprime leading monomials and the remaining increment weights are $\le D<g_*$. Thus the quotient is free with box basis $\xi^\beta$, $0\le\beta_i<a_i$. Put $N=\prod a_i$. Let $D(t,Z)$ denote the determinant of multiplication by $H_0(Z\oplus\xi)$ in this basis.
+
+\textbf{The leading coefficient in $t$ is nonzero and independent of $Z$ over $L$.} Indeed there cannot be a solution with $t$ having a pole, $Z$ bounded, and $H_0(Z\oplus\xi)=0$ over a valued extension trivial on $\overline L$. If $\xi$ is bounded then reduction forces a common affine zero. Otherwise take $s$ of positive valuation normalizing $s^{w_i}\xi_i$ to be integral with at least one nonzero residue, passing to an algebraic extension if needed. The normalized coordinates of $Z'=Z\oplus\xi$ have the same residues $\zeta_i$ by the strict inequality for the weight of all nondiagonal increment terms. The limiting graph point lies on the stated boundary. Multiplying the deformation equations by $s^{g_*}$ shows that the limiting combination vector has projective class $[0:\zeta_i^{a_i}]$. Indeed the combinations do not vanish simultaneously at the projective limit of $[U]$ by the boundary condition, and the normalized displayed powers have nonzero vector of residues. This contradicts that condition.
+
+If the determinant were identically zero, take generic bounded $Z$ and $t$ with a pole. Singular multiplication in the finite algebra gives a common zero over an algebraic closure, with the valuation extended. If its leading coefficient had any zero in $Z$, the closure of the determinant hypersurface in $\mathbb A^m_Z\times\mathbb P^1_t$ would meet infinity there, since homogenization to the actual degree in $t$ introduces no component at infinity. Take a curve through that point meeting the finite chart and normalize. A valuation there, extended to obtain a common zero over the generic point of the curve, gives the same contradiction. This proves the assertion, including a degree-zero determinant.
+
+\subsection{Weighted ideal membership and Frobenius contraction}
+
+Form the same determinant before reduction modulo $C_*$, lifting the chosen combinations directly from $K[x,v,Z]$. Denote by $I$ the ideal generated by all coefficients of $H_j(Z\oplus\xi)$ of increment weight at most $P$. Put
+\[
+ \rho=\#\{\alpha:\textstyle\sum_i w_i\alpha_i\le P\}
+ \ge P^{21}/(21!\prod_i w_i),\qquad N/\rho\le21!(e+1)^{21}.
+\]
+The inequality follows by covering the simplex with unit cells. The box contains all these rows. Every entry in those rows belongs to $I[t]$: the last factor from an $H_j$ taken in a reduction must have increment weight at most $P$ to contribute to that row. Without any reduction this holds for $H_0$ itself. Each entry in row $\alpha$, column $\beta$ uses products of total weight at most $D+\operatorname{wt}\beta-\operatorname{wt}\alpha$, since replacing a leading power cannot increase total weight. The determinant expansion therefore gives every coefficient in $I^\rho$ with product degree at most $DN$. In this accounting assign each selected low coefficient its available weight bound $D-\operatorname{wt}(\text{increment})$.
+
+Use the coefficient of the power of $t$ that was leading \textbf{after reduction}. Modulo $C_*$ it equals a polynomial $Q(x,v)$ independent of $Z$, nonzero modulo $C_*$. Its original $Z$-constant term can be taken as representative. Homogenize using a new variable $z$ of degree one and raise $Q$ to degree $DN$ by powers of $z$. Write $Q^h$ for this homogeneous representative and $C^h$ for the weighted homogenization of $C_*$ of degree $P\deg C$. It is irreducible since dehomogenizatio\allowbreak{}n gives irreducible $C_*$ and $z$ does not divide $C^h$. Let $I^h$ be generated by the homogenized low coefficients using their available weight bounds. The preceding product estimate gives
+\[
+             Q^h\in (I^h)^\rho+(C^h),\qquad C^h\nmid Q^h .
+\]
+The difference from the original determinant coefficient is a multiple of $C_*$ with the same product degree bound by additivity of weighted degree for products.
+
+There are $s_0=24$ variables $x,v,z,Z_1,\dots,Z_{21}$, of respective weights $1,P,1,p,p^2,\ldots,p^{21}$. There exist $s_0+1$ elements of $I^h$ and a constant $b$ such that $(I^h)^{b+j}$ lies in the $j$-th power of their ideal for every $j$. Indeed, for the finite list of generators $r_i$ of $I^h$, the standard graded algebra $K[T r_i]$ with grading by an extra variable $T$ has dimension at most $s_0+1$. Over the infinite field $K$, homogeneous Noether normalization makes it finite over a subalgebra generated by at most $s_0+1$ linear forms in the $T r_i$. Take $b$ bounding the degrees of homogeneous module generators. Every product of $b+j$ generators contains at least $j$ normalization factors in each term of this module expression. Setting $T=1$ proves the assertion. For arbitrarily large $q=p^a$ choose $M=\lceil(b+(s_0+1)q)/\rho\rceil$. Pigeonholing the exponents gives
+\[
+      (Q^h)^M(C^h)^{q-1}\in (I^h)^{[q]}+((C^h)^q),
+\]
+where $[q]$ denotes the ideal generated by $q$-th powers.
+
+Expand the left side uniquely as $\sum Z_{\rm all}^i Q_i^q$ with exponents in each of the 24 variables below $q$, using perfection of $K$. The coefficients $Q_i$ belong to $I^h+(C^h)$ by freeness over the ring of $q$-th powers. At least one is not divisible by $C^h$, since otherwise the left side is divisible by $(C^h)^q$. Each $Q_i$ is homogeneous and supported on $x,v,z$. For sufficiently large $q$, its weighted degree is at most
+\[
+  (s_0+2)DN/\rho+P\deg C\le P\left(26e\,21!(e+1)^{21}+R\right)<R^{23}P.
+\]
+This includes the multiplier degrees by retaining the relevant homogeneous part of the representation. Dehomogenizing $z=1$ gives a selected polynomial $Q_*(x,v)$ still nonzero modulo $C_*$. Otherwise the original homogeneous polynomial would be divisible by $C^h$ after multiplication by a power of $z$, impossible since $C^h$ is prime to $z$. We have
+\[
+         Q_*(x,v)=L_*+C_*W
+\]
+Here $L_*$ has a representation by the initial derivatives with the charges counted above. Its multipliers and the quotient multiplier fit $R^{24}P$, including the cost of substituting (9.3). The same determinant argument used for (9.2) works with $D=44AP$, $g_*=gP$ and the indicated weights and row cutoff: the homogeneous hypersurface has degree $d$ instead of $P\deg C$, and the no-infinite-solution argument takes the coefficient field to be $\operatorname{Frac}(K[x,y,Z]/(F))$.
+\subsection{Restoration of multiplicity}
+Write $B_{\rm old}=C^b V$, $b\le R$, $C\nmid V$. Then
+\[
+       V Q_*^b= V L_*\sum_{i=0}^{b-1} Q_*^{b-1-i}(C_*W)^i+B_{\rm old} W^b .
+\]
+Here $v=y^P$ and the ordinary $V,B_{\rm old}$ use $X=x^P,Y=y^P$. The left side is independent of all positive slots and nonzero modulo $C_*$. The right side is now represented without a quotient error.
+
+Group the left side by the exponents of $x$ modulo $P$. At least one residue coefficient is nonzero modulo $C$ by freeness. To recover any such coefficient with residue $i$, first extract base derivatives with increment exponents $j<P$. For a polynomial $\sum_{r<P}x^r A_r(x^P,v)$ these give $\sum_{r\ge j}\binom rj x^{r-j}A_r$. Invert this triangular system by descending substitution, with multiplier degrees at most $P$ (each chain from $i$ to $r$ costs $r-i$). This uses only one derivative per term before the linear combination. The chosen residue gives an ordinary relation not divisible by $C$.
+Restoring the full multiplicity $<R$ of $C$ in $B_{\rm old}$ and multiplying by the clearing factor of the first step gives an ordinary relation of degree and multiplier bounds below $R^{27}$, nonzero modulo $C$. More explicitly, before restoring multiplicity the quotient identity and all its multipliers fit $R^{23}+100R<R^{24}$, so powering and including $B_{\rm old}$ costs at most $R^{25}+2R$ before residue inversion and clearing. The two second-vector base operations cost at most $6$ together. On the first vector all raw orders cost three times as much: $41$ vertical units, one base unit, one low-row unit and one final residue unit. Hence the total normalized charge is at most
+\[
+ a_1+r+6+3(41+1+1+1)=3a-2r-162<3a .
+\] The separate terms from $B_{\rm old}$ require only $\lambda+3\le a$ in raw units.
+The last clearing is nonzero at the target, hence prime to $C$. This contradicts survival and proves existence of the lift.
+
+\section{A weighted bound in one coordinate}\label{nef}
+\subsection{An intersection bound with a possibly positive-dimensional common locus}
+
+Use affine coordinates $v=(v_0,\ldots,v_{n-1})$. Let $b_i,c_i$ be positive integers with $b_0=1$. A finite family of polynomials $f_j$ has weighted degrees at most $D_0$ for the weights $b_i$. Suppose the set of $v_0$ coordinates of their common affine zeros is finite. Select points $Q$ among these zeros with \textbf{distinct} values of $v_0$. At each selected point allow a different polynomial coordinate system $\xi_i$ centered there, with weighted degrees $\le b_i$ in the original coordinates. Assume every $f_j$, expressed in those local coordinates, has all monomials of $c$-weight at least $s_0>0$. If $D_0\ge s_0\max_i(b_i/c_i)$, then
+\[
+                 \#\{Q\}\le (D_0/s_0)^n\prod_i(c_i/b_i).                 \tag{10.1}
+\]
+In particular we need no isolated-zero or complete-intersection assumption on the \textbf{given} list $f_j$.
+
+\textbf{Proof.} Use the finite flat affine map $v_i=z_i^{b_i}$ of rank $\prod b_i$, with basis given by the residue box. No separability is required. Put $l=\operatorname{lcm}(c_i)$. At each selected point take the zero-dimensional scheme generated by $\xi_i^{l/c_i}$ for all $i$. Pull the disjoint union back by the finite map. In the standard affine chart of $\mathbb P^n_z$ it gives a finite closed scheme $Z$ of length
+\[
+           \ell(Z)=\#\{Q\}\,l^n\prod_i(b_i/c_i).
+\]
+It is still a regular embedding of codimension $n$ by flatness. Regard the same finite scheme as closed in projective space. Only the polynomials are homogenized, no extension of the power map to a projective morphism is required.
+
+On the blowup along $Z$ let $E$ be its scheme-theoretic exceptional Cartier divisor and $H$ the hyperplane pullback. Claim that
+\[
+                    \mathcal D = D_0 H-(s_0/l) E
+\]
+is nef. On curves contracted to points this follows from relative ampleness of $-E$. The hyperplane at infinity is disjoint from $Z$. For every other curve use the normalization of its image in $\mathbb P^n$. At a branch over $Z$ write
+\[
+            e_z=\min_i (l/c_i)\operatorname{ord}_z \xi_i .
+\]
+Here and below the functions have been pulled back to the $z$-coordinates. These orders sum to the intersection with $E$, by pulling the ideal to the normalized curve. Infinite order is allowed for functions vanishing identically there.
+
+If some pulled-back $f_j$ does not vanish identically on the curve, its degree-$D_0$ homogenization has order at least $s_0 e_z/l$ at every such branch, by the monomial condition and the valuation inequality. Its zeros have total degree $D_0\deg_H C$, proving nonnegative intersection. This reasoning needs no assumption of literal membership in an ordinary power of the center ideal.
+
+Otherwise the affine image under the power map lies in a single $v_0$ fiber by irreducibility and the finiteness hypothesis. Thus at most one selected target point occurs, even if its preimage has many points. If one occurs, choose a $\xi_i$ which is nonconstant on the curve, possible because the affine map is finite and the coordinates give an automorphism. Its pullback has ordinary degree at most $b_i$. We get
+\[
+  E\cdot C=\sum_z e_z\le(l/c_i)\sum_z\operatorname{ord}_z\xi_i
+              \le(l b_i/c_i)\deg_H C .
+\]
+The middle sum here is restricted to branches over $Z$. The hypothesis on $D_0$ proves the claim also for this case.
+
+The top self-intersection of a nef divisor is nonnegative, by approximation by ample rational classes. The mixed intersections with $H$ and $E$ vanish because $H$ is trivial over the finite center. Further, $E^n=(-1)^{n-1}\ell(Z)$. Indeed the exceptional scheme of a regular embedding is the projective bundle of its normal cone and $-E$ restricts as its class of degree one on the fibers. The projective bundle formula pushes its $(n-1)$st power down to the center with its full length. Equivalently the local parameter ideals have multiplicity equal to colength. Hence
+\[
+ 0\le\mathcal D^n=D_0^n-(s_0/l)^n\ell(Z).
+\]
+This proves (10.1) with all the inseparable and nonreduced multiplicities included.
+Before applying the estimate change weights. We use
+\[
+        w_i=1+30i,\qquad d_0=\left\lceil(2+30\cdot.824\cdot43/27)A\right\rceil .
+\]
+These use the energy cut of the contact calculation. An ordinary Witt derivative does not increase the energy of $S$ since Witt addition in this vector uses only its own slots of equal or lower index. The inequalities $d_0\ge s\max w_i$ and the resulting $122$-bit value of $D$ are verified in \textbf{budget.py}.
+\subsection{Application to the first null space}
+
+Put $x=T_0$, $y=S_0$, let $Z,W$ be the positive slots of $T,S$ respectively, and $P=p^{n-1}$. Work over an algebraic closure of $K(x,Z)$ with $K=\overline{\mathbb F}_p$. Use $v=(y,W)$. For one chosen contact polynomial $f$ let the list consist of all its Witt translation coefficients of ordinary raw order at most $2(n-1)\Delta_0 P$. By the support argument it generates the unit ideal after extension to $K(x,y,Z)[W]$. Clearing denominators gives a nonzero polynomial in $y$ in the ideal over $K(x,Z)$, so the first hypothesis holds.
+
+For this sum, count only nonlinear survivors. Linear factors have $S$-degree at most one and are handled individually by the trivial bound one; no bound on their number is needed. Take any such surviving through-point irreducible factor $C(T,S)$ of total degree $<R<p$. If it does not depend on $S$ there is nothing to bound. Otherwise the equation $F(x,y)^P=C(x^P,y^P)$ gives $\deg_S C$ \textbf{distinct} roots $y$ over our coefficient field. Indeed $F$ is obtained by inverse coefficient Frobenius and is separable in $y$. By the generic lift argument for every such root there is a choice of $W$ at which every Witt derivative of charge at most $a_1P$ vanishes. The statement for every root follows by conjugation over $K(x,Z)$. Charge is three times raw weight on $T$ and on $S_0$, and raw weight on the positive $S$ slots. Use one point per root. Different irreducible factors that depend on $S$ have disjoint generic roots, so we can also take their union.
+
+Locally use the full Witt difference from the chosen point in the second vector. In other words, the inverse parameterizatio\allowbreak{}n is $v=v(Q)\oplus \xi$. This is a triangular polynomial coordinate change. Take
+\[
+ b_0=1,\quad b_i=w_i p^i\ (i>0),\qquad c_0=3,\quad c_i=p^i\ (i>0).
+\]
+For nondecreasing $w_i\ge1$ each difference polynomial has weighted degree at most $b_i$ by raw homogeneity of Witt addition. In those local coordinates the list has order at least $sP$, with $s=a_1-6(n-1)\Delta_0$. Indeed extracting a further coefficient with charge strictly below $sP$ stays within $a_1P$ by the translation iteration law. This uses the \textbf{original} derivative identities at the lift, before any clearing in the null space.
+
+If the weighted bound is $d_0P$ and $d_0\ge s\max w_i$, (10.1) gives
+\[
+ \boxed{\displaystyle
+ \sum_{\rm distinct\ nonlinear\ survivors}\deg_S C
+ \ \le\ D=\left\lfloor\frac{3 d_0^n}{s^n\prod_{i=1}^{n-1}w_i}\right\rfloor .}
+\]
+The sum concerns a single fixed first contact and the same prime. The estimate uses no interchange of $T$ and $S$. In particular no total-degree estimate of this size is inferred without further input. The shifted argument below only needs the displayed one-coordinate degree. The ambient total-degree bound remains $R$.
+
+
+
+\section{The second and third null spaces}\label{last}
+\subsection{Localization and the moment test}
+Let $\mathcal Q$ consist of all nonzero ordinary polynomials $Q(X,Y)$ of degree at most $R^{32}$ for which some witness $U_Q\in\cD_{N_0}$, nonzero at the evaluation, satisfies $U_QQ\in(N_2+\cA)\cD_{k/2}$. The witness may use all slots. Taking $U_Q=1$ includes $B_0$ and all first-step ordinary relations within these cutoffs. Let $G$ be the gcd. Every irreducible factor $C$ of $G$ passing through the evaluation point is a survivor. By Section~\ref{nef}, $\deg_Y C\le D$ for nonlinear factors; this holds trivially for linear factors. Let $m_C$ denote its multiplicity in $B_0$.
+The through-point condition and $p\nmid t_0$ imply $C(i,Y)\ne0$ as a polynomial for the shift $i$ chosen before the prime. Write
+\[
+ C(X,Y)=\sum_{j=0}^D\lambda_j Y^j+(X-i)A_C(X,Y).
+\]
+We only know $\deg A_C<R$, which is sufficient. Some moment row $L_i'$ (row index denoted $r'$ below) is nonzero at evaluation by $p\nmid\Delta$. Using powered labels denoted by upright capitals gives the identity modulo powered base discrepancies
+\[
+ L_i'=\sum_j\lambda_j\mathsf V_{r'+j}
+ =\mathsf UY^{r'}C+\mathsf T_0\Big(\sum_j\lambda_j\mathsf W_{r'+j}-\mathsf UY^{r'}A_C\Big).
+\]
+Here $\mathsf T_0$ denotes the label of $t_0$. Expansion with full multiplicity gives
+\[
+          (B_0/C^{m_C})(L_i')^{N_0}\in N_2 .
+\]
+At least $m_C$ copies of $C$ restore $B_0$ with its representation. Otherwise at least $g_0$ divisor powers occur, or a discrepancy occurs. Indeed the equations for the shift and the moments become ordinary identities in powered labels modulo the $P$-th powers of their base discrepancies. A term containing any such power is already in $\mathcal A\mathcal D_{k/2}$ after assigning the remaining factors to its multiplier. The multiplier bound must now be enlarged to \textbf{$5R^2+(2R+1)N_0<k/2$}, because $A_C$ can have high total degree. Cost is at most $2R+N_0(w-2c)$ and total degree below $R+N_0$. All unit divisor positions impose only membership in the degree space. The witness $(L_i')^{N_0}$ removes $C$ from the gcd, a contradiction.
+Indeed $C(i,Y)\equiv0$ would imply $C\sim X-i$, impossible since $p\nmid t_0$. In expanding the displayed power, a term containing fewer than $m_C<R$ copies of $C$ and no discrepancy contains at least $N_0-m_C+1\ge g_0$ copies of the shifted divisor. The cost estimate is made on the unexpanded product, using the small moment labels. Thus $B_0/C^{m_C}\in\mathcal Q$ and $G$ has no through-point factor.
+
+\subsection{Projection and the last sign}
+Order the two powered coordinates anew, writing $X$ for the one of larger weight. Its weight is at least one since $\max(T,|S|)\ge H^2/6$. Choose $B_0$ and for each of its distinct factors one member of $\mathcal Q$ attaining the minimum multiplicity. These at most $R+1$ members have gcd $G$. Write $U_*$ for the product of their witnesses.
+
+Divide these ordinary polynomials by $G$. One nonzero quotient and a generic constant linear combination have no common factor: avoid the finitely many linear conditions corresponding to factors of the first quotient. Put $d=R^{32}$. If a quotient is univariate in $X$, it suffices by itself. Otherwise eliminate $Y$ by the Sylvester determinant. For $Y$-degrees $m_1,m_2$, each determinant term has $X$-degree at most $d(m_1+m_2)-m_1m_2\le d^2$, since the sum of coefficient indices is $m_1m_2$. The adjugate multipliers have total degree at most $2d^2$ by the matrix size and the powers of $Y$ used in the rows. Restoring $G$ and the witnesses gives
+\[
+ U_* A_1(X)G\in(N_2+\cA)\cD_{d_0},\qquad
+ d_0=k/2+(R+1)N_0+2R^{64},
+\]
+with $A_1\ne0$ of degree at most $R^{64}$. There is no division in a null space. Take $L_0=U_*G$; its evaluation is nonzero and its cost is at most $4M_1((R+1)N_0+R)<R^9/c$.
+
+Write $B_1=A_1$ scaled to leading coefficient one. Its leading monomial $M_0$ exceeds the weight of every other term by at least $\delta=R^{-4}$. Put $Z=B_1-M_0$ and $j_*=R^{14}/c$. Then $j_*\delta>R^9/c+1$ and $j_*(R^{64}+R)<K$. Hence
+\[
+ Q=\frac{(XY)^K}{M_0^{j_*}}\sum_{i=0}^{j_*-1} M_0^{j_*-1-i}(-Z)^i,\qquad
+ QB_1=(XY)^K-\frac{(XY)^K}{M_0^{j_*}}(-Z)^{j_*}
+\]
+are polynomial identities. The multiplier has degree at most $3K$. The choice of sign of the divisor changes its power only by a unit. Since $d_0+4K<k$, the polynomial $L_0((XY)^K-QB_1)$ belongs to the required span and satisfies the cap $K(w_T+w_S)-1$ by the second identity. For the signed divisor use the term $L_0(XY)^K$; the subtracted term uses the representation of $L_0B_1$. The difference has degree at most $\deg L_0+2K<k$ by the second identity, and the unit positions require only this degree bound. It is therefore in $N_3$. Yet its evaluation equals that of $L_0(XY)^K$, nonzero since $p\nmid TS$. This contradicts prime vanishing.
+
+\subsection{Closing the numerical bound}
+The following rounding details complete Theorem~\ref{thm}. With $s=3$, $n=22$, $a'=71+4D$ and $z=\log_2 k=426000255484$, use the formula of Section~\ref{prime} with $a=a'$. Write $\ell(t)=1+\lfloor\log_2 t\rfloor$ for positive integers. Successive upper bounds for binary logarithms are
+\[
+\begin{aligned}
+ z_0&=12+8z,\quad u=(26d+50)z_0,\quad e=24z_0,\\
+ w&=2+c'(\ell(n)+1)n^2v^2+d(\ell(128n^3v^2d^4)+4e),\\
+ m_0&=u+1+2w,\\
+ l_0&=(200(7+3m_0)+200n^2)\,530(84n+94+2000).
+\end{aligned}
+\]
+Thus $\log_2 F_{\rm AAC}+2\le 2(14+8z+l_0+2+u)+2$, whose right side equals
+\[
+62014793139954824403370953521489442054759807969763547248536452050.
+\]
+This lies strictly between $2^{215}$ and $2^{216}$. Thus $\log_2 h>2^{216}-1$ supplies the requisite strict inequality. All uses of the prime criterion were consequently valid. \hfill$\square$
+
+
+\appendix
+\section[Gaps in the Proof of B\"uchi's Problem in Xiao's Preprint (v3)]{Gaps in the Proof of B\"uchi's Problem\\in Xiao's Preprint (v3)}\label{xia}
+Ryan \cite[p.~11, Remark]{ryan} already identified the sign discrepancy in row eight of (7.6), the interchange of $\beta_1$ and $\beta_3$ between (6.41) and (7.1), and the possible drop in rank from five to four in the argument for Proposition~7.4. Xiao \cite{xiaomo} reports that a submitted revision includes an alternative proof of that proposition by Adam Logan. We have not examined that proof.
+
+We restrict attention to the displayed equations in \cite{xiao}, version~3, whose numbering we use below. We first examine the earlier cofactor argument for Proposition~7.2, before any assumption that $\beta_1=\beta_3$. We then grant that equality and examine the distinct argument for Proposition~7.4, including the two minors leading to (8.2). We claim no priority for these observations. The calculations concern the proofs, not the truth of either proposition.
+
+\subsection{Reconstruction of the bilinear relations}
+Index the five marks by $0,\ldots,4$. On the ordered positive branch write
+$x_i+y_i=m+i$, $x_iy_i=N>0$, $x_0<\cdots<x_4$.
+For $i<j$ let $q_{ij}=U_{ji}-U_{ij}$. The adjacent values are one and
+\[
+(q_{02},q_{13},q_{24},q_{03},q_{14},q_{04})
+=(\beta_1,\beta_2,\beta_3,3/\delta_1,3/\delta_2,4/\gamma).
+\]
+The four products for the two bits are
+\[
+ V_{ij}=(x_j-x_i)/q_{ij},\quad W_{ij}=NV_{ij}/(x_ix_j),
+ \quad U_{ij}=x_i/V_{ij},\quad U_{ji}=x_j/V_{ij}.
+\]
+Indeed $V_{ij}-W_{ij}=(j-i)/q_{ij}$. Extend $q,V,W$ symmetrically.
+Write $s[E]$ for the atom with zero set $E$; the products over $E\supseteq A$ are $N,x_i,V_{ij}$ for $A=\varnothing,\{i\},\{i,j\}$ respectively. Over positive rationals, choose the sixteen atoms with $|E|\ge3$ freely and recover the rest by dividing each specified product by the atoms on strict supersets in descending order. The other cells follow by division. Thus these product equations alone impose no integer gcd conditions.
+
+Put $t_A=s[A]s[A^c]$, so the choice of zero or one sets is immaterial. For a quartet $I$ omitting $o$, put $P_i=t_{\{i\}}t_{\{i,o\}}$ for $i\in I$. For distinct $i,j,k,r$ in $I$, let $1_i$ indicate the pattern with singleton $i$ or its complement. With bit signs $\sigma_b=\pm1$ we have
+$4(1_i-1_j)=(\sigma_j-\sigma_i)(\sigma_k+\sigma_r)$.
+Taking products of the atoms to these powers gives
+\[
+ (P_i/P_j)^4=\prod_{b\in I\setminus\{i,j\}}L_{jb}/L_{ib},
+ \qquad L_{ab}=\frac{V_{ab}W_{ab}}{U_{ab}U_{ba}}
+ =\frac{NV_{ab}^4}{(x_ax_b)^2}.
+\]
+Hence $P_i$ is proportional to $x_i/\prod_{k\in I\setminus\{i\}}V_{ik}$ by positivity.
+Put $Q_i=\prod_{k\in I\setminus\{i\}}q_{ik}$ and
+$\Delta_i=\prod_{k\in I\setminus\{i\}}(x_i-x_k)$. Then $(-1)^{\mathrm{pos}(i,I)}P_i/Q_i$ is proportional to $x_i/\Delta_i$. Comparing cubic coefficients in Lagrange interpolation for $X$ and $X^2-mX+N$ gives
+\[
+ \sum_{i\in I}(-1)^{\mathrm{pos}(i,I)}i^d P_i/Q_i=0
+ \qquad(d=0,1),
+\]
+since $ix_i=x_i^2-mx_i+N$. Here the weight for $d=0$ is one.
+A row with coefficients $c_i$ belongs to this span precisely when
+$(-1)^{\mathrm{pos}(i,I)}Q_i c_i$ is affine in $i$.
+Applying this test to (7.1) gives a mismatch in rows seven and eight when $\beta_1\ne\beta_3$. For $o=1$ the corrected rows are
+\[
+ \gamma P_0=-\beta_1P_3+\frac{6}{\delta_1\beta_3}P_2,\qquad
+ \gamma P_4=\beta_3\delta_1P_3-\frac{2}{\beta_1}P_2.
+\]
+These exchange $\beta_1,\beta_3$ in those rows.
+
+\subsection{Failure of the cofactor argument in Proposition 7.2}
+Fix the five singleton variables. Let $M$ denote the $10\times10$ coefficient matrix of (7.1) in the ten pair variables, with rows seven and eight as derived above, not the matrix as printed. Retain the row order of (7.1) and the column order
+\[
+ t_3,t_5,t_6,t_7,t_9,t_{10},t_{11},t_{12},t_{13},t_{14}
+\]
+in numerical word labels. Write $M_{ij}$ for the submatrix obtained by deleting row $i$ and column $j$, numbered from one.
+
+\begin{proposition}[Constant rank and vanishing cofactors]\label{prop:xiao-rank}
+For every choice of positive singleton variables and positive parameters
+$\beta_1,\beta_2,\beta_3,\delta_1,\delta_2,\gamma$, including $\beta_1\ne\beta_3$,
+\[
+ \operatorname{rank}M=7,\qquad
+ \det M_{11}\equiv\det M_{12}\equiv0.
+\]
+In fact every minor of order greater than seven vanishes identically.
+\end{proposition}
+\begin{proof}
+Set $h_i=t_{\{i\}}/\prod_{k\ne i}q_{ik}$, $\widehat h_i=(-1)^ih_i$,
+$J=\diag(0,1,2,3,4)$ and let $K$ be skew with $K_{ij}=q_{ij}t_{\{i,j\}}$ for $i<j$.
+This is an invertible linear change of the ten unknowns; the pair variables may now have either sign.
+
+The successive row pairs omit $o=4,0,3,1,2$, respectively. For each quartet the two rows span the two interpolation relations above: their rescaled coefficients are affine in $i$, and they are independent since the omitted terms within the quartet differ. Number positions from zero. Then
+$\mathrm{pos}(i,I)=i-\mathbf{1}_{i>o}$ and $P_i/Q_i=h_iq_{io}t_{\{i,o\}}$. Thus for $d=0,1$ the corresponding relation is
+\[
+ \sum_{i\ne o}(-1)^{\mathrm{pos}(i,I)} i^d P_i/Q_i
+ =\sum_{i\ne o}i^d\widehat h_i K_{io}
+ =-(KJ^d\widehat h)_o=0 .
+\]
+In particular these equations describe the whole kernel, not just the vectors arising from positive factor data.
+
+Let $V=\mathbb R^5$ and $U=\operatorname{span}\{\widehat h,J\widehat h\}$. The coordinates at marks zero and one show that $\dim U=2$. The equations say precisely that the alternating form represented by $K$ vanishes whenever one argument belongs to $U$. It therefore descends uniquely to $V/U$, and conversely every alternating form on $V/U$ pulls back to a solution. Hence
+\[
+ \dim\ker M=\binom{5-2}{2}=3,\qquad \operatorname{rank}M=10-3=7.
+\]
+All $9\times9$ determinants, in particular $\det M_{12}$, vanish. Clearing the nonzero denominators gives polynomials vanishing on the entire positive orthant, hence polynomial identities.
+\end{proof}
+
+The cofactor comparison in Xiao's Proposition~7.2 needs $\det M_{11}=0$ but $\det M_{12}\ne0$ when $\beta_1\ne\beta_3$. Proposition~\ref{prop:xiao-rank} shows why that comparison cannot force equality. It does not rule out an arithmetic argument using additional constraints.
+
+\paragraph{A strictly positive integral kernel vector.}
+Suppose all six parameters and the five singleton variables are positive
+rationals. In the notation of Proposition~\ref{prop:xiao-rank}, put
+\[
+ p_i=\frac{\binom4i}{h_i},\qquad K_{ij}=p_i p_j(j-i),\qquad
+ t_{\{i,j\}}=\frac{K_{ij}}{q_{ij}}\quad(i<j).
+\]
+All ten pair coordinates are strictly positive. For $d=0,1$ we have
+\[
+ (KJ^d\widehat h)_i
+ =p_i\sum_{j=0}^4(-1)^j\binom4j (j-i)j^d=0,
+\]
+since the sum is the fourth forward difference at zero of a polynomial
+of degree at most two (with $j^0=1$). Multiplying the ten pair
+coordinates by their common denominator gives a strictly positive
+integer vector in $\ker M$, leaving the singleton variables fixed.
+Thus even this integrality and positivity requirement does not force
+$\beta_1=\beta_3$. We have not imposed the original factorization
+and coprimality constraints, so this construction is not a
+counterexample to the five-squares conjecture.
+
+\subsection{Failure of the determinant argument in Proposition 7.4}
+We now fix the pair variables instead. This is the five-column problem discussed by Ryan \cite[p.~11]{ryan}, not the ten-column problem of Proposition~\ref{prop:xiao-rank}. In the equal-parameter specialization the last entry of row eight of (7.6) must be $+\gamma t_{13}$ in the printed row convention.
+
+On actual positive factor data the proportionality above gives
+$|K_{io}|=c_o p_i|x_i-x_o|$, with
+$p_i=x_i/(h_i\prod_{k\ne i}|x_i-x_k|)$. Symmetry gives $c_o=c p_o$ for a common $c>0$. Thus
+$K_{ij}=c p_i p_j(x_j-x_i)$.
+The stacked rows of $K,KJ$, after column scaling, span the evaluations of $1,x,1/x,x^2$ since $i=x_i+N/x_i-m$. Multiplication by $x$ and Vandermonde give rank four.
+
+Even granting $\beta_1=\beta_3=\beta$, write in the numerical word labels of \cite{xiao}
+\[
+ A_\pm=\beta\beta_2t_{10}t_{11}-t_6t_7\pm(3/\delta_2)t_{12}t_{13}.
+\]
+For clarity, the following is the corrected coefficient matrix in singleton variables $t_1,t_2,t_4,t_8,t_{15}$, with $b=\beta$, $d=\beta_2$, $e=\delta_1$, $f=\delta_2$, $g=\gamma$.
+\[
+\begin{pmatrix}
+-e t_{14}&2b t_{13}/d&-t_{11}&0&0\\
+0&t_{13}&-2d t_{11}/b&e t_7&0\\
+0&-f t_3&2d t_5/b&-t_9&0\\
+0&0&t_5&-2b t_9/d&f t_{14}\\
+g t_9&-bf t_{10}&2t_{12}/b&0&0\\
+0&b t_{10}&-6t_{12}/(fb)&0&g t_7\\
+g t_3&0&-6t_6/(eb)&b t_{10}&0\\
+0&0&2t_6/b&-be t_{10}&g t_{13}\\
+-dg t_5&3f t_6/e&0&-t_{12}&0\\
+0&t_6&0&-3e t_{12}/f&dg t_{11}
+\end{pmatrix}.
+\]
+With zero-based row sets and $\doteq$ denoting equality up to a nonzero monomial factor, expansion gives
+\[
+\begin{aligned}
+D_{01579}&\doteq A_-^2,\\
+D_{45679}&\doteq(\delta_1t_3t_{12}-t_6t_9)A_-,\\
+D_{03579}&\doteq(\beta\beta_2\delta_1t_5t_{10}-4t_6t_9)A_-.
+\end{aligned}
+\]
+The first forces $A_-=0$ (Type I). Both remaining minors then vanish automatically. One cannot cancel $A_-$ to deduce (8.2).
+
+\subsection{The missing positive terms in equation (8.2)}
+For $I=\{i<j<k<l\}$ omitting $o$, set $Q_I=\prod_{a<b\in I}q_{ab}$. In set notation, the correct identity is
+\[
+ E_I:=(k-j)(l-i)K_{ij}K_{kl}-(j-i)(l-k)K_{il}K_{jk}
+ = Q_I t_{\varnothing} t_{\{o\}}>0.
+\]
+Indeed substitute the formula for $K$ and $b-a=(x_b-x_a)(1-N/(x_ax_b))$. Dividing by $K_{ik}K_{jl}$ and expanding yields
+\[
+ \frac{E_I}{K_{ik}K_{jl}}=
+ \frac{N(x_j-x_i)(x_k-x_j)(x_l-x_k)(x_l-x_i)}{x_ix_jx_kx_l}.
+\]
+Replace each difference by $q_{ab}V_{ab}$. For a word whose zero set on $I$ is $Z$, its exponent in $N\prod_{\rm cycle}V_{ab}/\prod_{a\in I}x_a$ is one plus the number of cycle edges contained in $Z$ minus $|Z|$. This is $1$ for empty and full sets, $-1$ for the two opposite pairs and zero otherwise. Including the two choices for the omitted bit gives
+$t_{\varnothing}t_{\{o\}}/(t_{\{i,k\}}t_{\{j,l\}})$, as required.
+
+For $0123$, returning to numerical labels and using
+$K_{02}K_{13}=K_{01}K_{23}+K_{03}K_{12}$ gives
+\[
+ \delta_1t_3t_{12}-t_6t_9=\beta_1\beta_2t_0t_{15},\qquad
+ \delta_1t_5t_{10}-\frac4{\beta_1\beta_2}t_6t_9=t_0t_{15}.
+\]
+Here $t_0=s_0s_{31}$ is absent from the fifteen columns of (7.3). The later coprimality argument starts after (8.2); the calculation above concerns the algebraic implication used to reach it, not the possibility of a different arithmetic proof.
+
+
+\section*{Reproducibility}
+The manuscript compiles independently of the scripts. The accompanying
+\texttt{budget.py} checks numerical inequalities using integer arithmetic;
+\texttt{minors.py} uses SymPy to expand the minors in Appendix~\ref{xia}.
+Run each with Python 3 and assertions enabled. In the matrix script, the third and ninth rows differ from the display by an overall sign. These checks do not verify the geometric reductions.
+
+\section*{Contribution statement}
+\ai
+
+{\small
+\begin{thebibliography}{99}
+\bibitem{aac6} L. Alp\"oge, Anonymous and Claude, Project 06, \emph{Vojta}.
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/projects/06-vojta/}{Statement comparisons and verification report};
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/06-vojta}{source files}.
+See in particular \texttt{EffectiveMordellSharp.AllDegrees}.
+\bibitem{aac11} L. Alp\"oge, Anonymous and Claude, Project 11,
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/projects/11-abc-roth-subspace-class-groups/}{\emph{ABC, Roth, subspace theorem and class groups}}.
+See \texttt{MordellPlaneCurves} and \texttt{AbcInequalityRationals}.
+\bibitem{alt} M. Artebani, A. Laface and D. Testa,
+\href{https://arxiv.org/abs/1212.1426}{\emph{On B\"uchi's K3 surface}}.
+\bibitem{bb} Y. Bilu and A. Borichev,
+\href{https://arxiv.org/abs/1112.2290}{\emph{Remarks on Eisenstein}}.
+\bibitem{gx} E. Gonz\'alez-Jim\'enez and X. Xarles,
+\href{https://ems.press/content/serial-article-files/38451}{\emph{Five squares in arithmetic progression over quadratic fields}}.
+\bibitem{hab} P. Habegger,
+\href{https://arxiv.org/abs/1608.04206}{\emph{Quasi-equivalence of heights and Runge's theorem}}.
+\bibitem{lip} L. Lipshitz, \emph{Quadratic forms, the five square problem, and Diophantine equations}, in The Collected Works of J. Richard B\"uchi, Springer, New York, 1990, 677--680.
+\bibitem{pasten} H. Pasten, \emph{Representation of squares by monic second degree polynomials in the field of $p$-adic meromorphic functions}, Trans. Amer. Math. Soc. \textbf{364} (2012), 417--446.
+\bibitem{ppv} H. Pasten, T. Pheidas and X. Vidaux, \emph{A survey on B\"uchi's problem: new presentations and open problems}, J. Math. Sci. \textbf{171} (2010), 765--781.
+\bibitem{poul} D. Poulakis,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa86/aa8615.pdf}{\emph{Bounds for the minimal solution of genus zero Diophantine equations}},
+Acta Arith. \textbf{86} (1998), 51--90, Theorem 2.3.
+\bibitem{ryan} J. Ryan, \emph{Sharp low-genus geometry at seven inputs, effective B\"uchi problems, and diagonal equations over subrings of number fields},
+\href{https://hexagonmath.org/pdf/2612.01741v1\#page=11}{Hexagon 2612.01741v1}, p.~11, Remark preceding Section~4.
+\bibitem{vojta} P. Vojta, \emph{Diagonal quadratic forms and Hilbert's tenth problem}, Contemp. Math. \textbf{270} (2000), 261--274.
+\bibitem{xiao} S. Y. Xiao, \emph{Hilbert's tenth problem for systems of diagonal quadratic forms, and B\"uchi's problem},
+\href{https://arxiv.org/abs/2412.16740v3}{arXiv:2412.16740v3}.
+\bibitem{xiaomo} S. Y. Xiao, \href{https://mathoverflow.net/a/503476}{MathOverflow answer 503476}, November 2025, on Adam Logan's alternative proof of Proposition~7.4.
+\end{thebibliography}}
+\end{document}
