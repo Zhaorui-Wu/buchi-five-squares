@@ -14,7 +14,17 @@ $$
 
 Call the window *consecutive* if there is an $a\in\mathbb Z$ such that $Y_i^2=(a+i)^2$ for every $i$. This convention allows arbitrary signs and reversal. There is no monotonicity, distinctness or extendibility hypothesis.
 
-Define $T_0(n)=n$ and $T_{j+1}(n)=2^{T_j(n)}$. The bound obtained here for every **nonconsecutive** window is
+Define $T_0(n)=n$ and $T_{j+1}(n)=2^{T_j(n)}$. The strongest proposed global bound for every **nonconsecutive** integer window is
+
+$$
+\boxed{H=\max_{0\le i\le4}|Y_i| < T_3(216) = 2^{2^{2^{216}}}.}
+$$
+
+Read the [22-slot argument](07-global-bound-update/main.md), [proof dependencies and replay instructions](07-global-bound-update/README.md), and [checks and scope](07-global-bound-update/checks.md). This is a paper argument on stated inputs, not an end-to-end formal verification. The estimate applies to the roots, not their squares. It is still far beyond exhaustive search.
+
+## Original six-level bound
+
+The original argument below is retained separately:
 
 $$
 \boxed{\max_{0\le i\le 4}|Y_i| < T_6(10^{16}\cdot 5^5+1).}
@@ -22,7 +32,7 @@ $$
 
 The inner argument is $31\,250\,000\,000\,000\,000\,001$. The six exponentiations are part of the bound; this number alone is not a search cutoff.
 
-## How the argument works
+## How the original argument works
 
 The difficulty is to bound points **on** the exceptional curves as well as those off them. An effective height inequality controls the complement. For each exceptional curve a projection gives an equation with controlled degree and coefficients. The remaining estimates depend on the geometry of the curve at infinity: effective Siegel handles the hyperbolic case, and an explicit Runge estimate handles the split rational two-puncture case. The boundary lemmas explain why the other low-complexity cases cannot produce nonconsecutive windows.
 
