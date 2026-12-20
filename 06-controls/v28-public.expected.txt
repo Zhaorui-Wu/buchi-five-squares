@@ -1,0 +1,9 @@
+Q ascending: [9437184, -11010048, 688128, 4128768, -1118208, -743424, 252864, 88768, -27568, -7872, 1492, 476, -21, -14, -1] degree(K) 18
+exact all-prime conductor divisibility on physical positive consecutive controls: 2056
+p 2 mod 128 concrete integer representatives 16384 admitted local grid controls 44 additional admitted collision trials 56 positive content controls incl repeats 100 max vG 30 minimum local divisibility slack 25
+p 3 mod 81 concrete integer representatives 6561 admitted local grid controls 176 additional admitted collision trials 98 positive content controls incl repeats 78 max vG 22 minimum local divisibility slack 4
+p 5 mod 125 concrete integer representatives 15625 admitted local grid controls 250 additional admitted collision trials 112 positive content controls incl repeats 0 max vG 0 minimum local divisibility slack 1
+p 7 mod 49 concrete integer representatives 2401 admitted local grid controls 105 additional admitted collision trials 102 positive content controls incl repeats 0 max vG 0 minimum local divisibility slack 0
+p 11 mod 121 concrete integer representatives 14641 admitted local grid controls 754 additional admitted collision trials 80 positive content controls incl repeats 9 max vG 8 minimum local divisibility slack 0
+p 13 mod 169 concrete integer representatives 28561 admitted local grid controls 1391 additional admitted collision trials 222 positive content controls incl repeats 121 max vG 40 minimum local divisibility slack 0
+PASS; local grids are illustrative controls, completeness comes from the all-prime proof

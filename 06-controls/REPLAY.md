@@ -1,0 +1,1 @@
+Six fixed controls replayed for this edition using Python 3.12.16 and SymPy 1.14.0. The v30 numerical scale checks at three small proxy sizes are illustrative; its uniform inequality is proved on paper. These tests do not evaluate any tower or prove absence of integer solutions.

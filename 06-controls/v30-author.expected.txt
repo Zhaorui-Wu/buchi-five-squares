@@ -1,0 +1,4 @@
+surface f_i l1: 1,1,5,11,19; canonical relation l1: 1046
+5*7 signed boundary slope controls: 16 distinct nonzero in each normalized list
+fivefold tower bases A, B: 3712930000000000000000 1075648000000000000001 A>B True
+three scaled sanity cases 2^20,2^24,2^28 checked; NOT physical enumeration or verification of external theorems

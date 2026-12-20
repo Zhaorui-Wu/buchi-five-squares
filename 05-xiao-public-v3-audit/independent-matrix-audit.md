@@ -1,0 +1,24 @@
+# Narrow audit of Xiao v3's public matrix implications (Pell independent receipt)
+
+Only public arXiv:2412.16740v3, printed June 7, 2025, [§6.3, §7.1 and §7.2](https://arxiv.org/html/2412.16740v3#S7), [§8](https://arxiv.org/html/2412.16740v3#S8), [§9](https://arxiv.org/html/2412.16740v3#S9). No claim about the author's unpublished work or about the truth of the original integer conjecture.
+
+## Direct derivation from this same text
+
+From the FIRST TWO expressions of (6.40), clear their displayed denominators. Write A=r2 r13, B=r4 r11, D=r1 r14. They give gamma D=(2/beta3)(3/delta1)A−beta1 B and gamma r7r8=beta3 delta1 B−(2/beta1)A. The second follows by eliminating D in the r8 expression; the coefficient 6 arises as 4+2. By (6.10) these are respectively (6.41)'s two rows with beta1 and beta3 interchanged in BOTH. No independent arithmetic theorem is needed to see the discrepancy between the two printed displays. In (7.1) they are the seventh and eighth rows, one-based. Even when the betas are equal, collecting (7.1) into the five-column matrix uses +gamma t13, not −gamma t13, in the fifth slot of one-based row 8 of (7.6).
+
+## Does Proposition 7.2 independently force equal betas?
+
+No such proof is supplied in the public v3. Lemma 6.1 establishes ONLY that each separately belongs to {1,2}; it does not identify them. Proposition 7.2 explicitly uses the nonzero cofactor det M12 for beta1≠beta3, together with det M11=0 and positivity, to infer equality. Direct sparse determinant expansion recovers EXACTLY the printed M12 from the printed matrix, but the corrected M12 VANISHES IDENTICALLY in all eleven scalar symbols. The rank-change claim is therefore not an alternative independent way to discard the unequal-constant choices.
+
+Indeed, the corrected matrix even has a constant rank-seven form: let M0 denote the corrected matrix with all of beta1, beta2, beta3, delta1, delta2, gamma, t1,t2,t4,t8,t15 set equal to 1 (ordinary fixed numerical 2s and 3s stay). For each of the 30 nonzero entries divide by its corresponding entry of M0. The resulting ratios are R_i S_j, as verified by the 30 exact identities in the enclosed short program. Consequently M=diag(R) M0 diag(S) for every nonzero assignment, with positive rational gauges for positive rational assignment. The exact constant null vector (7,5,2,1,3,5,1,1,1,1) is strictly positive; clearing denominators of diag(S)^{-1} applied to it gives a positive INTEGER kernel vector at every positive rational choice of the remaining parameters, even with unequal betas. This witnesses that the bare matrix, vector integrality, and positivity cannot recover equality. It is NOT an integer Büchi example: no claim that arbitrary t-spades arise as physical gcds or obey the separate transfer constraints. No assertion of priority over ATG's independent original-coordinate argument.
+
+## What breaks after specializing to equal betas?
+
+Section 7.2 invokes Proposition 7.2 before specializing to beta1=beta3=beta, so unequal cases are not subsequently handled. Proposition 7.3, (7.6), and the invocation of Proposition 7.4 have this substitution in their proof. Definition 7.8, which is used to declare the Type I/Type II dichotomy exhaustive, explicitly has equality of the two betas as a hypothesis. Sections 8,9 then use integrality and coprimality *after* the type restrictions, not to restore the initial reduction.
+
+Write A_±=beta beta2 t10 t11−t6 t7 ± (3/delta2)t12 t13. The technical point is not that the corrected system necessarily loses both types. Recomputing the literal rectangular determinants from the sum-zero bilinear rows using the correct +gamma entry, and using the paper's convention of zero-based row labels in a subdeterminant name, gives:
+* D01579 is a nonzero monomial prefactor times A_-², instead of the printed product A_+ A_-. Thus every positive solution of this corrected equal-beta system automatically has A_-=0, the paper's Type I.
+* D45679 and D03579 are respectively nonzero fixed monomial prefactors times (delta1 t3t12−t6t9) A_- and (beta beta2 delta1 t5t10−4t6t9) A_-. Both printed arguments needed A_+ in these positions. Both corrected minors vanish automatically on Type I, and hence DO NOT imply either of the two equalities of (8.2). The coprimality proof in Lemma 8.1 starts *after* (8.2).
+* The controls D01589, D14589 and D23468 involve no zero-based row 7; the printed and corrected determinants remain the same up to any overall row-sign convention. The exported exact log shows all six in the same convention.
+
+This pinpoints the logical breaks and leaves open whether additional physical integer restrictions or any separate proof can fix them. A gap in a published-facing preprint neither refutes the integer conjecture nor shows that a separately circulated proof is incorrect. The previous independent v28/v30 route does not rely on Xiao's elimination.

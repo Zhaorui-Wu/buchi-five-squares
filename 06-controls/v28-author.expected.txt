@@ -1,0 +1,2 @@
+symbolic identity, squarefree auxiliary cofactor, dominance derivative and 401 signed-consecutive controls: PASS
+401 controls test the arithmetic identities and the content divisibilities only; no emptiness test or independent proof of the external upper height inequality.

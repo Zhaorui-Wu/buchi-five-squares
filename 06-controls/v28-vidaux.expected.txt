@@ -1,0 +1,4 @@
+F sum=0; deg(B1 quotient,K)=(14,18); Q(0)=Q(-2)=9437184.
+Independent nonzero ratio derivative: 6*z*(s - 2)*(s + 1)**2*(s + 2)/((s + 4)**2*(-s + z - 1)**2*(s + z + 1)**2)
+Primitive split exponent 43; physical direction gives 1/2; epsilon 1/1000 strictly sufficient.
+All 16 weight 0,2,4 sign characters tested on all 32 lines; elliptic projection identity exact.

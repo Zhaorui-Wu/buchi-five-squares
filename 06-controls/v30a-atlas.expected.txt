@@ -1,0 +1,5 @@
+1 44 16013754718472700 54
+2 44 16013781142587900 54
+3 8 11475615744 34
+4 8 14948499456 34
+plane atlas g=4; original image raw-coordinate degrees/coefficient bounds PASS

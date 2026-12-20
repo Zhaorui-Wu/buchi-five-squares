@@ -1,0 +1,4 @@
+Coordinate degree: 22 base-plane field degree: 18 x 2 = 36
+Affine base points: [(-4, 0), (-2, -1), (-2, 1), (-1, 0), (2, -3), (2, 3)]
+Highest terms: [3*s**20*z**2, -3*s**20*z**2, 0, 0]
+Quartic boundary characters, their product and constant: -4,-4,0,4
