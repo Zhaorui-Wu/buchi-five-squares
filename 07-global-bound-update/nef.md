@@ -45,7 +45,7 @@ This proves (1) with all the inseparable and nonreduced multiplicities included.
 
 Put $x=T_0$, $y=S_0$, let $Z,W$ be the positive slots of $T,S$ respectively, and $P=p^{n-1}$. Work over an algebraic closure of $K(x,Z)$ with $K=\overline{\mathbb F}_p$. Use $v=(y,W)$. For one chosen contact polynomial $f$ let the list consist of all its Witt translation coefficients of ordinary raw order at most $2(n-1)\Delta_0 P$. By the support argument it generates the unit ideal after extension to $K(x,y,Z)[W]$. Clearing denominators gives a nonzero polynomial in $y$ in the ideal over $K(x,Z)$, so the first hypothesis holds.
 
-Take any surviving through-point irreducible factor $C(T,S)$ of total degree $<R<p$. If it does not depend on $S$ there is nothing to bound. Otherwise the equation $F(x,y)^P=C(x^P,y^P)$ gives $\deg_S C$ **distinct** roots $y$ over our coefficient field. Indeed $F$ is obtained by inverse coefficient Frobenius and is separable in $y$. By the generic lift argument for every such root there is a choice of $W$ at which every Witt derivative of charge at most $a_1P$ vanishes. The statement for every root follows by conjugation over $K(x,Z)$. Charge is three times raw weight on $T$ and on $S_0$, and raw weight on the positive $S$ slots. Use one point per root. Different irreducible factors that depend on $S$ have disjoint generic roots, so we can also take their union.
+For this sum, count only nonlinear survivors. Linear factors have $S$-degree at most one and are handled individually in main.md §4; no bound on their number is needed. Take any such surviving through-point irreducible factor $C(T,S)$ of total degree $<R<p$. If it does not depend on $S$ there is nothing to bound. Otherwise the equation $F(x,y)^P=C(x^P,y^P)$ gives $\deg_S C$ **distinct** roots $y$ over our coefficient field. Indeed $F$ is obtained by inverse coefficient Frobenius and is separable in $y$. By the generic lift argument for every such root there is a choice of $W$ at which every Witt derivative of charge at most $a_1P$ vanishes. The statement for every root follows by conjugation over $K(x,Z)$. Charge is three times raw weight on $T$ and on $S_0$, and raw weight on the positive $S$ slots. Use one point per root. Different irreducible factors that depend on $S$ have disjoint generic roots, so we can also take their union.
 
 Locally use the full Witt difference from the chosen point in the second vector. In other words, the inverse parameterization is $v=v(Q)\oplus \xi$. This is a triangular polynomial coordinate change. Take
 $$
@@ -56,7 +56,7 @@ For nondecreasing $w_i\ge1$ each difference polynomial has weighted degree at mo
 If the weighted bound is $d_0P$ and $d_0\ge s\max w_i$, (1) gives
 $$
  \boxed{\displaystyle
- \sum_{\rm distinct\ survivors}\deg_S C
+ \sum_{\rm distinct\ nonlinear\ survivors}\deg_S C
  \ \le\ D=\left\lfloor\frac{3 d_0^n}{s^n\prod_{i=1}^{n-1}w_i}\right\rfloor .}
 $$
 The sum concerns a single fixed first contact and the same prime. The estimate uses no interchange of $T$ and $S$. In particular no total-degree estimate of this size is inferred without further input. The shifted argument in **main.md** only needs the displayed one-coordinate degree. The ambient total-degree bound remains $R$.

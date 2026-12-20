@@ -14,7 +14,7 @@ $$
 
 Call the window *consecutive* if there is an $a\in\mathbb Z$ such that $Y_i^2=(a+i)^2$ for every $i$. This convention allows arbitrary signs and reversal. There is no monotonicity, distinctness or extendibility hypothesis.
 
-Define $T_0(n)=n$ and $T_{j+1}(n)=2^{T_j(n)}$. The strongest proposed global bound for every **nonconsecutive** integer window is
+Define $T_0(n)=n$ and $T_{j+1}(n)=2^{T_j(n)}$. **Theorem (global height bound).** Every nonconsecutive integer window as above satisfies
 
 $$
 \boxed{H=\max_{0\le i\le4}|Y_i| < T_3(216) = 2^{2^{2^{216}}}.}

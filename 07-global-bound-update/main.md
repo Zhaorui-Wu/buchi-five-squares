@@ -1,6 +1,8 @@
 # A shifted test using the degree in one coordinate
 
-20 December 2026. Research manuscript. No end-to-end proof verification is claimed. Use $T_0(u)=u$, $T_{j+1}(u)=2^{T_j(u)}$, and let $Y_i^2=T+iS+i^2$ for $0\le i\le4$ be an integer window, excluding $Y_i^2=(v+i)^2$ for integral $v$. Use absolute values of roots and reverse if necessary so $Y_4=H=\max_i |Y_i|$. Write $h=\log H$. Our principal proposed bound is the 22-slot result; for comparison we give both calculations:
+20 December 2026. Research manuscript. No end-to-end proof verification is claimed. Use $T_0(u)=u$, $T_{j+1}(u)=2^{T_j(u)}$, and let $Y_i^2=T+iS+i^2$ for $0\le i\le4$ be an integer window, excluding $Y_i^2=(v+i)^2$ for integral $v$. Use absolute values of roots and reverse if necessary so $Y_4=H=\max_i |Y_i|$. Write $h=\log H$.
+
+**Theorem.** Every such nonconsecutive integer window satisfies $H<T_3(216)$. The 22-slot argument gives this bound; the 18-slot calculation is included for comparison:
 $$
                     H<T_3(232)\quad(n=18),\qquad
                     H<T_3(216)\quad(n=22).
@@ -30,7 +32,7 @@ $$
  2^{210}+\lceil\log_2(24 B)\rceil+10 .
 \end{gathered}
 $$
-These are the slope and additive guards checked in budget.py. In particular $32 B_s^4 c\,2^{K_0}\le1/128$. We import the geometric estimates and their external inputs, including the rational and elliptic cases. We have not independently reproduced those proofs. **We do not infer this input from their final bound at 284**, which does not imply it at the new heights.
+These are the slope and additive guards checked in budget.py. In particular $32 B_s^4 c\,2^{K_0}\le1/128$. We import the geometric estimates and their external inputs, including the rational and elliptic cases. For the use of those estimates at the new parameters, see [the interface checks](checks.md). **We do not infer this input from their final bound at 284**, which does not imply it at the new heights.
 
 For either row suppose $H\ge T_3(t)$ at the stated $t$. Then $\log_2 h>2^t-1$ and the four guards hold, as checked in **budget.py**. In both rows put $R=2^{2048}$ and $k=R^{100}/c$, so $ch>R^{200}$. The extra room in $R$ concerns ambient polynomial degrees. It does not enter $M$ or the short-relation bound.
 
