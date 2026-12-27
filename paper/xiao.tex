@@ -1,0 +1,167 @@
+\clearpage
+\appendix
+\section[Gaps in the Proof of B\"uchi's Problem in Xiao's Preprint (v3)]{Gaps in the Proof of B\"uchi's Problem\\in Xiao's Preprint (v3)}\label{xia}
+Ryan \cite[p.~11, Remark]{ryan} already identified the sign discrepancy in row eight of (7.6), the interchange of $\beta_1$ and $\beta_3$ between (6.41) and (7.1), and the possible drop in rank from five to four in the argument for Proposition~7.4. Xiao \cite{xiaomo} reports that a submitted revision includes an alternative proof of that proposition by Adam Logan. We have not examined that proof.
+
+We restrict attention to the displayed equations in \cite{xiao}, version~3, whose numbering we use below. We first examine the earlier cofactor argument for Proposition~7.2, before any assumption that $\beta_1=\beta_3$. We then grant that equality and examine the distinct argument for Proposition~7.4, including the two minors leading to (8.2). We claim no priority for these observations. The calculations concern the proofs, not the truth of either proposition.
+
+\subsection{Reconstruction of the bilinear relations}
+Index the five marks by $0,\ldots,4$. On the ordered positive branch write
+$x_i+y_i=m+i$, $x_iy_i=N>0$, $x_0<\cdots<x_4$.
+For $i<j$ let $q_{ij}=U_{ji}-U_{ij}$. The adjacent values are one and
+\[
+(q_{02},q_{13},q_{24},q_{03},q_{14},q_{04})
+=(\beta_1,\beta_2,\beta_3,3/\delta_1,3/\delta_2,4/\gamma).
+\]
+The four products for the two bits are
+\[
+ V_{ij}=(x_j-x_i)/q_{ij},\quad W_{ij}=NV_{ij}/(x_ix_j),
+ \quad U_{ij}=x_i/V_{ij},\quad U_{ji}=x_j/V_{ij}.
+\]
+Indeed $V_{ij}-W_{ij}=(j-i)/q_{ij}$. Extend $q,V,W$ symmetrically.
+Write $s[E]$ for the atom with zero set $E$; the products over $E\supseteq A$ are $N,x_i,V_{ij}$ for $A=\varnothing,\{i\},\{i,j\}$ respectively. Over positive rationals, choose the sixteen atoms with $|E|\ge3$ freely and recover the rest by dividing each specified product by the atoms on strict supersets in descending order. The other cells follow by division. Thus these product equations alone impose no integer gcd conditions.
+
+Put $t_A=s[A]s[A^c]$, so the choice of zero or one sets is immaterial. For a quartet $I$ omitting $o$, put $P_i=t_{\{i\}}t_{\{i,o\}}$ for $i\in I$.
+For $i\in I$ the expression
+\[
+ \frac{P_i}{x_i}\prod_{k\in I\setminus\{i\}} V_{ik}
+\]
+is independent of $i$. Indeed put $r=|E\cap I|$. For $i\in E$ the
+exponent of $s[E]$ is $r-2+\mathbf 1_{r=1}$, and for $i\notin E$ it
+is $\mathbf 1_{r=3}$. In either case the exponent is $\max(0,r-2)$.
+This proves the proportionality without extracting roots.
+Put $Q_i=\prod_{k\in I\setminus\{i\}}q_{ik}$ and
+$\Delta_i=\prod_{k\in I\setminus\{i\}}(x_i-x_k)$. Then $(-1)^{\mathrm{pos}(i,I)}P_i/Q_i$ is proportional to $x_i/\Delta_i$. Comparing cubic coefficients in Lagrange interpolation for $X$ and $X^2-mX+N$ gives
+\[
+ \sum_{i\in I}(-1)^{\mathrm{pos}(i,I)}i^d P_i/Q_i=0
+ \qquad(d=0,1),
+\]
+since $ix_i=x_i^2-mx_i+N$. Here the weight for $d=0$ is one.
+A row with coefficients $c_i$ belongs to this span precisely when
+$(-1)^{\mathrm{pos}(i,I)}Q_i c_i$ is affine in $i$.
+Applying this test to (7.1) gives a mismatch in rows seven and eight when $\beta_1\ne\beta_3$. For $o=1$ the corrected rows are
+\[
+ \gamma P_0=-\beta_1P_3+\frac{6}{\delta_1\beta_3}P_2,\qquad
+ \gamma P_4=\beta_3\delta_1P_3-\frac{2}{\beta_1}P_2.
+\]
+These exchange $\beta_1,\beta_3$ in those rows.
+
+\subsection{Failure of the cofactor argument in Proposition 7.2}
+Fix the five singleton variables. Let $M$ denote the $10\times10$ coefficient matrix of (7.1) in the ten pair variables, with rows seven and eight as derived above, not the matrix as printed. Retain the row order of (7.1) and the column order
+\[
+ t_3,t_5,t_6,t_7,t_9,t_{10},t_{11},t_{12},t_{13},t_{14}
+\]
+in numerical word labels. Write $M_{ij}$ for the submatrix obtained by deleting row $i$ and column $j$, numbered from one.
+
+\begin{proposition}[Constant rank and vanishing cofactors]\label{prop:xiao-rank}
+For every choice of positive singleton variables and positive parameters
+$\beta_1,\beta_2,\beta_3,\delta_1,\delta_2,\gamma$, including $\beta_1\ne\beta_3$,
+\[
+ \operatorname{rank}M=7,\qquad
+ \det M_{11}\equiv\det M_{12}\equiv0.
+\]
+In fact every minor of order greater than seven vanishes identically.
+\end{proposition}
+\begin{proof}
+Set $h_i=t_{\{i\}}/\prod_{k\ne i}q_{ik}$, $\widehat h_i=(-1)^ih_i$,
+$J=\diag(0,1,2,3,4)$ and let $K$ be skew with $K_{ij}=q_{ij}t_{\{i,j\}}$ for $i<j$.
+This is an invertible linear change of the ten unknowns; the pair variables may now have either sign.
+
+The successive row pairs omit $o=4,0,3,1,2$, respectively. For each quartet the two rows span the two interpolation relations above: their rescaled coefficients are affine in $i$, and they are independent since the omitted terms within the quartet differ. Number positions from zero. Then
+$\mathrm{pos}(i,I)=i-\mathbf{1}_{i>o}$ and $P_i/Q_i=h_iq_{io}t_{\{i,o\}}$. Thus for $d=0,1$ the corresponding relation is
+\[
+ \sum_{i\ne o}(-1)^{\mathrm{pos}(i,I)} i^d P_i/Q_i
+ =\sum_{i\ne o}i^d\widehat h_i K_{io}
+ =-(KJ^d\widehat h)_o=0 .
+\]
+In particular these equations describe the whole kernel, not just the vectors arising from positive factor data.
+
+Let $V=\mathbb R^5$ and $U=\operatorname{span}\{\widehat h,J\widehat h\}$. The coordinates at marks zero and one show that $\dim U=2$. The equations say precisely that the alternating form represented by $K$ vanishes whenever one argument belongs to $U$. It therefore descends uniquely to $V/U$, and conversely every alternating form on $V/U$ pulls back to a solution. Hence
+\[
+ \dim\ker M=\binom{5-2}{2}=3,\qquad \operatorname{rank}M=10-3=7.
+\]
+All $9\times9$ determinants, in particular $\det M_{12}$, vanish. Clearing the nonzero denominators gives polynomials vanishing on the entire positive orthant, hence polynomial identities.
+\end{proof}
+
+The cofactor comparison in Xiao's Proposition~7.2 needs $\det M_{11}=0$ but $\det M_{12}\ne0$ when $\beta_1\ne\beta_3$. Proposition~\ref{prop:xiao-rank} shows why that comparison cannot force equality. It does not rule out an arithmetic argument using additional constraints.
+
+\paragraph{A strictly positive integral kernel vector.}
+Suppose all six parameters and the five singleton variables are positive
+rationals. In the notation of Proposition~\ref{prop:xiao-rank}, put
+\[
+ p_i=\frac{\binom4i}{h_i},\qquad K_{ij}=p_i p_j(j-i),\qquad
+ t_{\{i,j\}}=\frac{K_{ij}}{q_{ij}}\quad(i<j).
+\]
+All ten pair coordinates are strictly positive. For $d=0,1$ we have
+\[
+ (KJ^d\widehat h)_i
+ =p_i\sum_{j=0}^4(-1)^j\binom4j (j-i)j^d=0,
+\]
+since the sum is the fourth forward difference at zero of a polynomial
+of degree at most two (with $j^0=1$). Multiplying the ten pair
+coordinates by their common denominator gives a strictly positive
+integer vector in $\ker M$, leaving the singleton variables fixed.
+Thus even this integrality and positivity requirement does not force
+$\beta_1=\beta_3$. We have not imposed the original factorization
+and coprimality constraints, so this construction is not a
+counterexample to the five-squares conjecture.
+
+\subsection{Failure of the determinant argument in Proposition 7.4}
+We now fix the pair variables instead. This is the five-column problem discussed by Ryan \cite[p.~11]{ryan}, not the ten-column problem of Proposition~\ref{prop:xiao-rank}. In the equal-parameter specialization the last entry of row eight of (7.6) must be $+\gamma t_{13}$ in the printed row convention.
+
+On actual positive factor data the proportionality above gives
+$|K_{io}|=c_o p_i|x_i-x_o|$, with
+$p_i=x_i/(h_i\prod_{k\ne i}|x_i-x_k|)$. Symmetry gives $c_o=c p_o$ for a common $c>0$. Thus
+$K_{ij}=c p_i p_j(x_j-x_i)$.
+The stacked rows of $K,KJ$, after column scaling, span the evaluations of $1,x,1/x,x^2$ since $i=x_i+N/x_i-m$. Multiplication by $x$ and Vandermonde give rank four.
+
+Even granting $\beta_1=\beta_3=\beta$, write in the numerical word labels of \cite{xiao}
+\[
+ A_\pm=\beta\beta_2t_{10}t_{11}-t_6t_7\pm(3/\delta_2)t_{12}t_{13}.
+\]
+For clarity, the following is the corrected coefficient matrix in singleton variables $t_1,t_2,t_4,t_8,t_{15}$, with $b=\beta$, $d=\beta_2$, $e=\delta_1$, $f=\delta_2$, $g=\gamma$.
+\[
+\begin{pmatrix}
+-e t_{14}&2b t_{13}/d&-t_{11}&0&0\\
+0&t_{13}&-2d t_{11}/b&e t_7&0\\
+0&-f t_3&2d t_5/b&-t_9&0\\
+0&0&t_5&-2b t_9/d&f t_{14}\\
+g t_9&-bf t_{10}&2t_{12}/b&0&0\\
+0&b t_{10}&-6t_{12}/(fb)&0&g t_7\\
+g t_3&0&-6t_6/(eb)&b t_{10}&0\\
+0&0&2t_6/b&-be t_{10}&g t_{13}\\
+-dg t_5&3f t_6/e&0&-t_{12}&0\\
+0&t_6&0&-3e t_{12}/f&dg t_{11}
+\end{pmatrix}.
+\]
+With zero-based row sets and $\doteq$ denoting equality up to a nonzero monomial factor, expansion gives
+\[
+\begin{aligned}
+D_{01579}&\doteq A_-^2,\\
+D_{45679}&\doteq(\delta_1t_3t_{12}-t_6t_9)A_-,\\
+D_{03579}&\doteq(\beta\beta_2\delta_1t_5t_{10}-4t_6t_9)A_-.
+\end{aligned}
+\]
+The first forces $A_-=0$ (Type I). Both remaining minors then vanish automatically. One cannot cancel $A_-$ to deduce (8.2).
+
+\subsection{The missing positive terms in equation (8.2)}
+For $I=\{i<j<k<l\}$ omitting $o$, set $Q_I=\prod_{a<b\in I}q_{ab}$. In set notation, the correct identity is
+\[
+ E_I:=(k-j)(l-i)K_{ij}K_{kl}-(j-i)(l-k)K_{il}K_{jk}
+ = Q_I t_{\varnothing} t_{\{o\}}>0.
+\]
+Indeed substitute the formula for $K$ and $b-a=(x_b-x_a)(1-N/(x_ax_b))$. Dividing by $K_{ik}K_{jl}$ and expanding yields
+\[
+ \frac{E_I}{K_{ik}K_{jl}}=
+ \frac{N(x_j-x_i)(x_k-x_j)(x_l-x_k)(x_l-x_i)}{x_ix_jx_kx_l}.
+\]
+Replace each difference by $q_{ab}V_{ab}$. For a word whose zero set on $I$ is $Z$, its exponent in $N\prod_{\rm cycle}V_{ab}/\prod_{a\in I}x_a$ is one plus the number of cycle edges contained in $Z$ minus $|Z|$. This is $1$ for empty and full sets, $-1$ for the two opposite pairs and zero otherwise. Including the two choices for the omitted bit gives
+$t_{\varnothing}t_{\{o\}}/(t_{\{i,k\}}t_{\{j,l\}})$, as required.
+
+For $0123$, returning to numerical labels and using
+$K_{02}K_{13}=K_{01}K_{23}+K_{03}K_{12}$ gives
+\[
+ \delta_1t_3t_{12}-t_6t_9=\beta_1\beta_2t_0t_{15},\qquad
+ \delta_1t_5t_{10}-\frac4{\beta_1\beta_2}t_6t_9=t_0t_{15}.
+\]
+Here $t_0=s_0s_{31}$ is absent from the fifteen columns of (7.3). The later coprimality argument starts after (8.2); the calculation above concerns the algebraic implication used to reach it, not the possibility of a different arithmetic proof.

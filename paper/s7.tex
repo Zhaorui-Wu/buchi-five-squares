@@ -1,0 +1,147 @@
+\section{Nilpotent flow and first-step membership}
+Apply Proposition~\ref{prop:five-contacts} over $\overline{\F}_p$ at the prime chosen in Section~\ref{prime}, and fix the resulting $f$. Return to the integer divisor exponent $b$ of that section. Retain $L=10.83$, $q=27$ and $\sigma=.801880$. Take
+\[
+ a=\lfloor 5\cdot1880 A/(6\cdot10^6)\rfloor-100,\qquad
+ b=\lfloor\sigma A\rfloor-24.
+\]
+For the Witt translation coefficients $D_I f=[U^I]f((T,S)\oplus U)$, put $L_3=\omega/2$, where
+\[
+ \omega(I)=6\sum_{j=0}^{21}p^j I_{T,j}+6I_{S,0}
+                    +2\sum_{j=1}^{21}p^j I_{S,j}.
+\]
+We will prove that there is a single ordinary polynomial $\mathcal U_0$ on the two powered base slots of degree below $2^{50}A$, nonzero at evaluation, such that
+\[
+ \mathcal U_0D_I f\in (N_1+\mathcal A)\mathcal D_{2^{50}A}
+                     \qquad(\omega(I)\le6aP).                    \tag{7.1}
+\]
+In particular all mixed derivatives through ordinary raw order $aP$ are covered. Pure positive-slot increments of $S$ are covered through raw order $3aP$. The profile is subadditive under iteration of translation coefficients. In Witt addition, a slot $j$ uses only slots with indices at most $j$, with ordinary raw weight exactly $p^j$ in each monomial. The cost per unit raw weight in $\omega$ is nonincreasing along either vector. Thus a coefficient of a double translation can only involve single-translation coefficients with $\omega$ at most the sum of the two costs. This observation will be used on the unmodified derivative identities, before multiplying by $\mathcal U_0$.
+
+\subsection{An exact flow preserving the square equations}
+
+On the polynomial ring in $T,S,Y_0,\ldots,Y_4$ over $\mathbb Z[1/21!]$ define the derivation $\mathscr D$ by
+\[
+ \mathscr D T=\mathscr D Y_0=0,\quad \mathscr D S=B=\prod_{i=1}^4Y_i,\quad
+ \mathscr D Y_i=\frac i2\prod_{\substack{1\le j\le4\\j\ne i}}Y_j
+ \quad(1\le i\le4).
+\]
+It annihilates each $M_i-Y_i^2$ by differentiation. Let $\xi$ be the Witt vector with zero base and independent positive slots. Then $\xi^{22}=0$ over every characteristic-$p$ coefficient algebra in use, and $21!$ is a Witt unit. Evaluate the substitutions
+\[
+ S^*=\sum_{l=0}^{21}\frac{\mathscr D^l S}{l!}\xi^l,\qquad
+ Y_i^*=\sum_{l=0}^{21}\frac{\mathscr D^l Y_i}{l!}\xi^l
+\]
+by Witt operations. The higher Leibniz formula modulo $\xi^{22}$ gives
+\[
+ T+iS^*+i^2=(Y_i^*)^2+(M_i-Y_i^2),\qquad (Y_i^*)_0=(Y_i)_0 .
+\]
+The variables $Y_i$ here are independent Witt labels, so these are polynomial identities before imposing any discrepancies.
+
+Use $W_t(T,S^*)=\prod_{i\ne t}(T+iS^*+i^2)$ for $t=0,1$, a free Witt increment $\eta$, and an ordinary scalar increment $\lambda$ with Teichmüller representative $[\lambda]$. Set
+\[
+ T'=T-W_1(T,S^*)\,\eta,\qquad
+ S'=S^*+W_1(T,S^*)\,\eta+W_0(T,S^*)[\lambda].
+\]
+By expansion, $M_i(T',S')$ is a multiple of $T+iS^*+i^2$, since the increment has coefficients $i-1$ and $i$ respectively. The order of the substitutions matters.
+
+\subsection{Coefficients in the first null space}
+
+Assign the increments $\eta_j,\lambda,\xi_j$ the respective costs $6p^j,6,2p^j$ in raw units. Every coefficient of $f(T',S')$ in these increments of cost $\le6aP$ belongs to $N_1$.
+
+For the height check, first treat $S^*$ as an independent variable. By homogeneity, each coefficient at ordinary raw weight $w$ in $(\eta,\lambda)$ has raw degree at most $2AP+3w$, and minimum $T$-degree at least $(L/q)AP$. Indeed $W_1$ contains $T$, so the substitution for $T$ retains this minimum. The original variables in this estimate are assigned raw weight 1 at base and $p^j$ in slot $j$. The expression for $S^*$ is independent of $T$. Moreover $\mathscr D^l S$ has weighted degree at most $2+2l$ on assigning weight 2 to $S$ and 1 to each root. Each differentiation replaces a variable by a polynomial of weight at most 2 more than that variable. After Witt evaluation slot $j$ respects these same upper bounds multiplied by $p^j$, by homogeneity of Witt addition and multiplication. Equivalently, assigning $\xi_j$ negative weight $-2p^j$ bounds the weight of $(S^*)_j$ by $2p^j$. Thus a further coefficient of ordinary raw weight $w'$ in $\xi$ has cost at most
+\[
+ 4A-2(1-r)(L/q)A+(6w+2w')/P .
+\]
+Write $W=\sum_\nu w_{u_\nu}$ for the total divisor weight of the first test.
+Since $W\ge4+r-12/h$, $12b/h\le1$, $r\le1$ and $2(L/q)A\ge b$, the gap from the cap $bW-1$ is at least
+\[
+ 5b-4A-6a-2=479.
+\]
+The normalized degree is at most $4A+6a<5A$ by the same argument with both $T,S$ assigned weight 2 and all roots weight 1.
+
+\paragraph{Free cofactors in the square test.}
+The square contact in the preceding section remains true when $M_l$ is replaced by $G^2Q$ for a free Witt vector $Q$: the result is divisible by $G_0^{c_*}$, $c_*=\lceil\sigma AP\rceil$.
+Indeed, substitute $Q=H^2$ for a new free vector $H$ and apply the square test to $GH$. This substitution is injective even modulo $G_0^{c_*}$. The base maps to $H_0^2$ and at each level $j>0$ the new slot is
+\[
+  2H_0^{p^j}H_j+\text{a polynomial in lower slots}.
+\]
+This is the top-slot formula for Witt multiplication in characteristic $p$. Induct on the highest slot, taking leading coefficients in $H_j$: the displayed coefficient is a non-zero-divisor even over the indicated quotient. This proves injectivity and hence the assertion before substitution.
+
+\paragraph{The two discrepancies at each mark.}
+Fix a pair $\nu=\{i,j\}$. For $l=i,j$ introduce free labels $G_l,h_{\nu l}$ and discrepancy variables $\Lambda_l,\Theta_l$ by setting
+\[
+ Y_l=G_l h_{\nu l}+\Lambda_l,\qquad M_l=Y_l^2+\Theta_l.
+\]
+The two marks determine $T,S$ by an affine Witt change since $i-j$ is a unit; all other roots remain free. Fix $l$, abbreviate $g=(G_l)_0$, and multiply both $\Lambda_l$ and $\Theta_l$ by $[g]^{24}$. After this scaling, the base of $Y_l^*$ is $gu$, where
+\[
+ u=(h_{\nu l})_0+g^{23}(\Lambda_l)_0.
+\]
+For any Witt vector $H=[H_0]+V$, the identity
+\[
+ H^2\sum_{d=0}^{21}(-1)^d(d+1)V^d[H_0]^{22-d}=[H_0]^{24}
+\]
+follows by multiplication and $V^{22}=0$. Apply it to $Y_l^*$ in the polynomial ring localized at $u$. Since $[u]$ is a unit there, $(Y_l^*)^2$ divides $[g]^{24}$, hence also
+\[
+ T+lS^*+l^2=(Y_l^*)^2+[g]^{24}\Theta_l.
+\]
+It therefore divides the final translated mark. By the free-cofactor test $g^{c_*}$ divides the translated polynomial in this localization. It divides it before localization as well: $g$ is prime and does not divide $u$, because the quotient label is free.
+
+For a discrepancy monomial with raw weight $w_l$ in the two variables at $l$, the scaling multiplies its coefficient by $g^{24w_l}$. When the combined weight at the two marks is below $P$, unscaling leaves at least $c_*-24P\ge bP$ powers of $g$. Apply the argument separately to each mark; the two base variables are independent. Thus the low-weight coefficients have the common factor $((G_i)_0(G_j)_0)^{bP}$.
+
+Restore $G_l=d_{\nu l}$ and the discrepancies to their original Witt expressions. The common factor gives exactly the first-test divisor power for this pair. For each term of weight at least $P$ keep its \emph{pure discrepancy monomial} in $\cA$ and its coefficient as a multiplier; $\cA$ need not be an ideal. In the unscaled substitution each slot of a root has degree at most twice its raw weight and each solved mark at most four times its raw weight. Thus the degree before restoration is at most $20AP$, bounding also the raw discrepancy weight. Restoration of the degree-two equations costs at most a further factor two, so $40A$ suffices in normalized units. All these bounds fit the first test. This proves $H_\beta\in N_1$ for all coefficients $H_\beta$ of $f(T',S')$ of charge at most $6aP$.
+
+\subsection{Finite triangular transfer with bounded multipliers}
+
+The task is to recover the ordinary translation coefficients from the $H_\beta$. It is important to control the degrees of the multipliers, not just the ideal they generate. We use the following finite observation.
+
+\begin{lemma}[Filtered triangular transfer]\label{lem:finite-transfer}
+Let $\mathcal B$ be a polynomial ring over a field, with a weighted degree, and $N$ a vector subspace. Give finitely many input variables $x_i$ two positive integer weights $\omega_i,q'_i$, extended additively to monomials. Suppose $\deg\Pi\le C$ in $\mathcal B$ and
+\[
+ \Phi_i\big((\Pi^{q'_j}x_j)_j\big)=d_i\Pi^{q'_i}\Psi_i(x).
+\]
+Assume $\Psi_i=x_i+$ terms $c x^\beta$ with
+$\omega(\beta)\ge\omega_i$, $q'(\beta)>q'_i$ and
+$\deg c\le C(q'(\beta)-q'_i)$. If
+\[
+ H(x)=\sum_\alpha F_\alpha\Phi(x)^\alpha,\qquad
+ [x^\beta]H\in N\quad\text{for }\omega(\beta)\le m,
+\]
+where the sum is finite, then for every such $\beta$,
+$\Pi^{q'(\beta)}d^\beta F_\beta$ is a sum of elements of $N$ multiplied by polynomials of degree at most $Cq'(\beta)$.
+\end{lemma}
+\begin{proof}
+Set $E_\alpha=\Pi^{q'(\alpha)}d^\alpha F_\alpha$. Scaling the inputs gives
+\[
+  \Pi^{q'(\beta)}[x^\beta]H
+    =E_\beta+\sum_{\alpha\ne\beta}([x^\beta]\Psi^\alpha)E_\alpha.
+\]
+Each nonzero off-diagonal coefficient requires $\omega(\alpha)\le\omega(\beta)$ and $q'(\alpha)<q'(\beta)$. Its degree is at most $C(q'(\beta)-q'(\alpha))$ by adding the bounds in the product. Induction on $q'(\beta)$ now gives the claim by subtraction.
+\end{proof}
+
+Identify the slots of the Witt differences $(U,V)=(T'-T,S'-S)$ with the inputs $x=(\eta,\lambda,\xi)$ by pairing $U_j$ with $\eta_j$, $V_0$ with $\lambda$ and $V_j$ with $\xi_j$ for $j>0$. Let $\Phi$ be the forward slot map. Take the auxiliary weights
+\[
+ q'(U_j)=(23-j)p^j,\qquad q'(V_j)=(22-j)p^j.
+\]
+Put $w_t=(W_t(T,S))_0$, and write $B_0$ here for the base of $\prod_{i=1}^4Y_i$. The diagonal coefficients of $\Phi$ are
+\[
+ d_{U_j}=-w_1^{p^j},\qquad d_{V_0}=w_0,\qquad d_{V_j}=B_0^{p^j}\quad(j>0).
+\]
+Indeed multiplication by a fixed Witt vector contributes its base raised to $p^j$ on the top slot, and the flow starts with $B\xi$. The $\eta_j$ term in the $V_j$ equation is off-diagonal.
+
+Every nondiagonal monomial $x^\beta$ of an output slot $i$ at level $j$ satisfies
+\[
+ \omega(\beta)\ge\omega_i,\qquad q'(\beta)-q'_i\ge p^j .
+\]
+For $U_j$ the raw weight in $\eta$ alone is $p^j$ by separate homogeneity. The only occurrence of $\eta_j$ is diagonal since $(S^*)_0=S_0$; lower $\eta$ slots give the asserted gain. For $V_j$, all inputs have level at most $j$, and raw increment weight is at least $p^j$. Indeed expand the Witt expressions as sums of monomials in $\eta,[\lambda],\xi$ of positive degree. A monomial of Witt degree $d$ has increment weight $dp^j$ in its $j$th slot. Carries in Witt addition use only lower levels and preserve the lower bound. Thus any term involving level $j$ and another increment has weight at least $2p^j$. At weight $p^j$, a top-level input is either diagonal or $\eta_j$, the latter gaining $p^j$ in $q'$. Lower-level inputs alone give the same gain or more. The charge bound follows since all increments cost at least twice their raw weight, and at base all cost six times that weight.
+
+Set
+\[
+ \Pi_M=\prod_{i=0}^4(T_0+iS_0+i^2),\qquad
+ \Pi_Y=\prod_{i=0}^4(Y_i)_0,\qquad \Pi=\Pi_M\Pi_Y .
+\]
+In the original slots $\deg\Pi\le10$ and the coefficients of $\Phi_i$ have raw degree at most $1000p^j$: the flow coefficients have degree at most $2+2\cdot21=44$, the products $W_t$ have four factors, and the Witt operations respect the corresponding slot bounds. Since $d_i\mid\Pi^{p^j}$, scaling as in Lemma~\ref{lem:finite-transfer} gives polynomial $\Psi_i$. For a nondiagonal term the gap $g=q'(\beta)-q'_i\ge p^j$ gives the coefficient degree bound $1000p^j+10g\le1010g$ after division by $d_i$.
+
+Apply the lemma with $C=1010$, $N=N_1$ and $F_\beta=D_\beta f$. For charge at most $6aP$, raw weight is at most $3aP$ and $q'(\beta)\le69aP$. Because $d^\beta\mid\Pi^{|\beta|_{\rm raw}}$, multiplication by the complementary factor gives
+\[
+ \Pi^{120aP}D_\beta f\in N_1\cD_{2^{48}A},
+ \qquad (1010\cdot69+1200)a<2^{48}A .
+\]
+Finally $\Pi^{120aP}-\Pi_M^{180aP}$ is a sum of multiples of the five powers $((Y_i)_0^2-(M_i)_0)^P\in\cA$: telescope the product and use Frobenius, then the difference of $60a$th powers. Each multiplier has raw degree at most $1200aP$ before multiplying by $D_\beta f$, which adds at most $2AP$. Thus (7.1) follows with $\mathcal U_0=\Pi_M^{180aP}$. This is a polynomial in the two powered base slots, of ordinary degree at most $900a$, and is nonzero at evaluation by exclusion of the root divisors.

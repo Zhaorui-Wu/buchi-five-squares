@@ -1,0 +1,16 @@
+diff --git a/P/Framework/PointHyperplaneModels/CellDecompositions/EtaleCoordinates.lean b/P/Framework/PointHyperplaneModels/CellDecompositions/EtaleCoordinates.lean
+--- a/P/Framework/PointHyperplaneModels/CellDecompositions/EtaleCoordinates.lean
++++ b/P/Framework/PointHyperplaneModels/CellDecompositions/EtaleCoordinates.lean
+@@ -174,5 +174,11 @@
+     (im s _).1 (hALe (α.anti hst) ((im t _).2 (LinearMap.congr_fun (congrArg Subtype.val (idem t)) w))))
+   let q' : ℝ → M.toSubmoduleSystem.subalgebraEnd := fun t => if t ≤ -ϱ then 1 else if t ≤ ϱ then q t else 0
+-  have cases : ∀ t, q' t = 1 ∨ q' t = q t ∨ q' t = 0 := fun t => by simp only [q']; split_ifs <;> simp
++  have cases : ∀ t, q' t = 1 ∨ q' t = q t ∨ q' t = 0 := fun t => by
++    dsimp only [q']
++    split
++    · exact Or.inl rfl
++    · split
++      · exact Or.inr (Or.inl rfl)
++      · exact Or.inr (Or.inr rfl)
+   have mul' : ∀ s t, s ≤ t → q' s * q' t = q' t ∧ q' t * q' s = q' t := fun s t hst => by
+     simp only [q']

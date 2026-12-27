@@ -1,0 +1,21 @@
+diff --git a/P/Framework/GaussianModelRealization/PartitionPaths/Coord.lean b/P/Framework/GaussianModelRealization/PartitionPaths/Coord.lean
+--- a/P/Framework/GaussianModelRealization/PartitionPaths/Coord.lean
++++ b/P/Framework/GaussianModelRealization/PartitionPaths/Coord.lean
+@@ -13,6 +13,16 @@
+ abbrev MixedSampleSpace := SampleSpace MixedAlphabetIndex
+ abbrev mixedRenamingGroup := renamingGroup MixedAlphabetIndex
++def mixedUniform (m : MixedAlphabetIndex) : Measure (Fin (CoordinateAlphabet.size m)) :=
++  Measure.uniformOfFinset Finset.univ
++instance (m : MixedAlphabetIndex) : IsProbabilityMeasure (mixedUniform m) := by
++  refine ⟨?_⟩
++  rw [mixedUniform, Measure.uniformOfFinset_apply]
++  simp
++  exact ENNReal.div_self (by exact_mod_cast (NeZero.ne (CoordinateAlphabet.size m))) (by simp)
++@[simp] theorem mixedUniform_singleton (m : MixedAlphabetIndex) (x : Fin (CoordinateAlphabet.size m)) :
++    mixedUniform m {x} = (CoordinateAlphabet.size m : ENNReal)⁻¹ := by
++  simp [mixedUniform, Measure.uniformOfFinset_apply_singleton]
+ def productUniformMeasure : Measure MixedSampleSpace :=
+-  Measure.infinitePi fun m => (PMF.uniformOfFintype (Fin (CoordinateAlphabet.size m))).toMeasure
++  Measure.infinitePi mixedUniform
+ instance : IsProbabilityMeasure productUniformMeasure := by unfold productUniformMeasure; infer_instance
+ def eventProbability (A : MixedSampleSpace → Prop) : ℝ := productUniformMeasure.real {ω | A ω}

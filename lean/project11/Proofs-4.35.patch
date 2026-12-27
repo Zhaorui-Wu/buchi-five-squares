@@ -1,0 +1,111 @@
+diff --git a/P/AbcPolynomialMethod/ArtinHasseExponentials/DecreasingBy.lean b/P/AbcPolynomialMethod/ArtinHasseExponentials/DecreasingBy.lean
+--- a/P/AbcPolynomialMethod/ArtinHasseExponentials/DecreasingBy.lean
++++ b/P/AbcPolynomialMethod/ArtinHasseExponentials/DecreasingBy.lean
+@@ -75,6 +75,7 @@
+   have h1 : ((n + 1).factorial : ℚ_[p]) ≠ 0 := by exact_mod_cast (n + 1).factorial_ne_zero
+   have h2 : (p : ℚ_[p]) ≠ 0 := by exact_mod_cast hp.out.ne_zero
+   have h3 := padicValNat_factorial_lt_of_ne_zero p (Nat.succ_ne_zero n)
++  change ‖(p : ℚ_[p]) ^ n / (n + 1).factorial‖ ≤ 1
+   rw [Padic.norm_le_one_iff_val_nonneg, div_eq_mul_inv, Padic.valuation_mul (pow_ne_zero n h2) (inv_ne_zero h1),
+     Padic.valuation_pow, Padic.valuation_inv, Padic.valuation_p, Padic.valuation_natCast]
+   simp only [Nat.succ_eq_add_one] at h3
+diff --git a/P/AbcPolynomialMethod/NumberFieldAbcTriples/AbcStatementBound2.lean b/P/AbcPolynomialMethod/NumberFieldAbcTriples/AbcStatementBound2.lean
+--- a/P/AbcPolynomialMethod/NumberFieldAbcTriples/AbcStatementBound2.lean
++++ b/P/AbcPolynomialMethod/NumberFieldAbcTriples/AbcStatementBound2.lean
+@@ -50,8 +50,8 @@
+   push_cast
+   conv_lhs => rw [← zpow_one (v.asIdeal.absNorm : ℝ)]
+   apply zpow_le_zpow_right₀ (mod_cast (one_lt_absNorm v).le)
+-  simpa [← Int.sub_one_lt_iff, sub_self, ← toAdd_one, Multiplicative.toAdd_lt,
+-    WithZero.lt_unzero_iff] using Valued.toNormedField.one_lt_norm_iff.1 h
++  simpa [← Int.sub_one_lt_iff, ← WithZero.log_one] using
++    WithZero.lt_log_of_exp_lt (Valued.toNormedField.one_lt_norm_iff.1 h)
+ 
+ private lemma heightOneSpectrumLeLogHeight_2 {y : F} (hy : y ≠ 0) :
+     ∑ᶠ v ∈ {v : HeightOneSpectrum (𝓞 F) | v.valuation F y < 1},
+diff --git a/P/AbcPolynomialMethod/PowerBasisCoordinates/WittVectorSubfield.lean b/P/AbcPolynomialMethod/PowerBasisCoordinates/WittVectorSubfield.lean
+--- a/P/AbcPolynomialMethod/PowerBasisCoordinates/WittVectorSubfield.lean
++++ b/P/AbcPolynomialMethod/PowerBasisCoordinates/WittVectorSubfield.lean
+@@ -119,8 +119,7 @@
+   have hN := sumEqCastRingHom θ Nf p σ hEvalEqNorm hσ
+   have hU : ∀ j < s, ∀ _ : Unit, wittVectorAevalIdentity_2 p _ ι d n c
+       ((∏ i, grpOver p (fun _ : ι × Fin d => n) (ResidueGeometry.PrimeFieldClosure p) (X (u j, i))) ^ g j) ∈
+-      Submodule.span (ResidueGeometry.PrimeFieldClosure p) {grpOver p (fun _ : ι × Fin d => n) (ResidueGeometry.PrimeFieldClosure p)
+-        (map (Int.castRingHom _) (mvPolynomialInProof_414 co Nf z u j)) ^ g j} := by
++      Submodule.span (ResidueGeometry.PrimeFieldClosure p) {grpOver p (fun _ : ι × Fin d => n) (ResidueGeometry.PrimeFieldClosure p) (map (Int.castRingHom _) (mvPolynomialInProof_414 co Nf z u j)) ^ g j} := by
+     intro j _ _
+     obtain ⟨t, ht⟩ := grpOverIdentity_48 p (n := n) _ (fun q a => σ q (θ ^ (a : ℕ)))
+       Nf hN (u j) (if 0 ≤ eval (co (z (u j))) Nf then 1 else -1) (by split_ifs <;> norm_num)
+diff --git a/P/AbcPolynomialMethod/Specialization/Arithmetic2.lean b/P/AbcPolynomialMethod/Specialization/Arithmetic2.lean
+--- a/P/AbcPolynomialMethod/Specialization/Arithmetic2.lean
++++ b/P/AbcPolynomialMethod/Specialization/Arithmetic2.lean
+@@ -58,8 +58,7 @@
+                 ((depBound_8 _ _).trans (depBound (by exact_mod_cast (by omega : kkImpl + kkImpl ≤ k))))
+       · exact mul_le_mul'
+           ((Submodule.span_singleton_le_iff_mem _ _).2 (ih hj (by omega)) |>.trans le_sup_right) hkkImpl
+-    have hle : (Submodule.span K {U (j + 1) f} ⊔ Arithmetic.submoduleInProof_15 p K n k rel ⊔ Submodule.span K {F
+-        j}) *
++    have hle : (Submodule.span K {U (j + 1) f} ⊔ Arithmetic.submoduleInProof_15 p K n k rel ⊔ Submodule.span K {F j}) *
+         submoduleDep p _ K 1 (kkImpl : ℝ) ≤ S * submoduleDep p _ K 1 (k : ℝ) := by
+       rw [Submodule.sup_mul]
+       exact sup_le (mul_le_mul' le_sup_left hkkImpl) hF
+@@ -72,8 +71,7 @@
+         k) *
+       submoduleDep p (arithmeticInProof_87 d r m) _ 1 (kkImpl : ℝ))
+     (hstepImpl : ∀ j < d, F (j + 1) ∈
+-      (Submodule.span (PrimeFieldClosure p) {(∏ i, grpOver p (arithmeticInProof_87 d r m) _ (X (Arithmetic.modularFormCard.LtImpl.c, i))) ^ g
+-          (j + 1)} ⊔
++      (Submodule.span (PrimeFieldClosure p) {(∏ i, grpOver p (arithmeticInProof_87 d r m) _ (X (Arithmetic.modularFormCard.LtImpl.c, i))) ^ g (j + 1)} ⊔
+           submoduleArithmetic_4 p (PrimeFieldClosure p) d r m k ⊔ Submodule.span (PrimeFieldClosure p) {F j}) *
+         submoduleDep p (arithmeticInProof_87 d r m) _ 1 (kkImpl : ℝ))
+     (hdegImpl : ∀ j, 1 ≤ j → j ≤ d → F j ∈ submoduleDep p (arithmeticInProof_87 d r m) _ 1 (k : ℝ) ∧
+diff --git a/P/Framework/DyadicCycleBound/EqualityGadgets/SideRow.lean b/P/Framework/DyadicCycleBound/EqualityGadgets/SideRow.lean
+--- a/P/Framework/DyadicCycleBound/EqualityGadgets/SideRow.lean
++++ b/P/Framework/DyadicCycleBound/EqualityGadgets/SideRow.lean
+@@ -39,14 +39,22 @@
+   obtain ⟨k, hk, d, g, β, ld, hd, hν, hβ, hg, hLdNonneg, n₀, b, h⟩ := h ν k₀
+   obtain ⟨n₁, h₁⟩ := FailCompTheory.cardLeSqrt_3 b
+   have hK : 0 < FailCompTheory.toXInProof (2 ^ k) d β ld := by unfold FailCompTheory.toXInProof; omega
+-  refine ⟨k, hk, d, g, β, ld, hd, hν, by omega, by rw [add_mul, add_mul]; omega,
+-    n₀ + n₁ + 2 * FailCompTheory.toXInProof (2 ^ k) d β ld, b, _, hK, fun C C' n hC hC' hn => ?_⟩
++  refine ⟨k, hk, d, g, β, ld, hd, hν, hd.trans_le hβ, by rw [add_mul, add_mul]; omega,
++    n₀ + n₁ + 2 * FailCompTheory.toXInProof (2 ^ k) d β ld, b, FailCompTheory.toXInProof (2 ^ k) d β ld, hK, fun C C' n hC hC' hn => ?_⟩
+   have h1 : 1 ≤ C' := (Nat.mul_pos hK (by omega)).trans_le hC'
+   have h2 : ∀ a ≤ n₀ + n₁ + 2 * FailCompTheory.toXInProof (2 ^ k) d β ld, a * (C + C') ^ 3 ≤ n := fun a ha =>
+     (Nat.mul_le_mul_right _ ha).trans hn
+-  obtain ⟨φ, h3, h4⟩ := FailCompTheory.submoduleLePow_5 hd (by omega) hg (h C C' n hC h1 (h2 _ (by omega))) le_rfl hC hC'
++  exact FailCompTheory.submoduleLePow_5 (k := k) (d := d) (b := b) (g := g) (β := β) (ld := ld)
++    (C := C) (C' := C') (K := FailCompTheory.toXInProof (2 ^ k) d β ld) (J := (C + C' + b) * n) (n := n)
++    (dec := fun π x => @Fintype.decidableForallFintype (zMod k) (fun v => (x v).2 = (x (π v)).1)
++      (fun _ => inferInstance) Pi.instFintype)
++    (i2Impl := @Fintype.decidablePiFintype (Fin k) (fun _ => ZMod 2) (fun _ => inferInstance) (Fin.fintype k))
++    (i3Impl := @instFintypeProd (zMod k) (Fin d) Pi.instFintype (Fin.fintype d))
++    (i4Impl := @instDecidableEqProd (zMod k) (Fin d)
++      (@Fintype.decidablePiFintype (Fin k) (fun _ => ZMod 2) (fun _ => inferInstance) (Fin.fintype k))
++      (instDecidableEqFin d))
++    hd (hd.trans_le hβ) hg (h C C' n hC h1 (h2 _ (by omega))) le_rfl hC hC'
+     ((Nat.le_mul_of_pos_right _ (by positivity)).trans (h2 _ (by omega))) (h₁ _ n (by omega) (h2 _ (by omega)))
+-  exact ⟨φ, h3, h4⟩
+ 
+ lemma RowSideCondition.mono [Val] {D j l s s' : ℕ} {p p' : AddMonoidAlgebraData} (h : RowSideCondition D j p l s) (h0 : s ≤ s') (h1 : p'.e ≤ p.e)
+     (h2 : p.b ≤ p'.b) (h3 : p'.ζ ≤ p.ζ) (h4 : p.m ≤ p'.m) : RowSideCondition D j p' l s' := by
+diff --git a/P/Framework/FlatPrimeFunctionals/ConvexHullPerimeters/MaximalIdealIdentity.lean b/P/Framework/FlatPrimeFunctionals/ConvexHullPerimeters/MaximalIdealIdentity.lean
+--- a/P/Framework/FlatPrimeFunctionals/ConvexHullPerimeters/MaximalIdealIdentity.lean
++++ b/P/Framework/FlatPrimeFunctionals/ConvexHullPerimeters/MaximalIdealIdentity.lean
+@@ -77,7 +77,15 @@
+       (subalgebraInProof_23 (equalityTensor (A := M) S) A) := IsRationalTensorRestriction.sub' (fun p z => z (idx p.1)) fun z => by
+     obtain ⟨a₀⟩ := ‹Nonempty A›
+     simp only [integralInProof, subalgebraIdentity_4 _ a₀, equalityTensor, ← ite_and]
+-    refine prodIdentity_100 ⟨fun h => ⟨fun v a => ?_, fun u hu v hvImpl => ?_⟩, fun h i p hp p' hp' => ?_⟩
++    have aux (p : Prop) (d e : Decidable p) : @ite ℚ p d 1 0 = @ite ℚ p e 1 0 :=
++      congrArg (fun t => @ite ℚ p t 1 0) (Subsingleton.elim d e)
++    refine Eq.trans ?_ (Eq.trans (@prodIdentity_100 (Option ↥Sᶜ) inferInstance
++      (fun i => ∀ u ∈ D i ×ˢ (univ : Finset A), ∀ v ∈ D i ×ˢ (univ : Finset A), z u i = z v i)
++      (fun _ => inferInstance) ((∀ v a, z (v,a) (idx v) = z (v,a₀) (idx v)) ∧
++        ∀ u ∈ S, ∀ v ∈ S, z (u,a₀) (idx u) = z (v,a₀) (idx v)) inferInstance ?_) ?_)
++    · exact Finset.prod_congr rfl (fun _ _ => aux _ _ _)
++    swap; · exact aux _ _ _
++    refine ⟨fun h => ⟨fun v a => ?_, fun u hu v hvImpl => ?_⟩, fun h i p hp p' hp' => ?_⟩
+     · exact h (idx v) _ (by simp [hidx]) _ (by simp [hidx])
+     · rw [(hidx none u).1 hu, (hidx none v).1 hvImpl]
+       exact h none _ (by simpa) _ (by simpa)

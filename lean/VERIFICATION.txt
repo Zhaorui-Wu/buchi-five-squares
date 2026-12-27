@@ -1,0 +1,47 @@
+Selected build output, not an independent certificate.
+The 4.35 port and the local sources were checked incrementally in one
+compatible environment. No proof of the emptiness of the exceptional set
+is claimed. For a source rebuild see REPRODUCE.md.
+The initial expanded check attempted to reduce the closed tower. After
+factoring out the symbolic power identities, that module and both final
+imports passed. The Xiao lines below are from the appendix target.
+
+2026-12-27 02:39:38 UTC
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Finished: 2698 ready, 0 failures, 0 blocked dependents.
+'Buchi.Project11.abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Project11.mordell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AbcPolynomialMethod.cardConditionArithmetic_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Project11.applyThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+38/38: Project11Buchi
+'Buchi.integer_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.effective_finiteness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.effective_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+All requested targets ready: Project11Buchi
+'Buchi.Xiao.recover_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.free_atom_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.Defect.quartet_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.Defect.quartet_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.Defect.omitted_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.Params.corrected_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.Params.corrected_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.Params.corrected_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.Params.corrected_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.Params.corrected_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.Factors.rank_on_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.Params.singleton_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.Params.singleton_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.Params.numeric_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.minor01579' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.minor45679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.minor03579' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.minor01579_imp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.Defect.defect_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.Defect.numbered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Xiao.Defect.positive_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+1/1: Project11Audit
+'Buchi.Audit.signed_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Audit.finite_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buchi.Audit.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+All requested targets ready: Project11Audit, XiaoCheck

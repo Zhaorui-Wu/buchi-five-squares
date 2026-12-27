@@ -1,0 +1,183 @@
+\section{A weighted bound in one coordinate}\label{nef}
+
+We need to bound the number of distinct values of one coordinate, even
+when a single value occurs on a whole family of common zeros.  Choosing
+one point in each fibre turns this into an interpolation problem.  The
+key is to separate the points \emph{modulo the given equations}: the
+same separating polynomials then work at every order of contact.
+
+\subsection{Simultaneous interpolation of weighted jets}
+
+Let $\mathcal R=k[v_0,\ldots,v_{n-1}]$ over a field $k$, with $n\ge1$.
+Fix positive integer weights $b_i,c_i$.  Write $B(t)$ for the span of
+the monomials $v^\alpha$ with $b\cdot\alpha\le t$.  At each of $N$
+distinct $k$-points $Q$, choose polynomial coordinates $\xi_{Q,i}$
+centred at $Q$: the substitution $v_i\mapsto\xi_{Q,i}$ must be a
+$k$-algebra automorphism of $\mathcal R$, and $\xi_{Q,i}(Q)=0$.
+For a positive integer $s_0$ put
+\[
+ J_Q(m)=\operatorname{span}_k\{\xi_Q^\alpha:c\cdot\alpha\ge m s_0\}
+ \qquad(m=0,1,\ldots).
+\]
+These are ideals.  The jet of a polynomial modulo $J_Q(m)$ consists of
+its coefficients of weight strictly less than $m s_0$ in the chosen
+coordinates.
+
+\begin{theorem}[Simultaneous interpolation of weighted jets]\label{thm:weighted-jets}
+Suppose $\xi_{Q,i}\in B(b_i)$ and $s_0 b_i\le D_0 c_i$ for all $Q,i$,
+where $D_0$ is a positive integer.  Let $I=(f_1,\ldots,f_r)$ with
+$f_j\in B(D_0)\cap J_Q(1)$ for every $j,Q$.  Suppose some
+$u\in B(t)$ takes distinct values $a_Q=u(Q)$ at the selected points
+and $g(u)\in I$ for a nonzero polynomial $g\in k[U]$ of degree $d$.
+Set $H_0=(d-1)t$ if $N\ge2$ and $H_0=0$ otherwise. The natural map
+\[
+ B(mD_0+H_0)\longrightarrow\bigoplus_Q\mathcal R/J_Q(m)
+\]
+is surjective for every $m\ge0$.  In particular,
+\begin{equation}\tag{10.1}\label{eq:weighted-jets}
+ N\le \left(\frac{D_0}{s_0}\right)^n\prod_{i=0}^{n-1}\frac{c_i}{b_i}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Assume $N>0$. Since the $f_j$ vanish at $Q$, each $a_Q$ is a root
+of $g$. Write $g(U)=(U-a_Q)^{e_Q}h_Q(U)$ with $h_Q(a_Q)\ne0$.
+For $m\ge1$, every monomial of $(u-a_Q)^{m s_0}$ in the local
+coordinates has weight at least $m s_0$. Thus $u-a_Q$ is nilpotent
+modulo $J_Q(m)$ and $h_Q(u)$ is a unit there. Since $g(u)\in I$,
+we have $(u-a_Q)^{e_Q}\in I+J_Q(m)$ uniformly in $m$.
+
+The powers $(U-a_Q)^{e_Q}$ are pairwise coprime and their product
+divides $g$. By the Chinese remainder theorem, for each $P$ there is
+a polynomial $F_P\in k[U]$ such that
+\[
+ F_P\equiv\delta_{PQ}\pmod{(U-a_Q)^{e_Q}}\quad\text{for all }Q,
+ \qquad \deg F_P<\sum_Q e_Q\le d .
+\]
+Indeed, take the remainder modulo the product. For $N=1$ take $F_P=1$.
+Then $E_P=F_P(u)\in B(H_0)$ and $E_P-\delta_{PQ}\in I+J_Q(m)$
+simultaneously for all $m\ge1$.
+
+We prove surjectivity by induction.  The assertion at $m=0$ is empty.
+For $m\ge1$, represent the prescribed jets by polynomials $A_Q$ and
+truncate each in its own coordinates to weight $<m s_0$, obtaining $T_Q$.
+Each retained monomial has global $b$-degree at most
+$b\cdot\alpha\le(D_0/s_0)c\cdot\alpha<mD_0$.  Hence
+$U_0=\sum_P T_P E_P$ belongs to $B(mD_0+H_0)$, and we can write
+\[
+        A_Q-U_0\equiv\sum_j A_{Qj} f_j\pmod{J_Q(m)} .
+\]
+For each $j$ the induction hypothesis supplies a single
+$V_j\in B((m-1)D_0+H_0)$ agreeing with $A_{Qj}$ modulo $J_Q(m-1)$
+at every $Q$.  Since $f_j J_Q(m-1)\subseteq J_Q(m)$, the polynomial
+$U_0+\sum_j V_j f_j$ has the required jets.  Both summands belong to
+$B(mD_0+H_0)$, so the extra degree $H_0$ is incurred only once.
+
+Counting monomials in the source and target now gives
+\[
+ N\,\#\{\alpha\in\mathbb Z_{\ge0}^n:c\cdot\alpha<m s_0\}
+ \le \#\{\alpha\in\mathbb Z_{\ge0}^n:b\cdot\alpha\le mD_0+H_0\}.
+\]
+For $m\ge1$ divide each exponent of an ordinary monomial of degree
+$\le m s_0-1$ by the corresponding $c_i$, rounding down.  The quotient
+vector is counted on the left, with at most $\prod_i c_i$ preimages.
+Conversely, each vector on the right gives $\prod_i b_i$ distinct
+ordinary vectors $(b_i\alpha_i+r_i)_i$, $0\le r_i<b_i$, and the sets
+so obtained are disjoint.  Their degrees are at most
+$mD_0+H_0+\sum_i(b_i-1)$.  Putting $H=H_0+\sum_i b_i$,
+$X_*=N\prod_i b_i$ and $Y_*=\prod_i c_i$, we obtain
+\[
+ X_*\binom{m s_0-1+n}{n}\le Y_*\binom{mD_0+H}{n},
+ \qquad X_*(m s_0)^n\le Y_*(mD_0+H)^n.
+\]
+In the binomial expansion on the right, the terms other than the
+leading term sum to at most $Y_*m^{n-1}(D_0+H)^n$.  Taking
+$m=Y_*(D_0+H)^n+1$ yields $X_*s_0^n<Y_*D_0^n+1$.
+Integrality proves \eqref{eq:weighted-jets}.
+\end{proof}
+
+Over an algebraically closed field it suffices that $u$ take finitely
+many values on the common zero set: a power of the product of $U-a$
+over these values works by the Nullstellensatz.  Neither finite fibres
+nor simple roots of the eliminant are required.  In our application the
+ideal membership is available directly.
+
+\subsection{Application to the first null space}
+
+Fix the prime and a single contact polynomial $f$ as above.  Write
+$T=(x,Z)$, $S=(y,W)$, where $Z,W$ are the two lists of positive slots,
+$n=22$ and $P=p^{21}$.  With $K=\overline{\mathbb F}_p$, work over
+$L=\overline{K(x,Z)}$ in the variables $v=(y,W)$.  Take as $f_j$
+all coefficients of the Witt translation of $f$ in both vectors of raw
+increment weight at most $42\Delta_0 P$.  The one-sided elimination
+of the $21$ positive slots of $S$ at cost $2\Delta_0$ each gives a
+nonzero $G(x,Z,y)$ in their ideal.  The inclusion $K[x,Z]\hookrightarrow L$
+makes this a nonzero eliminant in $L[y]$ for $u=y$.  Here it is essential
+to use the coefficients of $f$ itself, before multiplying by any
+clearing factor.
+
+Take any finite collection of pairwise nonassociate through-point
+survivors $C(X,Y)$ of positive $Y$-degree for this same contact and prime.
+For each $C$, take the unique $P$th root of each coefficient to obtain
+$F(x,y)^P=C(x^P,y^P)$.  Thus $F$ is irreducible and has $y$-degree
+$\deg_Y C<R<p$.  Adjoining the indeterminates $Z$ and passing to
+$K(x,Z)[y]$ preserves irreducibility and nonassociation by Gauss's
+lemma.  Since $F_y\ne0$, there are exactly $\deg_Y C$ distinct roots
+in $L$, and different factors have disjoint root sets.  Each root
+defines an embedding of the function field of $F=0$ with $Z$ free
+into $L$ over $K(x,Z)$.  Extending this embedding to an algebraic
+closure transports the generic lift of the preceding section to a
+choice of $W$ at this root.  Thus at each of
+\[
+                         N=\sum_C\deg_Y C
+\]
+points $Q=(y,W)$ with distinct $y$, all translation coefficients of $f$
+of charge at most $a_1P$ vanish.  This count includes linear survivors
+of positive $Y$-degree.
+
+Use the weights and thresholds
+\[
+\begin{gathered}
+ w_i=1+30i,\qquad b_i=w_i p^i,\qquad c_0=3,\qquad c_i=p^i\quad(i>0),\\
+ d_0=\left\lceil\left(2+\frac{30\cdot824\cdot43}{1000\cdot27}\right)A
+       \right\rceil,\qquad s=a_1-3\cdot42\Delta_0,\\
+ D_0=d_0P,\qquad s_0=sP .
+\end{gathered}
+\]
+The $b$-degree in the second vector is its raw degree plus $30$ times
+its energy, monomial by monomial.  The bounds $2AP$ on raw degree and
+$824\cdot43 AP/(1000\cdot27)$ on second-vector energy therefore give
+degree $\le D_0$.  The same holds for every $f_j$: Witt addition in
+slot $i$ is raw homogeneous of weight $p^i$ and uses only slots
+$j\le i$, where $w_j\le w_i$.  Consequently translation cannot raise
+the $b$-degree, even before extracting the increment coefficients.
+For the same reason the polynomial coordinates
+$\xi_Q=v\ominus Q$, with inverse $v=Q\oplus\xi_Q$, have
+$\deg_b\xi_{Q,i}\le b_i$.
+
+It remains to check the local order of each $f_j$.  Charge is three
+times raw weight on $T$ and on $S_0$, and raw weight on the positive
+$S$ slots.  Extracting $f_j$ costs at most $3\cdot42\Delta_0 P$ in
+charge.  A further monomial of $c$-weight $<sP$ in the local coordinates
+would have combined charge $<a_1P$.  By associativity the two
+translations are a single translation at the lift with the increments
+added in the Witt group.  In this addition each monomial in a slot has
+charge at least that of the slot: raw weight is preserved, and on the
+second vector the base slot has the higher charge per unit of raw weight.
+Hence only original coefficients of charge $<a_1P$ can contribute to the
+specified monomial.  They all vanish, proving $f_j\in J_Q(1)$.
+
+Substitution of $a=\lfloor 5\cdot1880 A/(6\cdot10^6)\rfloor-100$,
+$a_1=3(a-A/2^{32}-100)$, $\Delta_0=A/2^{40}$ and $A=2^{200}$
+gives $s>0$ and $631s\le d_0$.  Thus $s_0 b_i\le D_0 c_i$ for all $i$.
+The factors $P$ and the powers $p^i$ cancel in \eqref{eq:weighted-jets},
+giving by integer division
+\[
+ \sum_C\deg_Y C\le
+ D=\left\lfloor\frac{3d_0^{22}}{s^{22}\prod_{i=1}^{21}(1+30i)}
+       \right\rfloor
+ =3002700430423764826139892154305384059 .
+\]
+This is a bound in the $Y$-coordinate alone.  It gives the individual
+degree bound needed below, also for factors independent of $Y$, but
+does not replace the ambient total-degree bound $R$.

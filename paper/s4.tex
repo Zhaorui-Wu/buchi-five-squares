@@ -1,0 +1,316 @@
+\section{Finite jets and a cover in genus one}\label{sec:cover}
+
+We retain the plane curve of Section~\ref{short}, with coordinate
+functions $u,v$, degree $n\le B$ and coefficient bound $\ell=\cL$.
+Write $C$ for its smooth projective normalization. The marked rational
+point $P$ lies over the smooth affine point $(x,Z)$, with $z=v(P)=Z\in\Z$,
+$z\ge H$ and $F_u(P)\ne0$. In particular $v-z$ is a uniformizer at
+$P$. The point at which we shall construct functions with prescribed
+poles is different: it is a geometric point over $v=\infty$, not
+necessarily rational.
+
+We first prove the two estimates used also in the rational case.
+The distinction between a whole expansion and its initial segment is
+useful here. A Riemann--Roch space requires only finitely many
+vanishing conditions. We can therefore bound the coefficients one
+at a time, without a common denominator theorem for an infinite
+algebraic power series.
+
+\subsection{Heights of finite jets by differentiation and elimination}
+
+For a finite coefficient list $\mathbf a$ write
+$h^+(\mathbf a)=h(1:\mathbf a)$, the absolute logarithmic projective
+height with a coordinate $1$ adjoined. Thus $h^+$ sums the logarithms
+of the local maxima with $1$, with the usual local degree weights
+divided by the field degree. We use $h^+(G)$ for a polynomial's
+coefficient list and $h(\alpha)=h^+(\alpha)=h_{\rm abs}(\alpha)$
+for a scalar; the unadorned $h$ without an argument retains its
+meaning from Section~\ref{short}.
+
+\begin{lemma}[Finite algebraic jets]\label{lem:finitejets}
+Let $G(t,Y)$ over a number field be monic of $Y$-degree
+$1\le n\le B$, separable over the rational function field, with
+$\deg_tG\le B^2$. Let $\eta(t)\in\overline{\Q}[[t]]$ be any root.
+For $\ell\ge1$ and $0\le k\le6B^3$ we have
+\[
+ h([t^k]\eta)\le
+ \begin{cases}
+  1000 B^{10}\ell &\text{if }h^+(G)\le 2 B^6\ell,\\
+  B^{14}\ell &\text{if }h^+(G)\le B^7\ell.
+ \end{cases}
+\]
+In particular no simplicity condition on the root of $G(0,Y)$ is
+needed.
+\end{lemma}
+
+\begin{proof}
+Put $D=G_Y$ and $\mathcal D_G=D\partial_t-G_t\partial_Y$. Form
+polynomials by the recursion
+\[
+ U_0=Y,\qquad U_{j+1}=D\mathcal D_G U_j-2jU_j\mathcal D_G D,
+ \qquad V_j=j!\,D^{2j}.
+\]
+On substituting $\eta$, the operator $\mathcal D_G$ acts as $D$
+times ordinary differentiation, by the chain rule and $G(t,\eta)=0$.
+Induction gives $U_j(t,\eta)=D(t,\eta)^{2j}\eta^{(j)}$:
+the derivative of the factor $D^{2j}$ cancels the second term in
+the recursion. Consequently the series $w=\eta^{(k)}/k!$ satisfies
+$V_k(t,\eta)w=U_k(t,\eta)$.
+
+The polynomial
+\[
+ R(t,T)=\operatorname{Res}_Y(G,V_kT-U_k)
+\]
+has $T$-degree $n$: its leading coefficient is the product of
+$V_k$ at the $n$ roots of $G$, nonzero by separability in
+characteristic zero. Also $R(t,w)=0$. Let $R_j(T)$ be the first
+nonzero coefficient in the expansion of $R$ in $t$. Dividing this
+identity by $t^j$ and taking the constant term gives
+$R_j([t^k]\eta)=0$. This is the key specialization step: even if
+$D(0,\eta(0))=0$, the coefficient is the root of a nonzero
+polynomial obtained without dividing by that value.
+
+Here are explicit bounds. Both $U_k$ and $V_k$ have degrees in
+$Y,t$ at most $m=1+2kn$ and $d=(1+2k)B^2$, respectively, by
+induction. At a place $\nu$ let $A_\nu$ be the maximum of $1$ and
+all absolute values of coefficients of $G$, multiplied at the
+archimedean places by $B^6+1$. Then
+\[
+ \max(\|U_k\|_\nu,\|V_k\|_\nu)\le A_\nu^{12k},
+\]
+where the norms are coefficient maxima. Indeed all partial degrees
+in the recursion are at most $B^6$, since $m\le14B^4$ and
+$d\le13B^5$. For coefficient bounds in powers of $A_\nu$,
+differentiation increases the exponent by at most one, a product
+adds at most two to the sum of the exponents (the two convolution
+indices), and addition adds at most one to their maximum.
+Thus $\mathcal D_G$ increases an exponent by at most six,
+$D$ has exponent at most two, and $\mathcal D_G D$ at most eight.
+Including the scalar $2j$ gives an increase of at most twelve in a
+recursion step. The bound for $V_k$ follows directly by multiplication.
+At finite places the same inequalities hold without any convolution
+loss. In the first case of the lemma the weighted sum of $\log A_\nu$
+is at most $4B^6\ell$, so each of $h^+(U_k),h^+(V_k)$ is at most
+$300B^9\ell$; in the second case the corresponding bounds are
+$3B^7\ell$ and $B^{11}\ell$.
+
+Use the Sylvester determinant of size $s=n+m$, padding the second
+polynomial if necessary (the first is monic). It has $m$ rows from
+$G$ and $n$ rows from $V_kT-U_k$. Expanding and allowing at most
+$s!(2(d+1))^s$ contributions per coefficient gives
+\[
+ h^+(R)\le s(s+1+2+d+1)+m h^+(G)
+                 +n\bigl(h^+(U_k)+h^+(V_k)\bigr).
+\]
+Since $s\le15B^4$, the right side is at most $900B^{10}\ell$
+in the first case and $B^{13}\ell$ in the second. Finally a root of
+$R_j$ has height at most $h^+(R)+\log(n+1)$: apply the local root
+bound with the actual leading coefficient of $R_j$ and sum using
+the product formula. This proves both estimates.
+\end{proof}
+
+\subsection{An exact matrix for the pole conditions}
+
+The projection was chosen so that
+\[
+ F(u,v)=c_* u^n+\sum_{j<n}q_j(v)u^j,\qquad
+ c_*\in\Z\setminus\{0\},\quad \deg q_j\le n-j .
+\]
+Set $y=c_*u$ and
+\[
+ G_0(v,Y)=Y^n+\sum_{j<n}p_j(v)Y^j,\qquad
+ p_j=c_*^{\,n-1-j}q_j .
+\]
+Then $G_0(v,y)=0$, its coefficients are integers and
+$h^+(G_0)\le B^2\ell$. We work geometrically over $\overline{\Q}$.
+Write $\operatorname{Tr}$ for the trace down to $\overline{\Q}(v)$,
+and set
+\[
+ \Delta(v)=\det\bigl(\operatorname{Tr}(y^{i+j})\bigr)_{0\le i,j<n}
+           =\disc_Y G_0(v,Y).
+\]
+This is nonzero by separability. The Sylvester determinant of
+$G_0,\partial_YG_0$ gives $\Delta\in\Z[v]$, $\deg\Delta\le2B^2$,
+$h^+(\Delta)\le B^4\ell$: its order is at most $2B$, its entries
+have degree at most $B$ and coefficient maximum at most
+$B\exp(B^2\ell)$. In particular each root $\gamma$ satisfies
+$h(\gamma)\le B^5\ell$.
+
+\begin{lemma}[Trace and jet presentation]\label{lem:rrmatrix}
+For an effective divisor $D_0\le3(v)_\infty$ on $C$, the space
+$L(D_0)$ consists uniquely of functions
+\[
+ \frac{N(v,y)}{\Delta(v)},\qquad
+ N(v,Y)=\sum_{\substack{0\le i\le J\\0\le j<n}} b_{ij}v^iY^j,
+ \qquad J=4B^2+8,
+\]
+whose coefficient vectors satisfy the homogeneous system below.
+There are at most $6B^3$ columns. The rows use only series
+coefficients of order at most $6B^3$ and have entries of height at
+most $10 B^{18}\ell$. If $D_0$ is defined over a number field
+$K_0$, the kernel has a basis over $K_0$ with every coordinate
+of height at most $B^{25}\ell$.
+\end{lemma}
+
+\begin{proof}
+The ordinate $y$ is integral at every finite point of the projection,
+and $y/v$ is regular at infinity by the monic equation
+$s^n G_0(1/s,Y/s)$, $s=1/v$. For $f\in L(D_0)$, the traces
+$\operatorname{Tr}(fy^i)$ are polynomials in $v$ of degree at most
+$3+i$. Indeed they have no finite pole, and
+$v^{-3-i}fy^i$ is regular above infinity, as is its trace there.
+Similarly $\deg\operatorname{Tr}(y^{i+j})\le i+j$. Pair the
+power-basis expansion of $f$ with $1,y,\ldots,y^{n-1}$ under trace.
+Cramer's rule gives denominator $\Delta$ and numerator coefficients
+in $v$ of degree at most $n(n-1)+3\le J$, by summing the row
+and column degree bounds in each minor. Independence of the power
+basis proves uniqueness.
+
+Write $r_q$ for the multiplicity of $D_0$ at $q$ and $e$ for the
+local ramification index of $v$ there. In the completed local ring
+choose $t$ with $v-\gamma=t^e$ at a finite point over $\gamma$,
+or $1/v=t^e$ at infinity. This just absorbs the $e$-th root of a
+unit into an initial parameter: the constant field is algebraically
+closed and has characteristic zero. In either case $1\le e\le n$.
+The rows, indexed by $q$ and a nonnegative integer $k$, have
+the following entries in column $(i,j)$:
+\begin{itemize}
+\item Above each root $\gamma$ of $\Delta$, use
+$[t^k](\gamma+t^e)^i y(t)^j$ for
+$0\le k< e\,\ord_\gamma\Delta$.
+\item At each pole of $v$, put $\eta(t)=y/v$ and use
+$[t^k]t^{e(J+n-i-j)}\eta(t)^j$ for
+$0\le k<e(J+n-\deg\Delta)-r_q$.
+\end{itemize}
+The first condition is precisely regularity of $N/\Delta$.
+The second tests the numerator after multiplication by
+$v^{-(J+n)}$ and allows pole order $r_q$ in the quotient.
+All other points impose no condition. Thus the rows are sufficient
+as well as necessary, including over singular fibres. Both cutoffs
+and $n(J+1)$ are at most $6B^3$.
+
+In the first set of rows $y(t)$ satisfies $G_0(\gamma+t^e,Y)$;
+in the second, $\eta(t)$ satisfies
+$t^{en}G_0(t^{-e},t^{-e}Y)$. These are monic, separable and of
+$t$-degree at most $B^2$. For the finite translation the binomial
+expansion bounds $h^+$ by
+\[
+ \log(B+1)+B\log 2+B^2\ell+B h(\gamma)\le2B^6\ell;
+\]
+inversion at infinity only moves coefficients. Every series used
+here is defined over a number field: its conjugates over the
+coefficient field are among at most $n$ formal roots, so the
+degrees of the fields generated by successive initial segments
+are bounded by $n$. In particular a single pole of $v$ can be
+defined over a field of degree at most $n$ over $\Q$: the
+infinite-place series determines the place by taking orders of
+rational expressions in $v,y$, and fixing the series fixes the
+place. We do not bound the degree of a common field for all rows.
+
+By Lemma~\ref{lem:finitejets}, each ordinate coefficient needed has
+height at most $B^{14}\ell$. For a row of order $k$, a local maximum
+over these first $k+1$ coefficients costs at most $(k+1)B^{14}\ell$
+after summation over places. Multiplying truncated series costs
+at most $\log(k+1)$ per convolution at the archimedean places.
+The entry height is therefore bounded by
+\[
+ (k+1)+i(k+1+B^5\ell)+j\bigl(k+1+(k+1)B^{14}\ell\bigr)
+ \le 10 B^{18}\ell .
+\]
+Finally, select independent rows and pivot columns and set the free
+coordinates successively equal to the standard basis vectors.
+For a determinant of order $a$ with scalar entry heights at most
+$U$, a bound is $\log(a!)+a^2 U$, using the product of the local
+maxima with $1$ of all the entries. Cramer's rule now gives the
+coordinate bound
+$2(6B^3)^2(1+10 B^{18}\ell)\le B^{25}\ell$.
+Although the row entries need not belong to $K_0$, the kernel is
+stable over $K_0$ by its intrinsic description. Each solution with
+prescribed free coordinates is unique and hence fixed over $K_0$.
+\end{proof}
+
+\subsection{A split cubic with a controlled field of definition}
+
+\begin{proposition}\label{prop:splitframe}
+Suppose $C$ has genus one and choose a pole $q$ of $v$.
+There is a number field $E$ of degree at most $6B$ over $\Q$,
+generated by elements of height at most $B^{75}\ell$, and there
+are functions $X,W$ defined over $E$ with pole divisors $2q,3q$
+such that
+\[
+ W^2=X(X-a)(X-b),\qquad
+ X=\alpha f+\beta,\qquad f=N(v,y)/\Delta(v).
+\]
+Here $a,b$ are distinct nonzero algebraic integers in $E$,
+$\alpha,\beta\in E$, $\alpha\ne0$, and their four heights are
+at most $B^{69}\ell$. The numerator has the degree bounds of
+Lemma~\ref{lem:rrmatrix} and scalar coefficient heights at most
+$B^{25}\ell$.
+\end{proposition}
+
+\begin{proof}
+Choose a field of definition of $q$ of degree at most $n$ as in the
+preceding proof. Riemann--Roch gives $\dim L(rq)=r$ for $r\ge1$,
+since a canonical divisor has degree zero. From the bases in
+Lemma~\ref{lem:rrmatrix} for $r=2,3$ choose respectively functions
+$f=N_2/\Delta$, $g=N_3/\Delta$ outside the preceding spaces.
+Their pole orders are exactly $2,3$. Shrink the field to the field
+$E_0$ generated by the coefficients of $N_2,N_3$; this retains
+the degree bound and supplies generators of controlled height.
+
+The six functions $f^3,fg,f^2,g,f,1$ have distinct pole orders
+$6,5,4,3,2,0$, so they form a basis of $L(6q)$. In particular
+\[
+ g^2=c_0 f^3+c_1 fg+c_2 f^2+c_3 g+c_4 f+c_5,
+ \qquad c_0\ne0.
+\]
+The coefficients belong to $E_0$ by uniqueness. To bound them,
+clear $\Delta^3$ and represent multiplication by $y$ on the power
+basis by its companion matrix $M$. Each term is then a product of
+three matrices drawn from $N_2(v,M),N_3(v,M),\Delta I$; comparing
+entries and powers of $v$ gives a linear system of rank six, since
+the multiplication representation is faithful.
+
+For clarity, at each place take $A$ to be the maximum with $1$ of
+the absolute values of all coefficients of $G_0,\Delta,N_2,N_3$.
+The weighted sum of $\log A$ is at most
+$B^2\ell+B^4\ell+12B^3 B^{25}\ell\le B^{30}\ell$.
+A coefficient of an entry in any of these triple products has
+local bound $A^{3(n+1)}$ times, at archimedean places only,
+\[
+ n^2\bigl(n(J+1)[n(B+1)]^n\bigr)^3 .
+\]
+Indeed each matrix power $M^j$ uses at most $j<n$ factors of
+degree at most $B$; counting all paths and all coefficient choices
+bounds even the sum of the absolute coefficients of an entry.
+This gives scalar heights at most $B^{49}\ell$. Solving six
+independent equations as above gives $h(c_i)\le B^{54}\ell$.
+
+Choose a common positive integer denominator $d$ for the $c_i$ with
+$\log d\le 6B^{55}\ell$. For instance take the product of the
+positive leading coefficients of their primitive minimal polynomials;
+each logarithm is at most $[E_0:\Q]h(c_i)$ by the height formula.
+Putting $V=d(2g-c_1f-c_3)$ gives
+\[
+ \begin{aligned}
+ V^2&=A_0 f^3+A_1 f^2+A_2 f+A_3,\\
+ (A_0,A_1,A_2,A_3)
+ &=d^2(4c_0,4c_2+c_1^2,4c_4+2c_1c_3,4c_5+c_3^2).
+ \end{aligned}
+\]
+The coefficients are integral, $A_0\ne0$, and the height inequalities
+for products and sums give $h(A_i)\le B^{60}\ell$. For $T=A_0f$
+and $W=A_0V$ this becomes
+\[
+ W^2=T^3+A_1 T^2+A_0 A_2 T+A_0^2 A_3.
+\]
+The cubic has no repeated root: if its factorization were
+$(T-r)^2(T-s)$, the square of $W/(T-r)$ would be $T-s$,
+yielding a function with only a simple pole at $q$, contrary to
+$\dim L(q)=1$. Its roots $r,s,t$ are integral and have heights at
+most $B^{68}\ell$ by the monic root bound. Adjoining them to $E_0$
+costs degree at most six. In this field take
+$X=T-r$, $a=s-r$, $b=t-r$, $\alpha=A_0$, $\beta=-r$.
+The asserted estimates and pole orders follow.
+\end{proof}
+

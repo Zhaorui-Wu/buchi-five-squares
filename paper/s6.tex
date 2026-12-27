@@ -1,0 +1,276 @@
+\section{Five square contacts}\label{contact}
+The point of the construction is to impose contact at all five marks on a single polynomial. Counting the five sets of conditions separately loses too much. We recover dimensions twice, first from low-degree conditions shared by two marks, and then from contacts already imposed at earlier marks.
+
+In this section only, $D=AP$ denotes a degree in raw units and $b=\sigma q$ denotes a contact length, not the integer exponent in Section~\ref{prime}. All degrees in a specified Witt vector are weighted slot degrees.
+Set
+\[
+ n=22,\quad m=2n-1,\quad A=2^{200},\quad
+ q=27,\quad C=2q,\quad L=10.83,\quad \sigma=.801880,\quad b=\sigma q .
+\]
+For any prime $p>4$ write $P=p^{n-1}$, $D=AP$, $d=D/q$. Work over any field $\Bbbk$ of characteristic $p$. All finite decimals denote exact rationals. On two Witt vectors of length $n$ each slot $j$ has degree $p^j$ and energy $jp^j$ for $0\le j<n$. These quantities are added over the factors of a monomial. Write $M_i=T+iS+i^2$ for the five Witt affine forms, with $i=0,\ldots,4$.
+
+\begin{proposition}[Five simultaneous square contacts]\label{prop:five-contacts}
+There is a nonzero polynomial $f(T,S)$ over $\Bbbk$ in the $44$ slots. Every monomial has degree $\le Cd=2D$, energy $\le md$, and energy in the $S$ slots alone $\le .824\,md$. Moreover, for every $0\le i\le4$:
+
+\par\smallskip\noindent$\bullet$ In coordinates $U=M_i,V=S$ every monomial has degree at least $Ld$ in $U$. In particular its $T$ degree in the original coordinates is at least $(L/q)D$.
+\par\smallskip\noindent$\bullet$ In each such coordinate system, after substituting $U=G^2$ by Witt operations, all terms are divisible by $G_0^{\lceil bd\rceil}=G_0^{\lceil .801880D\rceil}$.
+
+\end{proposition}
+
+The last two assertions remain true with complement $V=M_j$ for any $j\ne i$. Changing a complement while fixing $U$ cannot lower the $U$ degree of an existing factor, or remove a power of $G_0$ after substitution. Consequently in pair coordinates $U=M_i,V=M_j$ one may substitute both squares independently, obtaining divisibility by the product of the two powers of the respective base slots.
+
+The second-vector energy cut, by contrast, refers only to the original $(T,S)$ and will be imposed last. Affine changes with constant Witt coefficients and their affine inverses preserve the upper bounds on total degree and total energy. Substituting $G^2$ doubles the degree of the affected Witt variable term by term and does not increase energy. To see the latter, addition is homogeneous in the slot degrees and a slot $j$ uses only slots $\le j$. In characteristic $p$ split each vector into a sum of shifted Teichmüller vectors. The product of summands at slots $a_1,a_2$ has a single entry $x^{p^{a_2}}y^{p^{a_1}}$ at slot $a_1+a_2$ if this is below $n$, and is zero otherwise. Its energy is $(a_1+a_2)p^{a_1+a_2}$. Addition then gives the asserted energy bound. Multiplication by constants is covered by assigning their variables degree and energy zero after specialization.
+
+\subsection{The shared low-degree conditions}
+
+Let $\mathcal V$ be the full space cut out by the total degree and total energy bounds alone. In the dual space let $B_i$ be the span of the coefficient functionals in the first bullet that must vanish, indexed by degrees $<Ld$ in $M_i$. This span is independent of the choice of complementary affine form, since its annihilator is independent of that choice. Every pair of distinct marks gives an invertible affine transformation since $p>4$.
+
+Impose $B_0,\ldots,B_4$ in order. The total codimension is the sum of their dimensions minus
+\[
+ \sum_{i=1}^4 \dim\left(B_i\cap\sum_{j<i}B_j\right). \tag{6.1}
+\]
+For each $j<i$, all coefficient functionals in coordinates $(M_i,M_j)$ having both degrees $<Ld$ lie in $B_i\cap B_j$. We lower-bound the rank of these combined lists as $j$ varies.
+
+Fix $i$ and write $U=M_i,V=S$, $V^{(j)}=M_j=U+(j-i)V+(j^2-i^2)$. Group monomials in the source by their entire $U$ monomial and the exponent vector of their positive $V$ slots, leaving the base exponent in $V_0$ free. Group target monomials in the same way with $V^{(j)}$ replacing $V$. For each group write $u$ for the entire $U$ degree divided by $d$, and $v$ for the positive $V$ degree divided by $d$. Use only groups satisfying the energy bound and $u<L,v<L$. For a group the number of source columns is
+\[
+ a_0=\lfloor(C-u-v)d\rfloor+1,
+\]
+and for each of the $i$ target lists there are $a_1=\lceil(L-v)d\rceil$ rows. All these rows are allowed since $2L<C$.
+
+In the inverse transformation every slot of $V$ is a nonzero constant times the same slot of $V^{(j)}$, plus an expression involving lower $V^{(j)}$ slots and $U$. Order first by the positive $V$ exponents lexicographically starting at the highest slot. A coefficient with unchanged positive exponents can arise only from taking every diagonal term on those slots. For this diagonal part the positive $U$ exponents stay unchanged. The base transformation
+\[
+ V_0=\frac{(V^{(j)})_0-U_0-(j^2-i^2)}{j-i}
+\]
+can only increase the $U_0$ exponent. Thus the grouped matrix is block triangular, ordering the $U_0$ exponents in the appropriate direction after the positive exponents.
+
+In each diagonal block the map on polynomials in $V_0$ of degree $<a_0$ extracts the first $a_1$ coefficients of the formal expansion in powers of $V_0-(-i-j)$ at each point $-i-j$ with $j<i$, up to nonzero scalar factors. These centers are distinct modulo $p$. Its kernel consists exactly of the polynomials divisible by $\prod_{j<i}(V_0+i+j)^{a_1}$. Its rank is $\min(a_0,i a_1)$ in every characteristic here. Choosing a full-rank square minor in each diagonal block and taking their union proves the rank lower bound obtained by adding the block ranks. This reasoning does not require any independence assumption about three different coefficient systems.
+
+Write $X,Y$ for the normalized \textbf{positive-slot} degrees of $U,V$ respectively. For fixed positive exponents with $Y<L$ there are at least $(L-X)_+d$ choices of the $U_0$ exponent in the groups above, where $x_+=\max(x,0)$. For each such choice the rank is at least $d\,b_i(Y)$, with
+\[
+ b_i(Y)=\min\{i(L-Y)_+,(C-L-Y)_+\}.
+\]
+When $Y\ge L$ this bound is simply zero. Thus (6.1) saves at least $d^2 S(X,Y)$ per positive exponent array, where
+\[
+ S(X,Y)=(L-X)_+\sum_{i=1}^4 b_i(Y). \tag{6.2}
+\]
+
+\subsection{Dimension and the other constraints}
+
+Let $\mathcal I$ consist of all nonnegative integral arrays $I=(I_{\ell j})$ with $\ell=1,2$, $1\le j\le21$ and
+\[
+ \sum_{\ell,j}jp^j I_{\ell j}\le N:=\lfloor md\rfloor,\qquad
+ X=\frac1d\sum_jp^jI_{1j},\quad Y=\frac1d\sum_jp^jI_{2j}.
+\]
+Here the equalities define $X,Y$ for each array; in particular $X+Y\le43<C$. Normalize dimensions by $|\mathcal I|d^2$, and write $\mathbb E$ for the uniform mean on $\mathcal I$. The complete dimension is bounded below by the expectation of
+\[
+ D_0(X,Y)=\tfrac12(C-X-Y)_+^2
+\]
+by counting base exponents in a right triangle. For each mark the low-degree cost is bounded above, up to lattice rounding, by the expectation of
+\[
+ D_1(X,Y)=\int_0^L {\bf1}_{X\le t}(C-t-Y)_+\,dt .
+\]
+Here $t$ is total degree in $U$ divided by $d$.
+
+After imposing all the low-degree conditions, put $U=G^2$ in a single mark system. In this new expansion use $X,Y$ for the normalized positive-slot degrees of $G,V$. If $t$ is half the normalized total degree of $G$, then $t\ge L$, and $V$ has normalized degree at most $C-t$. An offending term has base-slot exponent in $G$ strictly below $bd$. Thus $2t-X<b$.
+
+\paragraph{A second interpolation after squaring}
+
+Work modulo $G_0^{\lceil bd\rceil}$. Let $\mathcal W$ be the space of possible offending monomials subject to these bounds, energy $\le md$ and even total $G$ degree. The four changes of complementary variable
+\[
+ V^{(j)}=G^2+(j-i)V+(j^2-i^2),\qquad j\ne i,
+\]
+act invertibly on this space of residue classes. Indeed they preserve the ideal defining the quotient, cannot lower the $G$ degree, and preserve its parity. They cannot increase the degree bound when the $G$ degrees are counted with factor $1/2$, or the energy bound with the ordinary energy weights. The same applies to their inverses. These assertions follow by expressing each change as a Witt affine operation on $(U,V)$ followed by $U=G^2$, leaving existing $G$ factors unchanged.
+
+In each of these four systems all the coefficients with total $V^{(j)}$ degree $<Ld$ are already zero on the actual image. Before squaring this is the low condition for mark $j$ in coordinates $(M_i,M_j)$. Substituting for $M_i$ and reducing modulo a power of $G_0$ preserve it. Thus the rank of the remaining contact conditions at $i$ is bounded by the dimension of the common kernel of the four new low-degree coefficient maps on $\mathcal W$.
+
+\paragraph{Earlier contacts supply additional rows}
+
+Impose the five square-contact conditions successively in order $i=0,\ldots,4$, always restricting the source to the common kernel of the preceding conditions. In addition to the four low-degree maps just described, the current image in $\mathcal W$ is killed by the following maps for $j<i$. Change from $V$ to $V^{(j)}$, then substitute $V^{(j)}=B^2$ with an independent Witt variable $B$, and reduce modulo $B_0^{\lceil bd\rceil}$. Indeed the resulting residue, already taken modulo $G_0^{\lceil bd\rceil}$, can equally be formed in coordinates $(M_i,M_j)$ by first substituting $M_j=B^2$ and reducing, and only then substituting $M_i=G^2$ and reducing. The first of these operations gives zero by the preceding contact at $j$. The two substitutions commute in the two independent coordinates.
+
+Group the source columns by a fixed entire $G$ monomial of normalized half-degree $t$ and fixed positive exponents of $V$ with normalized degree $Y$. For $Y\le C-t$ there are $a_0=\lfloor(C-t-Y)d\rfloor+1$ columns. For all four $j\ne i$ there are ordinary target rows with the same $G$ and positive exponents, and base exponent $r$ in $V^{(j)}$ satisfying $0\le r<a_0$ and $r<(L-Y)d$. For each $j<i$ add rows for the contact map to the residue in $B$, with the same $G$ and positive exponents, and exponent $2r+Yd$ in $B_0$, for
+\[
+ 0\le r<a_0,\qquad (L-Y)d\le r<(b-Y)d/2.
+\]
+Such a row survives since $2r+Yd<bd$. The inputs with lower $r$ are already covered by the ordinary rows.
+
+The selected maps together are block triangular by the preceding argument. In a positive slot $u$ the square of $B$ has the form $2B_0^{p^u}B_u$ plus terms in lower slots, as follows by the shifted Teichmüller product formula. Thus the positive exponent vector can only decrease lexicographically starting at the highest slot, both during the complement change and in squaring. To keep it unchanged, every positive factor must use the diagonal term at each operation, including the second squaring for the contact rows. For the unchanged positive vector, the $G$ monomial remains fixed except that the $G_0$ exponent can increase when expanding the base change with $G_0^2$. The base power $r$ of $V^{(j)}$ maps in the diagonal part of squaring to base exponent $2r+Yd$, with a nonzero constant factor. Reduction merely deletes terms with excessive base exponents. Selected rows from distinct groups are distinct since their positive exponents and entire $G$ monomials label them. Consequently the diagonal block for each group again extracts initial Taylor coefficients (no division by factorials) of the free base polynomial at the distinct centers $-i-j$, up to nonzero scalars. The initial segment lengths may differ by center.
+
+Let
+\[
+ A_*(Y)=\big((Y+b)/2-\max(Y,L)\big)_+,\qquad
+ H_i(Y)=Y+4(L-Y)_++i A_*(Y).
+\]
+At each of the $4-i$ ordinary centers the number of initial orders before capping at $a_0$ is at least $d(L-Y)_+$. At each of the $i$ remaining centers it is at least $d\max((L-Y)_+,(b-Y)/2)$. These assertions follow by counting all integers from 0 below the respective real thresholds. By Hermite interpolation the rank in the group is at least the minimum of $a_0$ and the sum of these lower bounds. Therefore the number of remaining columns is at most
+\[
+ d(C-t-H_i(Y))_++1.
+\]
+This gives the following upper bound on the normalized dimension cost of contact $i$, up to rounding, by taking expectations over the positive exponent arrays.
+\[
+ D_{2,i}(X,Y)=\int_L^C {\bf1}_{2t<X+b}(C-t-H_i(Y))_+\,dt.
+\]
+The admissible half-degrees $t$ have mesh $1/d$ because the full degree in $G$ is even. We have dropped $2t\ge X$, which only increases the upper count. The argument never assumes surjectivity onto $\mathcal W$.
+
+We must estimate the mean of
+\[
+ W(X,Y)=D_0-5D_1+S-\sum_{i=0}^4D_{2,i}.\tag{6.3}
+\]
+For each of the ten upper counts, fix $X,Y$ and count in rows with mesh $1/d$ in $t$. On the allowed interval the section length is nonincreasing and at most $C$. Charge the first row at most $Cd$ for its length; each later length times $d$ is bounded by $d^2$ times the integral over the preceding mesh interval. Rounding the number of columns costs at most one extra point on each of at most $Cd+1$ rows. Thus all ten errors together cost at most $1090/d$ after normalization. The lower counts require no deduction.
+
+Let $\rho$ be the proportion of arrays violating the $S$-energy cut in the original coordinates. Setting all their coefficients to zero costs at most $1460\rho$: per array the number of possible base monomials is at most $(54d+1)(54d+2)/2\le1460d^2$. The normalized dimension of the final kernel is therefore at least
+\[
+ \mathbb E W-\frac{1090}{d}-1460\rho . \tag{6.4}
+\]
+We estimate both terms involving the lattice directly. In particular, the final cut is not treated as independent of the contact conditions.
+
+\subsection{Two lattice injections and the joint distribution}
+
+Put $F_*(x,y)=\Pr_{\mathcal I}(X\le x,Y\le y)$ and $c_i=(-1)^i\binom{21}{i}$. We claim that, uniformly for $x,y\ge0$,
+\[
+ |F_*(x,y)-F(x,y)|\le10^{-16},\qquad
+ F(x,y)=\sum_{i,j=0}^{21}c_i c_j
+ \left(1-\frac{ix+jy}{43}\right)_+^{42}. \tag{6.5}
+\]
+
+Let $B(r;u,v)$ count the ordinary nonnegative integer vectors in two blocks of $21$ entries with total sum at most $r$ and block maxima at most $u,v$, respectively. The unrestricted count is $B(r)=\binom{r+42}{42}$. Write $\mathcal I(u,v)$ for the arrays with $dX\le u,dY\le v$. For nonnegative integer caps,
+\[
+ B(N;u,v)\le K|\mathcal I(u,v)|
+       \le B(N+882P;u+42P,v+42P),
+ \qquad K=(21!)^2\prod_{j=1}^{21}p^{2j}.
+\]
+The inequalities hold also with both caps omitted. To see the first, sort each block in decreasing order $s_1\ge\cdots\ge s_{21}\ge s_{22}=0$, fixing a rule for ties and recording the sorting permutation. Its gaps $a_j=s_j-s_{j+1}$ satisfy
+\[
+ \max s_j=\sum_j a_j,\qquad \sum_j s_j=\sum_j j a_j .
+\]
+Divide $a_j$ by $p^j$ with remainder. The quotients give the array, and the remainders and permutations give one of $K$ labels. These data recover the original vector.
+
+In the other direction, take the array and an arbitrary label, and use gaps $p^j I_{\ell j}+r_{\ell j}+1$ with $0\le r_{\ell j}<p^j$. Form the partial sums from the right and permute as prescribed. The strict positivity of the gaps now lets us recover the permutations uniquely. Subtracting one from each recovered gap before division recovers the array and remainders. The increase over the array totals is at most $42\cdot21P$ in the sum and $42P$ in either maximum. This proves both injections without treating ties as negligible.
+
+Inclusion--exclusion by translating the coordinates that exceed a cap gives
+\[
+ B(r;u,v)=\sum_{i,j=0}^{21} c_i c_j
+ \binom{r+42-\ell_{ij}}{42},\qquad
+ \ell_{ij}=i(u+1)+j(v+1),
+\]
+where a top entry below $42$ gives zero. Take $u=\lfloor dx\rfloor$, $v=\lfloor dy\rfloor$ in the lower count and increase both by $42P$ in the upper. For the corresponding radii and caps,
+\[
+ |r-43d|\le10^{-48}d,\qquad
+ |\ell_{ij}-(ix+jy)d|\le42\cdot10^{-48}d,
+\]
+since $882P+1\le10^{-48}d$. The binomial ratio for $\ell=\ell_{ij}$ lies between
+\[
+ \left(\frac{(r-\ell)_+}{r+42}\right)^{42}
+ \quad\text{and}\quad
+ \left(\min\left\{1,\frac{(r+42-\ell)_+}{r}\right\}\right)^{42},
+\]
+by the product formula after division by $B(r)$. Both bases differ from $(43-ix-jy)_+/43$ by less than $10^{-40}$: taking the positive part cannot increase the numerator error, the reference numerator is at most $43d$ before rescaling, and $r>42d$. Taking powers costs a factor at most $42$ on $[0,1]$. Since $\sum_{i,j}|c_i c_j|=2^{42}$, each ordinary box probability differs from $F$ by less than $10^{-18}$. Finally,
+\[
+ \frac{B(N+882P)}{B(N)}\le(1+882P/N)^{42}\le1+10^{-20}.
+\]
+The two injections bound $F_*$ below by the lower box count divided by $B(N+882P)$ and above by the upper count divided by $B(N)$. This proves (6.5).
+
+\subsection{Evaluating the signed mean by rational strips}
+
+Put $z_0=(5L-C)/3=.05$. For a function $J$ of two variables write
+\[
+ R_J(z)=\int_0^L\int_0^z J(x,y)\,dy\,dx,\qquad
+ \Omega_k=\{(t,y):y\ge0,\ L\le t\le C-H_k(y)\}.
+\]
+The following are identities for the \emph{finite} distribution:
+\[
+\begin{aligned}
+ \mathbb E D_0&=\int_0^C\int_0^{C-x} F_*(x,y)\,dy\,dx,\\
+ \mathbb E D_1&=\int_0^L\int_0^{C-x} F_*(x,y)\,dy\,dx,\\
+ \mathbb E S&=10 R_{F_*}(L)-3 R_{F_*}(z_0),\\
+ \mathbb E D_{2,k}&=\int_{\Omega_k}H_k'(y)
+      \big(F_*(C,y)-F_*(2t-b,y)\big)\,dt\,dy .
+\end{aligned}\tag{6.6}
+\]
+The first two identities integrate indicators. In (6.2), $b_i(Y)=i(L-Y)_+$ for $i<4$, and $b_4(Y)=4(L-Y)_+-3(z_0-Y)_+$. For the last identity integrate the derivative of the continuous piecewise linear function $(C-t-H_k(y))_+$ from $Y$ to infinity:
+\[
+ (C-t-H_k(Y))_+=\int_Y^\infty H_k'(y){\bf1}_{t+H_k(y)<C}\,dy .
+\]
+There is no monotonicity assumption on $H_k$. Since $X\le C$, the difference in (6.6) counts $Y\le y$ and \emph{strictly} $X>2t-b$. The argument $2t-b$ is nonnegative.
+
+Let $W_{\rm ref}$ denote the expression for $\mathbb E W$ from (6.3), (6.6) with $F_*$ replaced by $F$. In the last row the error of the difference is at most $10^{-15}$ by (6.5); elsewhere the error of each distribution function is at most $10^{-16}$. All domains lie in $[0,C]^2$ and $|H_k'|\le 3$ wherever defined, so
+\[
+ |\mathbb E W-W_{\rm ref}|\le10^6(10^{-16}+10^{-15}).
+\]
+
+We evaluate $W_{\rm ref}$ by rational arithmetic. For the kernel indexed by $i>0,j\ge0$ in (6.5), consider a strip
+\[
+ \alpha\le y\le\beta,\qquad a\le x\le g(y),
+ \qquad g\text{ affine},\quad (g(\alpha),g(\beta))=(u,v).
+\]
+Put $h=\beta-\alpha$, $P_l(r)=(43-r)_+^l$ and
+\[
+ J_h(r,s)=
+ \begin{cases}
+ hP_{43}(r),&r=s,\\
+ h(P_{44}(r)-P_{44}(s))/(44(s-r)),&r\ne s.
+ \end{cases}
+\]
+Integrating first in $x$ and then along the two boundary lines gives the strip integral
+\[
+ \frac{J_h(ia+j\alpha,ia+j\beta)-J_h(iu+j\alpha,iv+j\beta)}
+      {43i\cdot43^{42}}. \tag{6.7}
+\]
+This primitive also applies across the cutoff $ix+jy=43$. For $D_0$ take the full triangle $x+y\le C$ in the first quadrant; for $D_1$ subtract from it the triangle with $x\ge L$. The two savings terms are rectangles. For $i=0,j>0$ exchange the axes (so $D_1$ uses $0\le y\le L$, $0\le x\le C-y$); for $i=j=0$ use areas.
+
+For the \emph{negative} of the last row of (6.6), $F(C,y)$ cancels exactly the $i=0$ terms. For $i>0$ set $x=2t-b$ and $e=2L-b$. The left boundary is $a=e$, the right boundary $g(y)=2(C-H_k(y))-b$, and the weight is $H_k'(y)/2$. On $[0,e]$ one has $H_k=4L-3y>C-L$. The nonempty strips are precisely
+\[
+\begin{array}{c|cc|c}
+ [\alpha,\beta]&u&v&4\,\text{weight}\\\hline
+ {[w_k,L]}& e&T_k&k-6\\
+ {[L,b]}& T_k&M&2-k\\
+ {[b,C-L]}& M&e&2
+\end{array}
+\quad
+\begin{aligned}
+ w_k&=(10L-2C-ke)/(6-k),\\
+ T_k&=2(C-L)-k(b-L)-b,\\
+ M&=2C-3b .
+\end{aligned}
+\]
+Indeed $w_k$ is the first intersection with the left boundary. Sum over $0\le k\le4$, applying these signed weights, and combine with the first three rows with coefficients $1,-5,1$. Finally multiply each kernel contribution by $c_i c_j$ and sum over $0\le i,j\le21$. The result satisfies
+\[
+ \lfloor10^9 W_{\rm ref}\rfloor=2762969 .
+\]
+For an integer check, all endpoints become integers under scaling by $U=250000$. The slopes of $ia+jy$ and $ig(y)+jy$ are integers of absolute value at most $147$, so the nonzero divisors from the secants in (6.7) divide $147!$ after canceling $h$. Thus
+\[
+ 4\cdot21!\cdot147!\cdot43\cdot44\cdot U^2(43U)^{42}
+\]
+is a common denominator for the weighted strips. The lower inequality alone is checked by \texttt{Buchi.S6.Strips.mean}. With the distribution error included we only need, and obtain,
+\[
+ \mathbb E W\ge 488/10^6 .
+\]
+
+\subsection{The second-vector energy cut}
+
+Place the $21$ positive slots of the second vector first, followed by those of the first vector, with indices $i=0,\ldots,41$ and corresponding energy weights $w_i=jp^j$ in slot $j$ of each block. Put
+\[
+ B=\lfloor .824 N\rfloor,\qquad M=N+\sum_iw_i+42 .
+\]
+Each discarded array has weighted sum strictly greater than $B$ in its first block. Replace each array $v$ by the box of ordinary integer vectors
+\[
+ x_i=w_i v_i+r_i,\qquad 0\le r_i<w_i.
+\]
+All boxes have equal size and are disjoint. Their union covers every nonnegative integer vector with sum at most $N$, by division with remainder. The boxes of discarded arrays lie in the simplex of radius $M-42$ with first block sum $>B$.
+
+The divider positions $d_i=i+\sum_{\ell\le i}x_\ell$ are strictly increasing integers in $[0,M)$ and recover $x$ by differencing. For a discarded box $d_{20}\ge B$, so at most $20$ dividers lie below $B$. Consequently
+\[
+\begin{aligned}
+ \rho &\le
+ \frac{\sum_{j=0}^{20}\binom{B}{j}\binom{M-B}{42-j}}{\binom{N+42}{42}}\\
+ &\le\sum_{j=0}^{20}\binom{42}{j}
+       \frac{8240^j 1761^{42-j}}{10000^{42}}
+ \le \frac{334}{10^9}.
+\end{aligned}
+\]
+For the second inequality, use falling factorials and $B\le .824N$, $M-B\le .1761N$; the latter follows from $\sum_i w_i+43\le882P+43\le .0001N$. The last inequality is an integer comparison after clearing the denominator.
+
+Inserting both estimates into (6.4) leaves at least
+\[
+ \frac{488}{10^6}-1460\frac{334}{10^9}-\frac{1090}{d}
+ =\frac{360}{10^9}-\frac{1090}{d}>0 .
+\]
+Thus a nonzero polynomial satisfies all the conditions simultaneously. This proves Proposition~\ref{prop:five-contacts} (\texttt{Buchi.S6.contact\_actual}).

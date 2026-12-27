@@ -1,0 +1,21 @@
+diff --git a/P/Framework/PrimePowerFiltrations/GoodRuleTowers/Isomorphic.lean b/P/Framework/PrimePowerFiltrations/GoodRuleTowers/Isomorphic.lean
+--- a/P/Framework/PrimePowerFiltrations/GoodRuleTowers/Isomorphic.lean
++++ b/P/Framework/PrimePowerFiltrations/GoodRuleTowers/Isomorphic.lean
+@@ -66,7 +66,7 @@
+ 
+ variable [IsFiniteMeasure ν]
+ theorem existsMvPowerSeries (Φ : Flat L ν) (hA : MeasurableSet A) : ∃ S, Φ.subringInProof_10 A S := by
+-  obtain ⟨x, hx⟩ := Φ.ex (measurable_one.indicator hA) ((memLp_const (1 : ℝ)).indicator hA)
++  obtain ⟨x, hx⟩ := Φ.ex (measurable_one.indicator hA) ((memLp_const (1 : ℝ)).indicator hA.nullMeasurableSet)
+   refine ⟨x.step 1, hA, ?_⟩
+   have one : ∀ {a : ℝ}, 0 < a → a ≤ 1 → A.indicator (1 : Ω → ℝ) ⁻¹' Ici a = A := fun h₀ h₁ => by
+     ext ω
+@@ -188,7 +188,7 @@
+     |√(univIci x z a) - √(univIci y z a)| ≤ dist x y := by
+   have hA : MeasurableSet (h ⁻¹' Ici a) := Φ.measurableGtENNReal hz measurableSet_Ici
+   have cut : ∀ {f x}, Φ.Rep f x → ∃ u, Φ.Rep ((h ⁻¹' Ici a).indicator f) u ∧ √(univIci x z a) = radius u := fun hx => by
+-    obtain ⟨u, hu⟩ := Φ.ex ((Φ.measurableGtENNReal hx).indicator hA) ((Φ.memLp hx).indicator hA)
++    obtain ⟨u, hu⟩ := Φ.ex ((Φ.measurableGtENNReal hx).indicator hA) ((Φ.memLp hx).indicator hA.nullMeasurableSet)
+     refine ⟨u, hu, ?_⟩
+     rw [← Real.sqrt_sq (valueNonneg u), powEqFinrank hu, univIciEqIci hx hz, ← integral_indicator hA]
+     simp only [sq, ← indicator_mul_left, ← indicator_mul_right, indicator_indicator, inter_self]

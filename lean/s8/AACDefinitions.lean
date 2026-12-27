@@ -1,0 +1,2 @@
+import Contraction06
+import P.AbcPolynomialMethod.DerivativeIdealElimination.FactorialConditionMonicCondition

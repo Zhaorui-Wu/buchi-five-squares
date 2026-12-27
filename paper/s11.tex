@@ -1,0 +1,154 @@
+\section{The second and third null spaces}\label{last}
+\subsection{Localization and the moment test}
+We now use the data of Section~\ref{prime}. Write $X,Y$ for the
+powered base slots of $T,S$, respectively, and denote the evaluation
+by $\epsilon$. Both $\cA$ and $N_2$ vanish there, the former by
+the equations and the latter because $N_2\subseteq N_3$. Hence so does
+every polynomial in $(N_2+\cA)\cD_d$, for any $d$.
+
+Let $\mathcal Q$ consist of the nonzero ordinary polynomials
+$Q(X,Y)$ of total degree at most $R^{28}$ for which some
+$U_Q\in\cD_{N_0}$ satisfies
+\[
+  \epsilon(U_Q)\ne0,\qquad U_QQ\in(N_2+\cA)\cD_{k/2}.
+\]
+A witness $U_Q$ may use all slots. Recall the initial relation from
+Section~\ref{slotelim}:
+\[
+ 0\ne B_0(X,Y)=\mathcal U_0 B_{\rm old}\in (N_1+\cA)\cD_R,
+ \qquad \deg B_0<R .
+\]
+Thus $B_0\in\mathcal Q$ with
+witness $1$. More generally this witness works for the ordinary
+relations tested in Section~\ref{sec:component-lift} since
+$R^{27}+2^{50}A<k/2$.
+
+Suppose that an irreducible $C$ through the evaluation point divides
+every member of $\mathcal Q$. It is then a surviving component, so
+Section~\ref{nef} gives $\deg_Y C\le D$. Write $B_0=C^m B'$ with
+$m\ge1$ maximal. We have $m<R$ and $\deg C<R$.
+For the shift $i$ of Section~\ref{prime}, $C(i,Y)$ cannot vanish
+identically: otherwise $C$ is associated to $X-i$, whereas
+$\epsilon(X-i)\ne0$ since $p\nmid t_0$. Write
+\[
+ C(X,Y)=\sum_{j=0}^D\lambda_jY^j+(X-i)A_C(X,Y),\qquad \deg A_C<R .
+\]
+Use $\mathsf U,\mathsf T_0,\mathsf V_j,\mathsf W_j$ for the powered
+base slots belonging to $u,t_0,v_j,w_j$. Since $p\nmid\Delta$ and
+$\lambda\ne0$, some $0\le r'\le D$ gives
+$L=\sum_{j=0}^D\lambda_j\mathsf V_{r'+j}$ with $\epsilon(L)\ne0$.
+The moment and shift equations give
+\[
+ L=\mathsf UY^{r'} C+
+ \mathsf T_0\left(\sum_{j=0}^D\lambda_j\mathsf W_{r'+j}
+                       -\mathsf UY^{r'}A_C\right)+E .
+\]
+Here $E$ is a linear combination of the powered base discrepancies
+of the moment equations and the shift equation: the latter, with sign
+chosen as $X-i-\mathsf T_0$, has multiplier
+$-\mathsf UY^{r'}A_C$. This is an identity of polynomials, not
+merely an equality of values.
+
+We claim $B'L^{N_0}\in N_2$. For the membership test expand the
+displayed identity to the power $N_0$.
+A term containing a discrepancy can reserve one such factor for
+$\cA$. Otherwise, $m$ or more copies of $C$ restore $B_0$ with its
+first-step representation; fewer than $m$ leave at least
+$N_0-m+1\ge g_0$ copies of $\mathsf T_0$.
+In normalized degrees each expanded copy costs at most $2R+1$:
+$r'+D\le 2D<R$, $\deg C,\deg A_C<R$, and the shift discrepancy
+has degree one. The cofactor and the representation of $B_0$ cost
+at most $R$ each. Thus all remaining multipliers fit
+\[
+ 5R^2+(2R+1)N_0<k/2 .
+\]
+For the degree and cost tests use the \emph{unexpanded} product:
+its degree is at most $R+N_0<k/2$, and its cost is at most
+\[
+ 2R+N_0(w-2c)\le N_0(w-c)+4R^2 .
+\]
+This also takes care of the unit positions. Consequently $B'$ belongs
+to $\mathcal Q$ with witness $L^{N_0}$. But $C\nmid B'$, a
+contradiction. No irreducible through the point divides the whole family.
+
+\subsection{Projection with multiplicities}
+Interchange the names $X,Y$ if necessary, putting the heavier coordinate
+first. Its weight $w_X$ is at least one, since
+$H^2=T+4S+16$ implies $\max(T,|S|)\ge H^2/6$. All relations in the
+family are simply rewritten in the chosen order. Factor
+\[
+ B_0=G\prod_{i=1}^r C_i,\qquad \epsilon(G)\ne0 ,
+\]
+listing each irreducible through the point with its full multiplicity;
+$r<R$. For each occurrence choose $Q_i\in\mathcal Q$ not divisible by
+$C_i$ and let $U_i$ be its witness. We do not divide a relation in a
+null space by any of its factors.
+
+Put $d=R^{29}$ and $d'=4d^2$. For each $i$ there is an identity
+\[
+ 0\ne A_i(X)=a_i(X,Y)C_i+b_i(X,Y)Q_i
+\]
+with all three degrees $\deg A_i,\deg a_i,\deg b_i$ at most $d'$.
+Indeed put $m=\deg_Y C_i$ and $n'=\deg_Y Q_i$. Form the square matrix
+over $\overline{\F}_p[X]$ with columns the coefficients in $Y$ of
+$Y^j C_i$ for $0\le j\le n'$ and of $Y^j Q_i$ for $0\le j<m$,
+in rows $0,\ldots,m+n'$. A kernel relation $aC_i+bQ_i=0$ forces
+$C_i\mid b$, hence $b=0$ by the degree restriction, and then $a=0$.
+Clearing denominators gives the same conclusion over the fraction
+field. This argument also covers $m=0$ (no second block).
+Multiplying the constant target vector by the adjugate now gives
+the identity with $A_i$ the determinant. Each entry has degree at
+most $d$ in $X$, so even after restoring the powers of $Y$ the
+bound is $(2d+1)d+d\le d'$.
+
+Let $A_1^*=\prod_i A_i$ and $L_0=G\prod_i U_i$. Then
+\[
+ \epsilon(L_0)\ne0,\qquad L_0 A_1^*\in(N_2+\cA)\cD_{d_0},\qquad
+ d_0=k/2+(R+1)N_0+2R^{64}.
+\]
+In fact expand $G\prod_i (U_i a_i C_i+U_i b_i Q_i)$.
+The all-first term contains $B_0$; every other term contains some
+$U_iQ_i$. The multiplier bound is therefore at most
+$k/2+r(N_0+d'+R)+R\le d_0$. Moreover $A_1^*\ne0$ has degree
+$\le rd'\le R^{64}$, while $L_0$ has degree $\le RN_0+R<K$ and
+cost $\le4M_1(RN_0+R)<R^9/c$.
+
+\subsection{The last sign}
+Normalize $A_1^*$ to be monic and call the result $B_1=X^e+Z(X)$.
+Since $\epsilon(L_0B_1)=0$ and $\epsilon(L_0)\ne0$, we have $e>0$.
+Every term of $Z$ has cost at most $e w_X-1$. Put $j_*=R^{14}/c$;
+then $j_*>R^9/c+1$ and $j_*e\le j_*R^{64}<K$. The polynomial
+\[
+ Q=X^{K-ej_*}Y^K\sum_{i=0}^{j_*-1}X^{e(j_*-1-i)}(-Z)^i
+\]
+has degree at most $3K$ and yields the two representations
+\[
+ L_0(XY)^K-Q(L_0B_1)
+    =L_0 X^{K-ej_*}Y^K(-Z)^{j_*}.
+\]
+On the left, the first term uses the signed divisor power up to a
+unit, and the second uses the representation just proved, with
+$d_0+4K<k$. The right side has degree at most $\deg L_0+2K<k$
+and cost at most
+\[
+ R^9/c+K(w_T+w_S)-j_*\le K(w_T+w_S)-1 .
+\]
+Hence the polynomial belongs to $N_3$, including the unit tests.
+But its evaluation is $\epsilon(L_0(XY)^K)\ne0$ since $p\nmid TS$,
+contradicting the prime criterion.
+
+\subsection{Closing the numerical bound}
+The following rounding details complete Theorem~\ref{thm}. With $s=3$, $n=22$, $a'=71+4D$ and $z=\log_2 k=426000255484$, use the formula of Section~\ref{prime} with $a=a'$. Write $\ell(t)=1+\lfloor\log_2 t\rfloor$ for positive integers. Successive upper bounds for binary logarithms are
+\[
+\begin{aligned}
+ z_0&=12+8z,\quad u=(26d+50)z_0,\quad e=24z_0,\\
+ w&=2+c'(\ell(n)+1)n^2v^2+d(\ell(128n^3v^2d^4)+4e),\\
+ m_0&=u+1+2w,\\
+ l_0&=(200(7+3m_0)+200n^2)\,530(84n+94+2000).
+\end{aligned}
+\]
+Thus $\log_2 F_{\rm AAC}+2\le 2(14+8z+l_0+2+u)+2$, whose right side equals
+\[
+62014793139954824403370953521489442054759807969763547248536452050.
+\]
+This lies strictly between $2^{215}$ and $2^{216}$. Thus $\log_2 h>2^{216}-1$ supplies the requisite strict inequality. All uses of the prime criterion were consequently valid. \hfill$\square$

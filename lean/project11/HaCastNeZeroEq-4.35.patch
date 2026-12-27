@@ -1,0 +1,21 @@
+diff --git a/P/Framework/FlatPrimeFunctionals/PadicTensorValuations/HaCastNeZeroEq.lean b/P/Framework/FlatPrimeFunctionals/PadicTensorValuations/HaCastNeZeroEq.lean
+--- a/P/Framework/FlatPrimeFunctionals/PadicTensorValuations/HaCastNeZeroEq.lean
++++ b/P/Framework/FlatPrimeFunctionals/PadicTensorValuations/HaCastNeZeroEq.lean
+@@ -36,10 +36,13 @@
+     simp [h0]
+   by_cases hx : ∃ r', x = inlLab s' I E j r' m ω
+   · obtain ⟨r', rfl⟩ := hx
+-    refine Eq.trans ?_ (sum_eq_single r' (fun _ _ h => ite_eq_right fun e => h (TypeCardLeCardOfSurjOnTheory.injectiveGtInlLab e).1.symm)
+-      (by simp)).symm
+-    simp [Fintype.prod_sum_type, inlLab, algebraMapIdentity, inlInr_83, hq i m h0]
+-  · refine Eq.trans ?_ (sum_eq_zero fun r' _ => ite_eq_right fun e => hx ⟨r', e⟩).symm
++    rw [sum_eq_single r']
++    · simp [Fintype.prod_sum_type, inlLab, algebraMapIdentity, inlInr_83, hq i m h0]
++    · intro t _ ht
++      exact ite_eq_right fun e => ht (TypeCardLeCardOfSurjOnTheory.injectiveGtInlLab e).1.symm
++    · exact fun bad => False.elim (bad (mem_univ r'))
++  · rw [sum_eq_zero]
++    swap; · exact fun r' _ => ite_eq_right fun e => hx ⟨r', e⟩
+     by_contra hNeInProof
+     have h := fun v => prod_ne_zero_iff.1 hNeInProof v (mem_univ v)
+     obtain ⟨r', hr'⟩ : ∃ r', x (.inl true) = (.inr r', ω.lab ⊥) := by

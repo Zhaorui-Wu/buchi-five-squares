@@ -1,0 +1,73 @@
+\clearpage
+\section*{Formal verification and reproducibility}\label{repro}
+\addcontentsline{toc}{section}{Formal verification and reproducibility}
+\paragraph{What was checked.}
+In the companion Lean source, \texttt{project11/Project11Audit.lean}
+spells out the signed statement using $z:\operatorname{Fin}(5)\to\Z$,
+three equations, and the negation of a single existential translation.
+The conclusion is the strict triple-exponential bound on each absolute
+value. The other two statements identify a finite set by a biconditional
+and give the sufficient length $2T_3(216)+1$. The following are the
+matching names in the namespaces \texttt{Buchi} and \texttt{Buchi.Audit}.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Statement & Linked proof & Expanded statement\\\midrule
+Theorem~\ref{thm} & \texttt{integer\_height} & \texttt{signed\_height}\\
+Finite search & \texttt{effective\_finiteness} & \texttt{finite\_exceptions}\\
+Sufficient length & \texttt{effective\_length} & \texttt{length\_bound}\\\bottomrule
+\end{tabular}
+\end{center}
+The linked proof in \texttt{Project11Buchi.lean} applies
+\texttt{BuchiReduction} using \texttt{Project11Prime} and
+\texttt{Project11Linked}. The proof does not enumerate the finite set.
+The sharpness argument using \eqref{hensley} and the separate polynomial
+result (Theorem~\ref{thm:poly}) are proved on paper and are not targets
+of this audit. Appendix~\ref{xia} has its own
+algebraic checks in \texttt{s12/XiaoCheck.lean}; these do not certify
+the interpretation of any unpublished revision.
+
+In \texttt{s10/FixedSelectors.lean}, powers of Lagrange polynomials
+provide the uniform degree bound needed for \eqref{eq:weighted-jets}.
+The sharper bound $H_0=(d-1)t$ for $N\ge2$ in
+Theorem~\ref{thm:weighted-jets} is proved on paper only.
+
+\paragraph{How to reproduce the build.}
+Use Lean 4.35.0 on Linux, the Project~11 source in Section~\ref{inputs}
+and \href{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679}{Mathlib revision}
+\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+Following \texttt{REPRODUCE.md}, prepare Mathlib and run from the
+extracted source directory, with the two absolute paths indicated:
+\begin{quote}\small
+\verb|bash verify.sh /path/to/mathlib4 /path/to/project11/src 2|
+\end{quote}
+The script applies eight compatibility patches to a copy of the
+upstream source. The clean build used prepared Mathlib objects,
+rebuilt the required 2,698 upstream modules and checked the local
+proofs and final imports. All 27 axiom queries (six above and 21
+for Appendix~\ref{xia}) reported only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+This was a Lean build and axiom audit, not a replay by an independent
+kernel. It checks the formal statements, not every line of the exposition.
+
+\section*{Contribution statement}
+\ai
+
+{\small
+\begin{thebibliography}{99}
+\bibitem{aac11} L. Alp\"oge, Anonymous and Claude, Project 11,
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/projects/11-abc-roth-subspace-class-groups/}{\emph{ABC, Roth, subspace theorem and class groups}}.
+See \texttt{MordellPlaneCurves} and \texttt{AbcInequalityRationals}.
+\bibitem{lip} L. Lipshitz, \emph{Quadratic forms, the five square problem, and Diophantine equations}, in The Collected Works of J. Richard B\"uchi, Springer, New York, 1990, 677--680.
+\bibitem{pasten} H. Pasten, \emph{Representation of squares by monic second degree polynomials in the field of $p$-adic meromorphic functions}, Trans. Amer. Math. Soc. \textbf{364} (2012), 417--446.
+Theorem numbers refer to the \href{https://people.math.harvard.edu/~hpasten/preprints/pAdicTAMS.pdf\#page=4}{author's manuscript}, pp.~4--5.
+\bibitem{ppv} H. Pasten, T. Pheidas and X. Vidaux, \emph{A survey on B\"uchi's problem: new presentations and open problems}, J. Math. Sci. \textbf{171} (2010), 765--781.
+\bibitem{ryan} J. Ryan, \emph{Sharp low-genus geometry at seven inputs, effective B\"uchi problems, and diagonal equations over subrings of number fields},
+\href{https://hexagonmath.org/pdf/2612.01741v1}{Hexagon 2612.01741v1}, Theorem~A and the
+\href{https://hexagonmath.org/pdf/2612.01741v1\#page=11}{remark preceding Section~4}, p.~11.
+\bibitem{vid} X. Vidaux, \href{https://www.impan.pl/shop/publication/transaction/download/product/82796}{\emph{Polynomial parametrizations of length 4 B\"uchi sequences}},
+Acta Arith. \textbf{150} (2011), 209--226.
+\bibitem{vojta} P. Vojta, \emph{Diagonal quadratic forms and Hilbert's tenth problem}, Contemp. Math. \textbf{270} (2000), 261--274.
+\bibitem{xiao} S. Y. Xiao, \emph{Hilbert's tenth problem for systems of diagonal quadratic forms, and B\"uchi's problem},
+\href{https://arxiv.org/abs/2412.16740v3}{arXiv:2412.16740v3}.
+\bibitem{xiaomo} S. Y. Xiao, \href{https://mathoverflow.net/a/503476}{MathOverflow answer 503476}, on Adam Logan's alternative proof of Proposition~7.4.
+\end{thebibliography}}

@@ -1,0 +1,12 @@
+diff --git a/P/Framework/PointHyperplaneModels/SpectralRepresentations/Const.lean b/P/Framework/PointHyperplaneModels/SpectralRepresentations/Const.lean
+--- a/P/Framework/PointHyperplaneModels/SpectralRepresentations/Const.lean
++++ b/P/Framework/PointHyperplaneModels/SpectralRepresentations/Const.lean
+@@ -67,7 +67,7 @@
+   ⟨h.1.sub h'.1, by filter_upwards [hle] with x h₁ using sub_nonneg.2 h₁⟩
+ omit [IsFiniteMeasure n] in
+ theorem indicatorInProof (h : IntegralIdentityLogCondition n φ) {S : Set ℝ} (hS : MeasurableSet S) : IntegralIdentityLogCondition n (S.indicator φ) :=
+-  ⟨h.1.indicator hS, by filter_upwards [h.2] with x h₁ using Set.indicator_apply_nonneg fun _ => h₁⟩
++  ⟨h.1.indicator hS.nullMeasurableSet, by filter_upwards [h.2] with x h₁ using Set.indicator_apply_nonneg fun _ => h₁⟩
+ omit [IsFiniteMeasure n] in
+ theorem integrableGtGaussianReal (h : IntegralIdentityLogCondition n φ) (h' : IntegralIdentityLogCondition n ψ) : Integrable (fun x => φ x * ψ x) n := h.1.integrable_mul h'.1
+ theorem integrableInProof (h : IntegralIdentityLogCondition n φ) : Integrable φ n := h.1.integrable one_le_two

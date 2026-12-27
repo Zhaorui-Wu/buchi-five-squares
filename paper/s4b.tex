@@ -1,0 +1,429 @@
+\subsection{A two-radical cover through the marked point}
+
+We now increase the genus without losing the rational point or
+multiplying the degree by the number of conjugates of a pole.
+These requirements pull in opposite directions: adjoining roots at
+the point need not preserve rationality, whereas adjoining all
+conjugate functions separately can make the degree too large.
+
+\begin{proposition}[Marked two-radical construction]\label{prop:tworadicals}
+In the genus-one situation of Proposition~\ref{prop:splitframe}, let
+$z=v(P)$ at the marked integral point. There is a geometrically irreducible
+$G\in\Q[V,T]$ of total degree at most $32n$, of geometric genus at least
+two, with $G(z,w_0)=0$ for some $w_0\in\Q$. After normalizing one
+nonzero coefficient to $1$, every coefficient has absolute logarithmic
+height at most $B^{93}\cL$.
+\end{proposition}
+
+We give the proof in steps. Write $\ell=\cL$. Locally in this
+construction put $k=\overline{\Q}$ and $\mathcal F=k(v,y)=k(v,u)$.
+The cubic coordinates generate $\mathcal F$: $X$ has degree two
+and $W$ has odd pole order at its unique pole, so $W\notin k(X)$.
+First arrange
+\[
+             X(P)\bigl(X(P)-a\bigr)\ne0 .
+\]
+If $X(P)=a$ interchange $a,b$; if $X(P)=0$ replace $(X,a,b)$ by
+$(X-a,b-a,-a)$. The equation $W^2=X(X-a)(X-b)$ is preserved in the
+new notation, as is $X=\alpha f+\beta$ after changing the constant
+term if necessary. Each of $a,b,\alpha,\beta$ now has height at most
+$B^{70}\ell$. This also deals with $W(P)=0$; we do not discard such
+points.
+
+Work in $k((\tau))$ with $\tau=v-z$ at $P$. The plane coordinates
+have rational power series here by the implicit equation, and $X,W$
+are regular there since their only pole $q$ is a pole of $v$. Their
+expansions are over $E$; a rational expression regular at the point
+can be expanded by Laurent division even when its displayed denominator
+vanishes. Now use $r,s$ for two new functions, defined by
+\begin{equation}\label{eq:markedroots}
+         r^2=aX,\qquad s^2=r-a.
+\end{equation}
+At $\tau=0$ choose roots $r_0,s_0$ in this order. Neither is zero,
+since $r_0=a$ would give $X(P)=a$. With these constant terms both
+series are uniquely determined, each new coefficient being obtained
+by division by twice the corresponding constant term. Thus
+\[
+     r,s\in K[[\tau]],\qquad K=E(r_0,s_0),\qquad D=[K:\Q]\le24B .
+\]
+For every embedding $\sigma:K\hookrightarrow k$, apply $\sigma$
+coefficientwise, denoting the resulting data by $r_\sigma,s_\sigma,
+X_\sigma,a_\sigma,\ldots$. The pole $q_\sigma$ of $X_\sigma$ is
+unambiguous: any extension of $\sigma$ to $k$ transports the original
+pole to the unique pole of that function. The absolute Galois group
+acts on $k((\tau))$, fixing $v,y$ and preserving $\mathcal F$ as a field.
+On series over the normal closure $K^*$ of $K$ the action factors
+through $\Gamma=\Gal(K^*/\Q)$.
+
+\begin{lemma}[Bounded geometric degree]\label{lem:boundedcover}
+Choose a set $I$ of embeddings containing exactly one representative
+for each distinct $q_\sigma$. Put
+\[
+ \mathcal Z=\mathcal F(r_\sigma:\sigma),\qquad
+ \eta=\prod_{\sigma\in I}s_\sigma,\qquad
+ \Omega=\mathcal Z(\gamma\eta:\gamma\in\Gamma).
+\]
+Then $\Omega$ is stable under the coefficientwise Galois action,
+$[\mathcal Z:\mathcal F]\le4$, $[\Omega:\mathcal Z]\le8$, and $g(\Omega)\ge2$.
+\end{lemma}
+
+\begin{proof}
+We record the two geometric facts responsible for the bounds.
+For a nontrivial quadratic extension $L'=L(t)$, $t^2=b_0$, put
+$J=\lfloor\operatorname{div}(b_0)/2\rfloor$ coefficientwise.
+For every divisor $A$ downstairs, the two eigenspaces of conjugation give
+\[
+  L_{L'}(\pi^*A)=L_L(A)\oplus t L_L(A+J).
+\]
+Indeed the inequalities for the second summand, divided by the
+ramification index, are
+$\ord_R(d)+A_R+\ord_R(b_0)/2\ge0$ for $td$; taking the floor is
+valid also at negative odd orders. Taking dimensions for $\deg A$
+large and using $\deg\pi^*A=2\deg A$ gives
+\[
+  g(L')=2g(L)-1-\deg J,\qquad
+  -2\deg J=\#\{R:\ord_R(b_0)\text{ odd}\}.
+\]
+In particular an odd order raises genus one to at least two.
+At an even order the index is one. To see this, rescale $t$ locally
+so $t^2$ is a unit. If the index is $e$, the orders of the two terms
+of $c+dt$ are multiples of $e$. If cancellation occurs, $c-dt$ has
+the common order, since the residue characteristic is zero. The norm
+is downstairs, so the order of the sum is still divisible by $e$.
+An upstairs uniformizer now forces $e=1$.
+
+Second, in any geometric genus-one field the square roots of
+\emph{all} nonzero functions of even divisor lie in one extension
+of degree at most four. Choose a place $O$ and a split cubic
+$Y'^2=X'(X'-a')(X'-b')$ with double pole of $X'$ at $O$.
+For this qualitative assertion the usual construction suffices:
+functions of pole orders $2,3$ exist by Riemann--Roch, and the
+relation in $L(6O)$ gives a cubic after completing the square and
+rescaling. These functions generate, since the first has degree two
+and the second has odd pole order. A repeated root would give a
+rational field by division by the repeated linear factor.
+For $\operatorname{div}(d)=2A$, take $0\ne t\in L(A+O)$, which
+has dimension one. Then $dt^2\in L(2O)=\langle1,X'\rangle$.
+If nonconstant it is a scalar multiple of $X'-c'$ with a double
+zero. This requires $c'\in\{0,a',b'\}$: at any other value the cubic
+has two distinct points above $c'$. Thus the only representatives
+needed are $1,X',X'-a',X'-b'$, since constants are squares.
+The first two nonconstant square roots suffice to recover the third
+using $Y'$.
+
+Apply this fact first to $\mathcal F$. The divisor of $X_\sigma$ has a
+double zero at the point with abscissa zero and a double pole at
+$q_\sigma$. Thus $[\mathcal Z:\mathcal F]\le4$. In a tower adjoining these first
+roots the radicands retain even orders by pullback, so $g(\mathcal Z)=1$
+and every index over $\mathcal F$ is one. Hence $r_\sigma$ has simple poles
+precisely above $q_\sigma$. Its translate $r_\sigma-a_\sigma$
+has the same poles and only even zeros, by
+\[
+ (r_\sigma-a_\sigma)(r_\sigma+a_\sigma)
+       =a_\sigma(X_\sigma-a_\sigma).
+\]
+Indeed the other factor is a unit at a zero of the first, and
+$X_\sigma-a_\sigma$ has a double zero on the cubic.
+
+Consequently the odd orders of $\eta^2$ on $\mathcal Z$ occur precisely above
+the nonempty set of distinct $q_\sigma$. Taking one label per pole
+prevents cancellation of this parity. All $(\gamma\eta)^2$ have the
+same odd locus: Galois conjugation permutes the poles, though it
+need not preserve the chosen representatives. Thus $\mathcal Z(\eta)$
+has genus at least two, and every product $\eta\,\gamma\eta$ is
+a square root of a function on $\mathcal Z$ with even divisor. Applying the
+degree-four assertion again, now to $\mathcal Z$, puts all $\gamma\eta$
+in the compositum of that extension and $\mathcal Z(\eta)$. This gives
+$[\Omega:\mathcal Z]\le8$. Further quadratic steps cannot lower the genus,
+and the two generating families are stable under conjugation.
+\end{proof}
+
+\subsection{Specialization without excluding discriminant zeros}
+
+We need two different estimates for $X$. At the marked point we
+can bound a denominator but not the size of $X(P)$; at small sample
+points we can bound both. The following monic relation supplies both
+estimates, even in a fibre where $\Delta$ vanishes:
+\begin{equation}\label{eq:marknorm}
+ f^n+\sum_{j<n}p^*_j(v) f^j=0,\qquad p^*_j\in E[V],\quad
+ \deg p^*_j\le B^5,\quad h([V^i]p^*_j)\le B^{60}\ell .
+\end{equation}
+Indeed $f$ has no poles over the affine $v$-line, hence is integral
+over $k[v]$. In the power basis of $y$, write $C_y$ for multiplication
+by $y$. Then $M_1=N(v,C_y)$ is multiplication by $\Delta f$.
+The characteristic polynomial of multiplication by $f$ has coefficients
+in $k[v]$: they are integral over $k[v]$ and lie in $k(v)$.
+Consequently $[T^j]\det(T-M_1)=\Delta^{n-j}p^*_j$ with exact
+division in $E[v]$ by polynomial division.
+
+Here are details of the height estimate. For a polynomial or a list
+of entries use the local maximum of all coefficients and $1$, so its
+summed logarithm is the affine height $h^+$. The entries of $C_y$
+have degree $\le B$ and are integral with coefficient logs
+$\le B^2\ell$. By Lemma~\ref{lem:rrmatrix}, $N$ has degree
+$\le4B^2+8$ in $v$, degree $<n$ in $y$, and individual coefficient
+heights $\le B^{25}\ell$. Each entry of $M_1$ therefore has degree
+$\le B^4$ and coefficient heights $\le B^{40}\ell$. In detail,
+take the product of the coefficient maxima for $N$ and $n$ copies
+of the maximum for $C_y$. With $N_j=[Y^j]N$, at infinity the expansion of
+$\sum_{j<n}N_j(v)C_y^j$ costs at most the additional factor
+$n(4B^2+9)(n(B+1))^n$. The summed cost is bounded by
+\[
+ n(4B^2+9)B^{25}\ell+nB^2\ell+
+        \log\bigl(n(4B^2+9)(n(B+1))^n\bigr)< B^{40}\ell.
+\]
+For the determinant the degree in $v$ is at most $nB^4\le B^5$.
+The summed logarithm of the coefficient maximum is at most
+\[
+ n\cdot n^2(B^4+1)B^{40}\ell+\log(n!)+n\log(B^4+2)
+       \le B^{53}\ell .
+\]
+To divide a nonzero univariate product $A_1A_2$ of degree $\le d$,
+one has for each coefficient $c_2$ of $A_2$
+\[
+ h(c_2)\le h^+(A_1A_2)+d\log2+\log(d+1)+h(\operatorname{lc} A_1).
+\]
+Indeed the local bound for $\operatorname{lc}(A_1)c_2$ follows at
+finite places from multiplicativity of the Gauss norm. At infinity,
+bound each coefficient of $A_2$ by $2^d$ times its Mahler measure;
+the latter is multiplicative, dominates the absolute leading
+coefficient and is bounded by the sum of absolute coefficients.
+The zero product with $A_1\ne0$ is immediate. Applying this with
+$A_1=\Delta^{n-j}$, whose leading coefficient has height at most
+$nB^{40}\ell$, proves \eqref{eq:marknorm}.
+
+An algebraic number of degree $d$ and height $h_0$ has an ordinary
+positive integer denominator $\le e^{dh_0}$ making it integral, and
+every conjugate has modulus $\le e^{dh_0}$, by the primitive minimal
+polynomial formula for height. Put $U=B^{72}\ell$. The coefficients
+in \eqref{eq:marknorm} have a \emph{common} denominator of log at
+most $U$, since $n(B^5+1)\cdot24B\cdot B^{60}\ell\le U$.
+Each of $\alpha,\beta$ separately has such a denominator too. At
+any integral $v$ the first denominator makes $f$ integral, by scaling
+the monic equation. The product $d_0$ of the three denominators
+therefore satisfies
+\[
+             \log d_0\le3U,\qquad d_0 X(P)\text{ is integral}.
+\]
+These conclusions hold also for conjugate equations.
+
+\subsection{A small basis for the varying field of constants}
+
+The field $K$ depends on $P$. Its degree bound alone would not
+control the height of the descent. We show that $K$ has a
+$\Q$-basis of algebraic integers whose conjugates all have modulus
+$\le\exp(B^{82}\ell)$. We do not require a basis of the ring of
+integers.
+
+For the arithmetic argument only, replace the values
+$(X(P),W(P),a,b,r_0,s_0)$ by
+\[
+ (\widetilde X,\widetilde W,\widetilde a,\widetilde b,
+       \widetilde r,\widetilde s)
+ =(d_0^2 X(P),d_0^3 W(P),d_0^2 a,d_0^2 b,d_0^2 r_0,d_0s_0).
+\]
+The cubic and both radical equations still hold and the fields
+generated at each step are unchanged. All six values are integral:
+use the previous denominator bound and integrality of $a,b$, then
+the three square equations. The conjugates of
+$\widetilde a,\widetilde b$ have log-plus at most $8U$.
+
+Outside primes dividing
+$2\widetilde a\widetilde b(\widetilde a-\widetilde b)$ the three
+cubic factors have unit differences. Thus $\widetilde X$ and
+$\widetilde X-\widetilde a$, both nonzero, have even orders.
+Indeed any nonunit among them must account for the full valuation
+of the square; if $\widetilde X=\widetilde b$ both are units.
+In particular the first radicand has even order there. In
+$E(\widetilde r)$ use
+\[
+ (\widetilde r-\widetilde a)(\widetilde r+\widetilde a)
+       =\widetilde a(\widetilde X-\widetilde a).
+\]
+The right side has even order and the factors have unit difference,
+so the second radicand also has even order. In either base field
+the ideal of bad primes, taken without multiplicity, has log norm
+at most $24B(24U+2\log2)\le B^{74}\ell$.
+
+We give the lattice estimate that uses this parity. Suppose a
+number field $L$ of degree $m$ has a $\Q$-basis of integral elements
+bounded under all embeddings by $e^A$. For an integral radicand
+$b_0\ne0$, write $(b_0)=\mathfrak j^2\mathfrak r$ with
+$\mathfrak r$ squarefree. The lattice of $\mathfrak j^{-1}$ in
+real and complex coordinates has covolume at most
+$m!\exp(mA)/\mathrm N\mathfrak j$: the given basis spans a
+sublattice of the integer ring and its determinant has this bound
+before division by $\mathrm N\mathfrak j$. Scale the coordinates at
+each embedding $\rho$ by $|\rho b_0|^{1/2}$, counting a complex pair
+as two real coordinates. The resulting covolume is at most
+\[
+              V_0=m!\exp(mA)\sqrt{\mathrm N\mathfrak r}.
+\]
+Minkowski's convex body theorem applied to the box of half-side
+$2V_0^{1/m}$ gives $0\ne d\in\mathfrak j^{-1}$ satisfying
+$|\rho d|\sqrt{|\rho b_0|}\le3V_0^{1/m}$ for every embedding.
+Now $d\sqrt{b_0}$ is integral since its square is. If the extension
+is nontrivial, append to the given basis its products by this
+element; otherwise keep the basis. The new log bound is at most
+\[
+              2A+\log(3m)+\frac{\log\mathrm N\mathfrak r}{2m}.
+\]
+
+To start, monomials of length at most $[E:\Q]-1$ in the generators
+of Proposition~\ref{prop:splitframe} span $E$: whenever the span
+stops growing it is stable under multiplication by every generator.
+Select a basis and clear each element by its own minimal-polynomial
+denominator. The resulting log bound is at most
+$2(6B)^2 B^{75}\ell\le B^{80}\ell$. Applying the lattice estimate
+twice with $m\le24B$ and $\log\mathrm N\mathfrak r\le B^{74}\ell$
+gives the asserted $B^{82}\ell$ bound for $K$.
+Finally, products of one basis element from each embedded copy of
+$K$ span $K^*$: their span is a finite-dimensional domain containing
+all the copies. Select a basis $\mathcal B$ of such products.
+Its elements are integral and their conjugates have log-plus at most
+$D B^{82}\ell\le24 B^{83}\ell$, independently of $z$.
+
+\subsection{Rational descent with the exact degree}
+
+Return to the unscaled functions. Set
+$\nu=[\Omega:k(v)]\le32n$ and $A=(v)_\infty$ on $\Omega$.
+For each
+\[
+    g\in\{y\}\cup\{r_\sigma:\sigma\}\cup\{\gamma\eta:\gamma\in\Gamma\},
+    \qquad b_1\in\mathcal B,
+\]
+form the functions
+\[
+             w_{b_1,g}=\sum_{\gamma\in\Gamma}\gamma(b_1 g).
+\]
+These are rational power series at the mark and belong to $\Omega$.
+For fixed $g$, the matrix $(\gamma b_1)_{\gamma,b_1}$ is invertible
+by nondegeneracy of the trace pairing. Thus the $k$-span of the
+traces contains $g$, and collectively they generate $\Omega$ over
+$k(v)$. The action here is on series coefficients; one must conjugate
+the function as well as the multiplier.
+
+All the traces lie in $L_\Omega(A)$. Indeed, the total-degree
+condition $\deg p_j\le n-j$ in the monic relation for $y$ forces
+its pole order to be at most that of $v$, since otherwise the
+leading term alone would have lowest order. On $\mathcal Z$ each $r_\sigma$
+has simple poles only over $q_\sigma$, where $v$ has a pole.
+For each $\gamma\eta$ its square has at most simple poles on $\mathcal Z$,
+again only over these poles of $v$, because its labels have distinct
+poles. Pulling back these inequalities to $\Omega$ and dividing
+orders by two for the last family proves the assertion.
+
+Fix one embedding of $\Omega$ over $k(v)$ into an algebraic closure.
+For each of the other $\nu-1$ embeddings retain a trace separating
+it from the fixed one. We can combine these traces with integer
+weights in $\{1,\ldots,\nu\}$ to give one $w$ still separating the
+fixed embedding from all the others. Indeed, assign the weights
+successively, preserving each separation as soon as at least one
+distinguishing term has appeared. Each difference forbids at most
+one value of the next weight. Separability now gives
+$k(v,w)=\Omega$, since exactly one embedding fixes the chosen image
+of $w$. Also $w\in L_\Omega(A)$ and $w\in\Q[[\tau]]$.
+
+Let $G(V,T)$ generate the prime ideal of relations of $v,w$ over
+$k$, normalized at one nonzero coefficient. Since both series are
+rational, every automorphism of $k/\Q$ preserves the ideal and fixes
+this normalized generator. Thus $G$ is rational, geometrically
+irreducible, and $G(z,w_0)=0$ for the rational constant term $w_0$ of
+$w$. The equality $\deg_TG=\nu$ follows by generation. In fact
+$\deg G=\nu$. If $\delta=\deg G$, take $c_1\in\Q$ with
+$G_\delta(1,-c_1)\ne0$ for the highest homogeneous part of $G$.
+Then $w'=w+c_1v$ cannot be constant, since the resulting linear
+relation would contradict the choice of $c_1$.
+The invertible substitution $G(V,T-c_1V)$ preserves irreducibility
+and gives degree $\delta$ in $V$. By Gauss's lemma
+\[
+            \delta=[\Omega:k(w')]=\deg(w')_\infty
+                    \le\deg A=\nu .
+\]
+Together with $\deg_TG=\nu$ this is the desired equality.
+
+\subsection{One sample per fibre}
+
+For each integer $0\le m\le\nu^2$, choose a place of $\Omega$
+above $v=m$. It exists since $v-m$ has a pole and its divisor
+has degree zero. Denote residues there by a subscript $m$.
+All the functions used to form $w$ are regular at this place.
+
+By \eqref{eq:marknorm}, $h(f_{\sigma,m})\le 2U$:
+the coefficient denominators have common log bound $U$, and
+at every archimedean embedding the monic root estimate gives
+log-plus at most
+\[
+  24B\cdot B^{60}\ell+\log(2(B^5+1))+B^5\log(m+2)\le U .
+\]
+Here $f_\sigma$ is obtained by conjugating the formula for $f$.
+The same argument using $G_0$ applies to $y_m$. Thus, putting
+$Y_*=B^{73}\ell$, we have
+\[
+      h(y_m),\ h(a_\sigma),\ h(X_{\sigma,m})\le Y_*,
+      \qquad h(r_{\sigma,m})\le Y_* ,
+\]
+using first the affine expression for $X$ and then its radical
+equation. In particular $h(r_{\sigma,m}-a_\sigma)\le3Y_*$.
+
+Take a common number field for the finitely many sample values and
+basis elements. At each place bound all the conjugate products
+$(\gamma\eta)_m$ by the product of the local maxima with $1$ of
+$r_{\sigma,m}-a_\sigma$ over all $\sigma$, using their square
+equations. This uses each label at most once. Multiply this bound
+by the analogous maxima for $y_m$ and all $r_{\sigma,m}$, and at
+infinity also by $\exp(24B^{83}\ell)$ for the basis. This gives
+one local majorant for \emph{every} summand in every trace.
+Its summed logarithm is at most
+\[
+       24B^{83}\ell+(1+5D)Y_*\le B^{84}\ell .
+\]
+The trace costs an additional $\log|\Gamma|\le\log(D!)\le B^4$
+only at infinity; the weighted sum adds at most $2\log(\nu+1)$.
+Hence $h(w_m)\le B^{86}\ell$ and $h(1:m:w_m)\le B^{88}\ell$.
+The factorial degree of the normal closure never multiplies the
+logarithmic height estimate.
+
+Evaluate all monomials of total degree at most $\nu$ on the
+$\nu^2+1$ pairs $(m,w_m)$. The kernel is exactly the coefficient
+line of $G$: any relation on the samples gives a function in
+$L_\Omega(\nu A)$ with more than $\deg(\nu A)=\nu^2$ distinct
+zeros, so vanishes identically. The equality $\deg G=\nu$ then
+forces a scalar multiple. This argument requires neither unramified
+fibres nor smooth image points.
+
+There are $b_*=\binom{\nu+2}{2}\le(\nu+1)^2\le B^3$ columns.
+Select $b_*-1$ independent rows. The signed maximal minors give
+a coefficient vector, and each normalized coefficient is a ratio
+of two such minors with nonzero denominator. At every place bound
+both minors by the product of the row maxima, with an additional
+factor $b_*!$ at infinity only. The product formula bounds the
+height of each ratio by
+\[
+     \log(b_* !)+b_*\nu B^{88}\ell\le B^{93}\ell.
+\]
+This proves Proposition~\ref{prop:tworadicals}.
+
+\subsection{Conclusion of the height reduction}
+
+Apply the Project~11 plane-curve theorem over $\Q$ to this
+normalized equation, with degree bound $32B$ and coefficient
+height bound $B^{93}\ell$. The geometric field is $\Omega$,
+generated by $v,w$, with $v$ transcendental and genus at least
+two by Lemma~\ref{lem:boundedcover}. Since $z\ge H$, we obtain
+\[
+ h=\log H\le h(z)\le
+ (480B)^{2\cdot10^9}(1+B^{93}\cL)+(480B)^{4\cdot10^{16}}.
+\]
+Together with the preceding cases this gives the common bound
+\[
+ h\le 2^{K_0}\cL+(24000B)^{4\cdot10^{16}}
+          +(15B)^{4\cdot10^{16}+10}+12B\log T_3(210).
+\]
+Indeed $1+B^{93}\cL\le B^{252}\cL$.
+The first term is at most $2^{K_0+780}+h/128$ by the definition
+of $\cL$ and $32 B_s^4c\,2^{K_0}=1/128$. The four constant terms
+are each at most $2^{2^{215}}$, since $24000B\le2^{213}$ and
+$\log T_3(210)=2^{2^{210}}\log2$. Their sum plus $h/128$
+is strictly less than $h$ for $h\ge2^{2^{216}-1}$. This
+contradiction proves Proposition~\ref{shortprop}.

@@ -1,0 +1,380 @@
+\section{A small parameter on the rational normalization}\label{sec:rational}
+
+Write $u,v$ for the coordinate functions of $F=0$, with values $x,Z$
+at the given point, and put $n=\deg F$, $\ell=\cL$. We are left with
+a single orbit of at least three points at infinity. In particular
+$3\le n\le B$, neither coordinate vanishes at infinity in the
+homogeneous model, and $Z\ge H$. Suppose in this section that the
+normalization has genus zero.
+
+The smooth rational point gives a parameter, but using that point to
+normalize the parameter can introduce the very height we are trying
+to bound. Instead we recover a parameter from the multiplication of
+sections. Only the \emph{existence} of a rational parameter is needed
+to identify the solutions of a small system of equations.
+
+\begin{lemma}[A parameter from the complete linear series]\label{lem:smallparam}
+Let $F\in\Z[U,V]$ be absolutely irreducible of degree $3\le n\le B$
+with $1+\log\|F\|_\infty\le\ell$. Suppose its normalization has genus
+zero, the curve has a smooth rational point, and the top form has no
+rational projective zero. There is a generator $\rho$ of
+$\Q(u,v)/\Q$ such that each of $u,v$ is a quotient of two integral
+polynomials in $\rho$ of degree at most $n$ and log maximum coefficient
+at most $B^{35}\ell$. The associated parametrization
+$[W:N_u:N_v]$ may be taken to consist of integer binary forms of
+degree $n$, without a common geometric zero, of log maximum coefficient
+at most $B^{47}\ell$.
+\end{lemma}
+
+\begin{proof}
+Let $C$ be the smooth projective normalization. By Riemann--Roch a
+rational point on $C$ gives a rational function $t$ with a single
+simple pole there. Thus $C\simeq\PP^1$ over $\Q$. Equivalently, over
+$\overline{\Q}$ prescribe the principal part $1/z$ and constant term
+zero in a rational local coordinate $z$ at that point. The function
+exists by Riemann--Roch and is fixed by Galois by uniqueness. The
+plane parametrization in $t$ has a base-point-free triple $[w:f:g]$
+of degree $n$, by pulling back a generic line. No zero of $w$ is
+rational and neither $f$ nor $g$ vanishes at such a zero: otherwise
+we would obtain a rational point at infinity. In particular $w(t,1)$
+has degree $n$ and cuts out the pole divisor $D=(v)_\infty$ with
+multiplicities. A basis of $S=L(D)$ over $\Q$ is
+\[
+ e_i=\frac{t^i}{w(t,1)},\qquad 0\le i\le n.
+\]
+The coefficients of this basis need not be small.
+
+\paragraph{A second basis with bounded coefficients.}
+The top-form assumption gives $c_*=[U^n]F\ne0$. Put $y=c_*u$ and use
+the monic equation
+\[
+ P(v,y)=c_*^{\,n-1}F(y/c_*,v)=0,\qquad
+ \log\|P\|_1\le B^2\ell .
+\]
+Here $\|\cdot\|_1$ denotes the sum of absolute coefficients.
+The trace and finite-jet estimates in
+Lemmas~\ref{lem:rrmatrix} and~\ref{lem:finitejets} below are independent
+of the genus. We spell out the bounds needed here, as the size of
+the basis enters two successive linear systems.
+
+Let $\Delta$ be the determinant of the trace pairing of
+$1,y,\ldots,y^{n-1}$ over $\Q(v)$. It is nonzero by separability.
+Every member of $S$ has the form $N(v,y)/\Delta(v)$, where
+\[
+ N(v,y)=\sum_{i=0}^{m}\sum_{j=0}^{n-1}a_{ij}v^iy^j,
+ \qquad m=4B^2+8.
+\]
+Indeed, $y$ is integral at finite places of the $v$-line, and $y/v$
+is integral above infinity, by the total degree of $P$. For $z\in S$,
+$\operatorname{Tr}(zy^j)$ is therefore a polynomial of degree at
+most $1+j$, and $\operatorname{Tr}(y^{i+j})$ has degree at most $i+j$.
+Cramer's rule gives the stated representation with numerator degree
+at most $n(2n+1)$ in $v$ and $\deg\Delta\le 2B^2$. The representation
+is unique since $P$ has degree $n$ and is irreducible over $\Q(v)$.
+
+At a finite zero $\alpha$ of $\Delta$, take each branch in the form
+$v=\alpha+T^e$, with $1\le e\le n$. Require $N$ to vanish to order
+at least $e\ord_\alpha\Delta$. At infinity take $v=T^{-e}$ and put
+$Y=T^ey$; after substituting the branch for $Y$, the expression
+$T^{e(m+n-1)}N(T^{-e},T^{-e}Y)$ must vanish to order at least
+$e(m+n-1-\deg\Delta-1)$. These tests are necessary and sufficient:
+everywhere else the denominator is a unit, and the allowance at
+infinity is exactly $e$. Each required coefficient has index
+$k\le 6B^3$.
+
+Up to sign $\Delta$ is the resultant of $P,P_y$. The Sylvester
+determinant bounds its log coefficient sum by
+$2B(B^2\ell+\log B)+\log((2B)!)$. Hence each $\alpha$ has absolute
+logarithmic height at most $B^5\ell$ by the root bound. Translating
+$v$ by $\alpha$ increases the logarithmic coefficient mass by at
+most $n(h_{\rm abs}(\alpha)+\log 2)$; reversing at infinity and
+substituting $T^e$ costs no more. Explicitly, we use
+$P(\alpha+T^e,Y)$ and $T^{en}P(T^{-e},T^{-e}Y)$, respectively.
+Both are monic in $Y$, separable over $\overline{\Q}(T)$ by
+separability of $P$ and the injective substitution, and of
+$T$-degree at most $en\le B^2$. The resulting bound $2B^6\ell$
+permits the sharper estimate of Lemma~\ref{lem:finitejets}:
+each required coefficient of $y$ (of $Y$ at infinity) has height
+at most $1000 B^{10}\ell$.
+
+For a whole row of the tests take the local maximum of the absolute
+values of its entries and $1$, and sum the logarithms with the usual
+normalized place weights. This gives at most
+\[
+ \begin{aligned}
+ &(k+1)+m(k+1+B^5\ell)\\
+ &\qquad +B\bigl(k+1+(k+1)1000B^{10}\ell\bigr)
+ \ \le\ 10^5B^{14}\ell .
+ \end{aligned}
+\]
+Indeed, the local maximum for the truncated ordinate series is
+bounded by the product of the individual maxima with $1$ adjoined;
+each convolution costs at most a factor $k+1$ at archimedean
+places and nothing at the others. Monomial shifts at infinity only
+change the index. Thus the estimate is simultaneous across the
+columns, not a sum of their separate heights.
+
+Include all conjugate rows in a finite Galois field containing
+the jets. The row space descends to $\Q$, since its reduced echelon
+matrix is Galois invariant. For rank $d$, solve for pivot coordinates
+by choosing a nonsingular minor of $d$ original rows and taking the
+free coordinates one at a time. The coordinates of each resulting
+projective vector are signed minors, so its height is at most
+$d\cdot10^5 B^{14}\ell+\log(d!)$, by the same local maxima. As
+$d\le (m+1)n\le 6B^3$, a primitive integer representative has log
+maximum coefficient at most $B^{18}\ell$. This yields a basis
+$h_i=N_i(v,c_*u)/\Delta(v)$, $0\le i\le n$, in which the substituted
+numerators, denoted $P_i(u,v)$, have degree at most $B^3$ and
+$\log\|P_i\|_1\le B^{19}\ell$.
+
+\paragraph{Recovering the infinitesimal symmetries.}
+Consider rational endomorphisms $A$ of $S$ of trace zero for which
+\[
+ h_i h_j\longmapsto (Ah_i)h_j+h_i(Ah_j)
+\]
+preserves every linear relation among the products. This is a
+basis-independent linear condition. In the $e_i$ basis put
+$p_i=(A e_i)/e_i$, a Laurent polynomial supported on $[-i,n-i]$.
+The relations $e_i e_1=e_{i+1}e_0$ give $p_i=p_0+i(p_1-p_0)$.
+At any exponent outside $[-1,1]$ the coefficient vanishes for at
+least two indices and hence for every index. The coefficients at
+$-1$ and $1$ vanish for $i=0$ and $i=n$, respectively. Trace zero
+now gives exactly
+\[
+ A e_i=i b e_{i-1}+(i-n/2)a e_i+(n-i)d' e_{i+1}
+\]
+with zero terms omitted at the endpoints. Conversely these
+operators work: $p_i+p_j$ depends only on $i+j$, and products
+of distinct total index are independent. The space is thus
+three-dimensional, and summing the diagonal of the square gives
+\[
+ \operatorname{tr}(A^2)=
+ \frac{n(n+1)(n+2)}{12}\bigl(a^2+4bd'\bigr).
+\]
+In particular this ternary form has a nontrivial rational zero.
+
+We compute the size in the $h_i$ basis, without estimating any
+change of basis. Make a matrix $M_1$ with columns indexed by ordered
+pairs $(i,j)$ by reducing the products $P_iP_j$ modulo the monic
+equation in $y$, after the substitution $u=y/c_*$ and clearing
+a common power of $c_*$. The columns are coefficient vectors in
+$v,y$ of the remainders. The common denominator $\Delta^2$ cancels,
+so $\ker M_1$ is exactly the space of product relations. Given a
+basis of this kernel over $\Q$ consisting of integral vectors $k$,
+impose, for each such $k$,
+\[
+ M_1(A\otimes 1+1\otimes A)k=0,\qquad \operatorname{tr} A=0 .
+\]
+The following bounds are for log maximum absolute entry, adjoining
+$1$ to the maximum:
+\[
+\begin{array}{c|cccc}
+ &M_1&\text{kernel vectors }k&\text{system on }A&
+          \text{three basis matrices }A_i\\ \hline
+ \text{bound}/\ell&B^{20}&B^{23}&B^{24}&B^{27}.
+\end{array}
+\]
+In fact reducing a polynomial of degree $D_0$ after multiplying by
+$c_*^{D_0}$ and substituting $u=y/c_*$ increases log coefficient
+sum by at most $D_0(\ell+B^2\ell)$: at each of at most $D_0$
+steps of monic reduction the coefficient sum grows by at most
+$\|P\|_1$. Use $D_0=2B^3$ here. Both kernel computations have at
+most $(n+1)^2$ columns and cost at most $dL+\log(d!)$ for rank
+$d$ and log entry bound $L$. Entries between the two steps sum
+at most $2(n+1)^2$ products. This proves the displayed bounds.
+
+\paragraph{A small isotropic operator.}
+In the computed basis put $C_{ij}=\operatorname{tr}(A_iA_j)$,
+$q(X)=X^{\mathsf T} C X$, $L_0=\max |C_{ij}|$ and $N_0=6(L_0+1)$.
+We show that $q$ has a nonzero integral zero of sup norm at most
+$N_0^3$. Choose one, $X$, with minimal norm $m_0$; existence follows
+from rational isotropy. If $m_0>N_0^3$, partition $[0,m_0)^3$ into
+$N_0^3$ equal cubes and consider the residues of $jX$ for
+$0\le j\le N_0^3$. Two in one cube give $1\le k\le N_0^3$ and
+an integral $Y$ with $\|E\|_\infty<m_0/N_0$, where $E=m_0Y-kX$.
+In a coordinate of absolute value $m_0$ the error is zero; hence
+$Y\ne0$ and $\|Y\|_\infty<k+1/N_0<m_0$.
+
+Write $b_q$ for the polarization $q(X+Y)-q(X)-q(Y)$. Directly,
+\[
+ Z'=q(Y)X-b_q(X,Y)Y,\quad q(Z')=0,\quad
+ m_0^2 Z'=q(E)X-b_q(X,E)E .
+\]
+Consequently $\|Z'\|_\infty\le 27L_0m_0/N_0^2<m_0$. If $Z'=0$,
+then $q(Y)=0$, since otherwise $X$ and $Y$ would be proportional.
+Either case contradicts minimality.
+
+Take $A=\sum X_i A_i$ for the small zero. Then $A\ne0$,
+$\operatorname{tr}(A^2)=0$, and $\log\|A\|_\infty\le B^{29}\ell$
+by $L_0\le(n+1)^2\exp(2B^{27}\ell)$. Identify $e_i$ with the
+binary form $X_1^i X_2^{n-i}$. The formula for $A$ is the derivation
+induced by the map on linear forms
+\[
+ X_1\longmapsto (a/2)X_1+bX_2,\qquad
+ X_2\longmapsto d'X_1-(a/2)X_2 .
+\]
+Its square on linear forms is zero since $a^2+4bd'=0$. Choose a
+linear form $M'$ over $\Q$ with $J'=AM'\ne0$. Then $M',J'$ are
+independent and $AJ'=0$. On the basis $(M')^i(J')^{n-i}$ the
+operator lowers the index with multiplier $i$. Hence one of the
+$h_i$ has $A^nh_i\ne0$. If its coefficients at indices $n,n-1$
+are $\alpha,\beta$, respectively, then
+\[
+ \rho=\frac{A^{n-1}h_i}{A^nh_i}
+     =\frac{M'}{J'}+\frac{\beta}{n\alpha}
+     =\frac{R(u,v)}{T(u,v)} .
+\]
+The middle expression, evaluated at $(t,1)$, is a fractional linear
+transformation over $\Q$. The last uses only the two columns of
+matrix powers applied to the $P_i$, since $\Delta$ cancels.
+Both polynomials have degree at most $B^3$ and log coefficient
+sum at most $B^{31}\ell$: a column of $A^k$ has sum of absolute
+values at most $((n+1)\|A\|_\infty)^k$ for $k\le n$.
+
+\paragraph{Recovering the coordinates.}
+For $z=u,v$ solve the homogeneous linear system
+\[
+ \sum_{j=0}^n (p_j-zq_j)R^j T^{n-j}=0
+ \qquad\text{in }\Q(u,v).
+\]
+Solutions other than zero exist since the original parametrization
+has degree $n$ and the change is fractional linear. No such solution
+has all $q_j=0$, by transcendence of $\rho$. Reduction as above
+with $D_0=nB^3+1$ gives an integer matrix of log entry bound
+$nB^{31}\ell+D_0(\ell+B^2\ell)\le B^{33}\ell$. Cramer's rule
+with $2(n+1)$ columns gives the claimed $B^{35}\ell$ for both
+parts of each quotient, with their relative scaling intact.
+
+Homogenize each pair to degree $n$, take the common denominator
+and divide out the common primitive homogeneous factor and content.
+The new triple has degree exactly $n$ by the generic line argument.
+Each entry after dehomogenization divides a product of two of the
+preceding polynomials in $\Z[X]$. For an integral factor $G$ of
+a nonzero integral polynomial $P_0$,
+$\|G\|_\infty\le 2^{\deg P_0}\|P_0\|_1$: use multiplicativity of
+Mahler measure, its lower bound $1$ on nonzero integral polynomials,
+and the coefficient bound from the product of the linear factors.
+This gives $B^{47}\ell$ with room to spare; a discarded power of
+the homogenizing variable does not change the coefficients.
+\end{proof}
+
+\subsection{A small nonzero value of a binary form}
+
+Apply Lemma~\ref{lem:smallparam} to the projected curve. The smooth
+integer point lifts to a rational point $(r:s)$ of the parameter
+line; take $\gcd(r,s)=1$. This includes a possible pole of $\rho$.
+We have $W(r,s)\ne0$ and
+\[
+ \begin{gathered}
+ N_u(r,s)=xW(r,s),\qquad N_v(r,s)=ZW(r,s),\\
+ h\le n\log P_*+B^{47}\ell+\log(n+1),
+ \qquad P_*=\max(|r|,|s|),
+ \end{gathered}
+\]
+using $H\le Z$ and $|W(r,s)|\ge1$. Among $\lambda=0,\ldots,n$
+choose one such that $W$ and $N_u+\lambda N_v$ have no common
+projective zero: each zero of $W$ excludes at most one choice.
+Their homogeneous resultant $R_0$ is a nonzero integer with
+$\log|R_0|\le B^{49}\ell$, by the determinant of size $2n$ and
+entry bound $(n+1)\exp(B^{47}\ell)$. The adjugate of the Sylvester
+matrix expresses both $R_0 R^{2n-1}$ and $R_0 S^{2n-1}$ as integral
+polynomial combinations of the forms in variables $R,S$.
+Evaluation at $(r,s)$ and coprimality thus give $W(r,s)\mid R_0$.
+
+A zero of $W$ maps to a point of degree at least three by the orbit
+condition, so its own degree is at least three. Also $W(1,0)\ne0$.
+Take a primitive irreducible integral binary factor $J$ corresponding
+to such a zero. By the factor bound and the divisibility just proved,
+\[
+ 3\le j=\deg J\le n,\quad
+ \log\|J\|_\infty\le B^{48}\ell,\qquad
+ 0\ne\mu=J(r,s)\in\Z,\quad \log|\mu|\le B^{49}\ell .
+\]
+
+\subsection{Degree at least four: sections of a cyclic cover}
+
+For $j\ge4$ consider $J(R,S)=\mu$. Over $\overline{\Q}$, on $S\ne0$
+put $t=R/S$, $w=1/S$. The equation becomes
+\[
+ w^j=p(t),\qquad p(t)=J(t,1)/\mu .
+\]
+The degree of $p$ is $j$ and all its roots are simple. Eisenstein
+at any such root gives degree $j$ over $\overline{\Q}(t)$, and
+the original affine curve is geometrically integral, since there is
+no component on $S=0$.
+
+Let $D'$ be the pullback of infinity on the $t$-line, of degree $j$.
+The space $L(D')$ is stable under $w\mapsto\zeta w$ for
+$\zeta^j=1$. Thus, in any member $\sum_{i=0}^{j-1} b_i(t)w^i$,
+each summand belongs to $L(D')$, by averaging with weights
+$\zeta^{-i}$. Taking its $j$th power gives at every place $P$ of
+the base, for $b_i\ne0$,
+\[
+ j\ord_P b_i+i\ord_P p\ \ge\ -j\,\mathbf 1_{P=\infty}.
+\]
+At finite places $\ord_Pp\le1$, so $b_i$ is a polynomial; at
+infinity $\ord_\infty p=-j$, so $\deg b_i\le1-i$. Only a linear
+polynomial and a constant times $w$ can occur. Thus $\dim L(D')\le3$,
+and Riemann--Roch gives $g\ge j-2\ge2$.
+
+Apply \eqref{mordell} at $(r,s)$ with $b=B$ and $\eta=B^{49}\ell$.
+This bounds $\log P_*$ and hence gives
+\[
+ h\le (15B)^{2\cdot10^9+100}\ell+(15B)^{4\cdot10^{16}+10}.
+\]
+
+\subsection{Cubic factor: explicit covariants}
+
+For $j=3$ write
+\[
+ \begin{aligned}
+ J&=AR^3+bR^2S+CRS^2+ES^3,\qquad \delta=\disc(J)\ne0,\\
+ Q&=(b^2-3AC)R^2+(bC-9AE)RS+(C^2-3bE)S^2,\qquad
+ G=J_R Q_S-J_S Q_R .
+ \end{aligned}
+\]
+Expansion gives $4Q^3=G^2+27\delta J^2$. Thus $x'=4Q(r,s)$,
+$y'=4G(r,s)$ satisfy
+\[
+ (x')^3-(y')^2=m'=432\delta\mu^2\ne0.
+\]
+Put $U_*=\max(|x'|^3,|y'|^2,|m'|)$ and $K=T_3(210)$. If a term
+vanishes, $U_*=|m'|$. Otherwise divide by the common divisor
+$g=\gcd(|x'|^3,|y'|^2)\le |m'|$ and order absolute values to get
+a primitive sum of positive integers. The radical of their product
+is at most $|x'y'm'|\le U_*^{5/6}|m'|$. The effective rational
+$abc$ inequality of \cite{aac11}, at index $10$ and
+$\varepsilon=1/11$, gives
+\[
+ U_*/g\le K(U_*^{5/6}|m'|)^{12/11},\qquad
+ U_*\le K^{11}|m'|^{23}.
+\]
+
+To recover the parameter, direct multiplication gives
+$\delta R^4=L_1J+L_2Q$, where
+\[
+ \begin{aligned}
+ L_1&=(6bCE-27AE^2-C^3)R+3E(C^2-3bE)S,\\
+ L_2&=(C^2-4bE)R^2-2CERS-3E^2S^2 .
+ \end{aligned}
+\]
+Reversing the coefficients and interchanging $R,S$ gives the
+identity for $\delta S^4$. With $V_*=\|J\|_\infty$ we have
+$1\le|\delta|\le54V_*^4$; at $(r,s)$ the two multipliers have
+absolute values at most $46V_*^3 P_*$ and $10V_*^2P_*^2$,
+respectively, in either identity. Hence
+\[
+ \begin{aligned}
+ P_*&\le 56V_*^3\max(|\mu|,|Q(r,s)|)\\
+    &\le56 V_*^3 K^{11}(23328 V_*^4|\mu|^2)^{23}.
+ \end{aligned}
+\]
+It follows that $\log P_*\le 11\log K+B^{52}\ell$ and
+$h\le B^{54}\ell+12B\log K$.
+
+Both degree ranges contradict the size assumed for $H$. Indeed,
+both coefficients of $\ell$ are at most $2^{K_0}$, and the part of
+$2^{K_0}\ell$ proportional to $h$ is $h/128$. Its constant part
+and each additive term above are individually smaller than $h/4$
+by the bounds on $\log_2 h$ in Section~\ref{short}, using
+$\log_2\log K<2^{210}$. This disposes of genus zero.

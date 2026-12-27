@@ -1,0 +1,21 @@
+import Determinant06
+import P.AbcPolynomialMethod.DerivativeIdealElimination.DvdTwo
+import P.AbcPolynomialMethod.DerivativeIdealElimination.BaseExistsEqAddOfLe
+import P.AbcPolynomialMethod.DerivativeIdealElimination.OutPrime
+import P.AbcPolynomialMethod.DerivativeIdealElimination.WeightBoundFinsuppIdentity
+import P.AbcPolynomialMethod.DerivativeIdealElimination.CoeffCMapDomainZero
+import P.AbcPolynomialMethod.DerivativeIdealElimination.PushNot
+import P.AbcPolynomialMethod.DerivativeIdealElimination.SupportedSubalgebra
+import P.AbcPolynomialMethod.DerivativeIdealElimination.HshiftHcoeff
+import P.AbcPolynomialMethod.DerivativeIdealElimination.IdealSubsetSpan
+
+namespace Arithmetic.WittCoordinateVanishing.Buchi06
+theorem supportedPower : PrimeInfiniteCondition_4 :=
+  hshiftHcoeff determinant coeffCMapDomainZero
+theorem removeSlot : PrimeIsAlgClosedCondition_5 :=
+  dvdTwo supportedSubalgebra leftNeZeroOfMulRightNeZeroOfMul_2 idealSubsetSpan
+    weightBoundFinsuppIdentity supportedPower baseExistsEqAddOfLe
+    (outPrime_5 weightBoundFinsuppIdentity) pushNotInProof_2
+#print axioms supportedPower
+#print axioms removeSlot
+end Arithmetic.WittCoordinateVanishing.Buchi06

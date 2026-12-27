@@ -1,0 +1,22 @@
+diff --git a/P/SmallPlaneModels/DifferentialsAndResidues/Canon2.lean b/P/SmallPlaneModels/DifferentialsAndResidues/Canon2.lean
+index 8ada459..2780f8a 100644
+--- a/P/SmallPlaneModels/DifferentialsAndResidues/Canon2.lean
++++ b/P/SmallPlaneModels/DifferentialsAndResidues/Canon2.lean
+@@ -185,7 +185,7 @@ theorem dualIdentity_2 {ω ω' : Dual k (submoduleValuationSubring k F)} {D : Dv
+   have d := le_abs_self D.degree
+   have d' := neg_abs_le D.degree
+   rw [canonicalHeights_2, botIdentity_4 (by simp [B]; omega), finrank_bot] at a
+-  obtain ⟨x, x₁, x₂⟩ := (Submodule.ne_bot_iff _).1 (L.ker_ne_bot_of_finrank_lt (by
++  obtain ⟨x, x₁, x₂⟩ := (Submodule.ne_bot_iff _).1 (LinearMap.ker_ne_bot_of_finrank_lt (K := k) (V := ↥(pImpl B) × ↥(pImpl B)) (V₂ := ↥(submoduleInProof_160 (D - B)).dualAnnihilator) (f := L) (by
+     rw [finrank_prod]
+     simp [B, canonicalHeights_2] at a b ⊢
+     omega))
+@@ -195,7 +195,7 @@ theorem dualIdentity_2 {ω ω' : Dual k (submoduleValuationSubring k F)} {D : Dv
+   refine ⟨-(x.1 / x.2), LinearMap.ext fun α => ?_⟩
+   have := LinearMap.congr_fun x₁ (x.2.1⁻¹ • α)
+   simp only [LinearMap.add_apply, dualIdentity_3, smul_inv_smul₀ g0Impl, smul_smul, LinearMap.zero_apply] at this
+-  rw [dualIdentity_3, neg_smul, map_neg, div_eq_mul_inv, neg_eq_of_add_eq_zero_right this]
++  rw [map_neg, LinearMap.neg_apply, dualIdentity_3, div_eq_mul_inv, neg_eq_of_add_eq_zero_right this]
+ 
+ theorem valuationSubringIdentity_2 : ∃ (ω : (valuationSubringInProof k F → F) →ₗ[k] k) (W : Dv k F), ValuationSubringConstKillKData ω W := by
+   classical

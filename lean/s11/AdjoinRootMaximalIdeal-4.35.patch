@@ -1,0 +1,39 @@
+diff --git a/P/Framework/PointHyperplaneModels/SL2Representations/AdjoinRootMaximalIdeal.lean b/P/Framework/PointHyperplaneModels/SL2Representations/AdjoinRootMaximalIdeal.lean
+--- a/P/Framework/PointHyperplaneModels/SL2Representations/AdjoinRootMaximalIdeal.lean
++++ b/P/Framework/PointHyperplaneModels/SL2Representations/AdjoinRootMaximalIdeal.lean
+@@ -10,6 +10,10 @@
+ open SubmoduleSystem BinaryForms Matrix
+ variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {O : M.Sub Unit}
+ 
++private theorem leTopInProof_smul (k : K) (f : subalgebraSubalgebraEnd_2 O) :
++    leTopInProof O (k • f) = k • leTopInProof O f := by
++  rw [Algebra.smul_def, Algebra.smul_def, map_mul, AlgHom.commutes]
++
+ namespace SubalgebraEndIdemSupportIdentityData_2
+ variable (G : SubalgebraEndIdemSupportIdentityData_2 M) (h : ∀ i, Stab (G.π i) O)
+ 
+@@ -31,7 +35,7 @@
+ 
+ theorem mapMulMapSmulEq (φ : ℤ → K) (hφ : Stab (G.instMulIdentityCard φ) O) : leTopInProof O ⟨G.instMulIdentityCard φ, hφ⟩ = (G.adjoinRootMaximalIdeal h).instMulIdentityCard φ := by
+   refine (G.adjoinRootMaximalIdeal h).fEqG fun i => ?_
+-  rw [mulIdentity_39, leTopIdentity_2, ← map_mul, ← map_smul]
++  rw [mulIdentity_39, leTopIdentity_2, ← map_mul, ← leTopInProof_smul]
+   exact congrArg _ (Subtype.ext (G.mulIdentity_39 φ i))
+ 
+ theorem iioIci {n : ℕ} (h₁ : G.oneLeFinrank n ≤ O) (h₂ : G.valuationStrictBound_2 (-n) ≤ O) : (G.adjoinRootMaximalIdeal h).lamInProof_5 n := by
+@@ -62,13 +66,13 @@
+     simp only [SubalgebraEndIdemSupportIdentityData_2.leTopIdentity_2, ← map_mul]
+     exact congrArg _ (Subtype.ext (S.hAddEqMul i l))
+   hAddEqPow α i l := by
+-    simp only [SubalgebraEndIdemSupportIdentityData_2.leTopIdentity_2, ← map_mul, ← map_smul]
++    simp only [SubalgebraEndIdemSupportIdentityData_2.leTopIdentity_2, ← map_mul, ← leTopInProof_smul]
+     exact congrArg _ (Subtype.ext (S.hAddEqPow α i l))
+   updateMembership α i j hij := by
+     simp only [SubalgebraEndIdemSupportIdentityData_2.leTopIdentity_2, ← map_mul]
+     exact (congrArg _ (Subtype.ext (S.updateMembership α i j hij))).trans (map_zero _)
+   hAddEqPow_2 β i l := by
+-    simp only [SubalgebraEndIdemSupportIdentityData_2.leTopIdentity_2, ← map_mul, ← map_smul]
++    simp only [SubalgebraEndIdemSupportIdentityData_2.leTopIdentity_2, ← map_mul, ← leTopInProof_smul]
+     exact congrArg _ (Subtype.ext (S.hAddEqPow_2 β i l))
+   hMulEqZero β i j hij := by
+     simp only [SubalgebraEndIdemSupportIdentityData_2.leTopIdentity_2, ← map_mul]

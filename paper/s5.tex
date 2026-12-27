@@ -1,0 +1,244 @@
+\section{Arithmetic data and one prime}\label{prime}
+The prime used in all three steps must be chosen only once. In particular,
+we cannot choose auxiliary divisors after seeing a component in characteristic
+$p$. We prepare a shift and a nonsingular Hankel matrix over $\Z$ that will
+work for every such component of bounded degree in the second coordinate.
+
+\subsection{Pair divisors}
+Reverse the window so $Y_4=H$, using convexity. The identity
+\[Y_i^2=(1-i/4)Y_0^2+(i/4)H^2-i(4-i)\]
+gives $Y_i\ge H/3$ for $i=1,\ldots,4$. If $Y_0=0$, then $H$ is even and $(H/2)^2-Y_1^2=3$, impossible at this height. Let $x=(T,S)$, $r=\log Y_0/h$ and $w_z=\log\max(1,|z|)/h$. Then $0\le r\le1$, $w_T=2r$, $w_S\le 2$ by $4S=H^2-T-16$.
+
+Assign each prime dividing $\prod_i Y_i$ to the unordered pair $\nu$ of indices with the two largest root valuations, breaking ties by index. For each $i\in\nu$ include that prime to its full valuation in $Y_i$ in the integer $d_{\nu i}$. Take empty products equal to one. The products $u_\nu=\prod_{i\in\nu}d_{\nu i}$ are coprime across distinct pairs. Within a pair the two factors need not be coprime. Write
+\[
+ M_i(x)=T+iS+i^2=Y_i^2,\qquad Y_i=d_{\nu i}h_{\nu i}\quad(i\in\nu).
+\]
+If the third largest valuation is $v$, taking the determinant of the
+columns $1,t,Y_t^2$ at the top three indices $i,j,l$ shows that the
+prime to the power $2v$ divides
+$|(j-i)(l-i)(l-j)|\in\{2,6,12,16\}$. Thus only the prime 2 can
+contribute to the three omitted valuations, and their sum is at most six.
+Consequently
+\[
+ 4+r-12/h\le\sum_\nu w_{u_\nu}\le5,
+\]
+where $4\log 3+6\log 2<12$. By Proposition~\ref{shortprop} we have
+$T\ne4$. Factoring $H^2-4Y_1^2=12-3T\ne0$ gives $T\ge H/4$.
+If $|S|<H/4$, then $Y_0>H/2$ and
+$|Y_1^2-Y_0^2|=|S+1|<H/2$, forcing $S=-1$. But then
+$Y_2^2-Y_0^2=2$, which is impossible.
+
+\subsection{A shift in the first coordinate}
+Fix $D=3002700430423764826139892154305384059<M/4$.
+Section~\ref{nef} will explain why a bound on the degree in $S$ alone
+suffices. Put $n'=24M$, $d'=4M$ and $E=\exp(4ch)$. We claim that
+for some $1\le i\le n'$,
+\[
+ t_0=T-i>H^{8/9},\qquad
+ t_0\nmid P(S)\quad
+ (0\ne P\in\Z[Y],\ \deg P\le 2D,\ \|P\|_\infty\le E),
+\]
+where the norm is the largest absolute coefficient. The size inequality
+holds for every shift, since $T\ge H/4$ and $8n'\le h$.
+Otherwise choose an offending polynomial $P_i$ at each shift. Impose
+\[
+ Q(i,Y)=P_i(Y)U_i(Y),\qquad
+ \deg_X Q,\deg_Y Q\le d',\qquad \deg U_i\le d'-2D .
+\]
+These are linear equations in a rectangular array of coefficients for
+$Q$ and the coefficients of the $U_i$. The numbers of rows and columns are
+\[
+ r'=n'(d'+1),\qquad s'=(d'+1)^2+n'(d'-2D+1).
+\]
+Here $s'-r'=(4M+1)^2-48MD>0$, and the entries have absolute value
+at most $\max((n')^{d'},E)$. Take a maximal nonsingular minor and one
+more column, using the signed maximal minors of this enlarged block for
+a kernel vector. This works on all rows by maximal rank; at rank zero
+take a coordinate vector. The resulting nonzero integral solution has
+$Q\ne0$, since $Q=0$ would force all $U_i=0$. By the determinant expansion,
+\[
+ \log\|Q\|_\infty\le r'(\log s'+d'\log n'+4ch)
+ \le L:=B_s^4(1+4ch),
+\]
+using $r'(s'+d'n')\le B_s^4$.
+
+Now every $T-i$ divides $Z=Q(T,S)$. In fact the product of $n'$
+consecutive factors divides $(n'-1)!\,Z$: induct on the length, use the
+two intervals omitting respectively the first and last factor, multiply
+each divisibility by its missing endpoint, and subtract. If $Z\ne0$, then
+\[
+ \tfrac89 n'h-\binom{n'}2\log n'
+ \le \log |Z|\le 16Mh+L+2\log(d'+1).
+\]
+This is impossible: $\binom{n'}2\log n'\le h$, $2\log(d'+1)\le h$
+and $L\le2h$. Thus $Q(T,S)=0$, contradicting
+Proposition~\ref{shortprop} since $\deg Q\le2d'=8M$.
+
+\subsection{Univariate moments}
+We give a finite Fourier argument for the simultaneous approximation
+needed here. It avoids any lattice transference theorem.
+
+\begin{lemma}[Simultaneous approximation on a cyclic group]\label{lem:cyclic}
+Let $l,t,s$ be positive integers and $z\in\Z^l$. Suppose that
+$t\mid b\cdot z$ and $\|b\|_\infty\le 2s$ imply $b=0$ for $b\in\Z^l$.
+For any $a\in\Z^l$ there are $u\in\Z$, $w\in\Z^l$ with
+\[
+ \|uz+tw-a\|_\infty\le 4lt/s.
+\]
+\end{lemma}
+\begin{proof}
+Put $\chi(v)=\exp(2\pi\mathrm i v/t)$ and
+$W(v)=\sum_{j=0}^{2s}c_j\chi(jv)$, where $c_j=\min(j+1,2s-j)$.
+The coefficients of $(1-\chi(v))W(v)$ are
+$b_j=c_j-c_{j-1}$ in the same index range, since $c_{2s}=0$ and
+we set $c_{-1}=0$. We have $\sum b_j^2\le3s$ and $\sum c_j^2\ge s^3/8$.
+Write $v_i=uz_i-a_i$.
+In the mean of $\prod_i|W(v_i)|^2$ over $u\bmod t$, only terms
+with identical multi-indices survive: their difference has sup norm
+at most $2s$, so this follows by character orthogonality and the
+hypothesis. The mean is $(\sum c_j^2)^l$. Inserting the factor
+$|1-\chi(v_i)|^2$ replaces one $\sum c_j^2$ by $\sum b_j^2$.
+Summing over $i$ and taking a weighted average therefore gives some
+$u$ with $\sum_i |1-\chi(v_i)|^2\le24l/s^2$.
+For the centered representative $v_i^*$ we have
+$4|v_i^*|/t\le |1-\chi(v_i)|$ by concavity of sine on $[0,\pi/2]$.
+This proves the asserted bound.
+\end{proof}
+
+Apply the lemma to $t=t_0$, $y=S$, $l=2D+1$ and
+$z=(1,y,\ldots,y^{2D})$ with $s=\lfloor E/2\rfloor$.
+The shift condition gives the hypothesis and also $E<t$ by considering
+the constant polynomial $t$. Thus $1\le s<t$ and $E\le4s$. Put
+$\rho=4lt/s$. For each coordinate $j$ take target
+$(\lfloor(l+1)\rho\rfloor+1)e_j$. The resulting vectors in
+$\Z z+t\Z^l$ form the rows of a strictly diagonally dominant matrix,
+hence are independent. Their entries have absolute value at most
+$(l+2)\rho+1\le l^l t/E$, since $4(4l(l+2)+1)\le l^l$ for this $l$.
+
+The polynomial $\det(v_{i+j})_{0\le i,j\le D}$ is nonzero since setting $v_D=1$ and all other entries zero gives an anti-diagonal permutation matrix. After the independent change of variables it is still nonzero and has degree $D+1$. By univariate interpolation in succession there is a combination of the independent vectors with coefficients in $\{0,\ldots,D+1\}$ giving a nonzero determinant $\Delta$. Therefore one obtains integers
+\[
+ v_j=u y^j+t w_j\quad(0\le j\le2D),\qquad
+ 0\le u<t,\quad |v_j|\le t\exp(-2ch),\quad |w_j|\le1+|y|^j,
+\]
+after reducing $u$ modulo $t$ and adjusting $w_j$ accordingly. Indeed
+the sup norm is at most $l^{l+1}(D+1)t/E$, and
+\[
+ \log(l^{l+1}(D+1))\le(2D+2)(2D+1)+D+1\le 2^{250}<2ch .
+\]
+The prime will be chosen to preserve $\Delta\ne0$.
+
+\subsection{Integer prime vanishing}
+We use the integer prime vanishing criterion
+(\texttt{cardConditionArithmetic\_2} in \cite{aac11}).
+Here $a$ bounds the numbers of labels, equations and divisor positions;
+$M$ denotes an exclusion integer only in this statement.
+For finite index sets $\iota,\kappa,\phi$ each of cardinality at most $a$,
+$0<a\le k$, $0<n\le k$, $s\le k$, put $J_0=Q=F(a,s,n,k)$.
+Take real $J\ge J_0$, integers $z_l$ for $l\in\iota$, integral
+polynomials $\rho_i$ for $i\in\kappa$, $u_{jf}$ for $0\le j<s$ and
+$f\in\phi$, natural exponents $g_{jf}$ and real weights
+$\tau_l,\gamma_j$. Write $\lambda(b)=\log\max(1,|b|)$.
+The hypotheses are:
+\par\smallskip\noindent$\bullet$ For all $l$, $\lambda(z_l)\le\tau_lJ$ and $\tau_l\le1/4$.
+\par\smallskip\noindent$\bullet$ Every $\rho_i$ has degree at most $k$, every coefficient $b$ satisfies $Q\lambda(b)\le J$, and $\rho_i(z)=0$.
+\par\smallskip\noindent$\bullet$ For each $0\le j<s$, every $u_{jf}$ satisfies the same degree and coefficient bounds, $g_{jf}\le k$, $u_{jf}(z)>0$ and $\lambda(u_{jf}(z))\le J/4$. The values at each fixed $j$ are pairwise coprime as $f$ varies. The inequalities are $0\le\gamma_j$ and $\gamma_j+1/k\le\sum_f g_{jf}\lambda(u_{jf}(z))/J$.
+\par\smallskip\noindent$\bullet$ $M\ne0$ and $\lambda(M)\le kJ$.
+
+Then there is one prime $p>k$ not dividing $M$ such that every member
+of the depth-$s$ null space defined below vanishes at the Witt evaluation
+of $z$. For $s=3$, $n=22$, the constant in this criterion is
+\[
+\begin{aligned}
+k'&=1000k^8,\quad c'=126a,\quad d=c'n,\qquad Z=2k'+2,\\
+U&=Z^{26d+50},\qquad E=Z^{24},\\
+v&=2\left\lfloor\sqrt{\lfloor\log_2(6d)\rfloor+1}\right\rfloor+3,\\
+W&=4\cdot2^{c'(\lfloor\log_2 n\rfloor+2)n^2v^2}
+       (128n^3v^2d^4E^4)^d,\\
+m&=(U+1)W^2,\\
+L&=\left((100m^3)^{200}3^{100n^2}\right)^{530(84n+94+2000)},\\
+F(a,3,n,k)&=\left(10^4k^8\left((L+1)U+1\right)\right)^2.
+\end{aligned}
+\]
+Here $126=(4s+2)(2s+3)$, $26d+50=(4s+14)d+10(s+2)$,
+$24=4s+12$, and $\max(n,10,2000)=2000$.
+
+\subsection{The spaces in the criterion}
+Work over $\overline{\F}_p$ with Witt vectors of length $n$ and put
+$P=p^{n-1}$. The ambient scalar polynomial ring has slot variables
+$Z_{lj}$, $0\le j<n$. A monomial of exponent array $I$ has normalized
+degree $\sum_{lj}p^jI_{lj}/P$, and its $\tau$-weight inserts
+the factor $\tau_l$ into each summand. Bounds on polynomials apply
+monomial by monomial. Write $\cD_u$ for the space of normalized
+degree at most $u$. Evaluate $\rho_i$ by Witt operations to get vectors
+$r_i$. The discrepancy space $\cA$ is the span of the products of their
+slots whose degree \emph{before} substitution, with each discrepancy slot
+$j$ assigned degree $p^j/P$, lies in $[1,k]$. In particular
+$r_{i0}^P\in\cA$. It need not be an ideal.
+
+The scalar representative of an integral polynomial $u$ in the
+criterion is $u(Z_0^P)$, with coefficients reduced modulo $p$ and
+ordinary operations on powered base slots. We call such coordinates
+ordinary. At the evaluation given by the integer homomorphism to Witt
+vectors, the base slots reduce modulo $p$ and their $P$th powers have
+the same values.
+
+Start with the zero space. At step $j+1$ add to the previous space
+$N_j$ the subspace of $F\in\cD_k$ of $\tau$-weight at most
+$\gamma_j$ satisfying, separately for every $f$,
+\[
+ F\in\big(\langle U_{jf}\rangle+\cA+N_j\big)\cD_k,\qquad
+ U_{jf}=u_{jf}(Z_0^P)^{g_{jf}}.
+\]
+Products of spaces mean linear spans of products. In particular, a
+multiplier must obey its own degree bound. We use $N_0$ also for a
+numerical exponent below; the initial space will always be written
+as $0$.
+
+\subsection{The three tests}
+Take $n=22$, $s=3$, $A=2^{200}$, $\sigma=0.801880$ and
+$b=\lfloor\sigma A\rfloor-24$. The labels are
+\[
+ T,S,t_0,u;\quad Y_i;\quad d_{\nu i},h_{\nu i}\ (i\in\nu);
+ \quad v_j,w_j\ (0\le j\le2D).
+\]
+There are $51+4D$ labels and $27+2D$ equations: the shift, the five
+square equations, the twenty factorizations of roots, and the
+$2D+1$ moment equations. We retain the convenient common upper bound
+$a=71+4D$. The subscripted moment quotients $w_j$ do not denote costs.
+
+Set $M_1=8(D+2)^2$ and $J=16M_1h$. Take $\tau_z=w_zh/J$.
+We measure cost in units of $h/J$, so each label contributes its
+normalized degree times $w_z$ and a cap $C'$ means $\gamma=C'h/J$.
+Use the exclusion integer
+\[
+ TS t_0\Delta\prod_i Y_i\ne0 .
+\]
+Its log absolute value is at most
+$(12+3(D+1))h+\log((D+1)!)<kJ$, by expanding the determinant.
+All label weights $w_z$ are at most $4M_1$ by the moment estimates,
+so $\tau_z\le1/4$. The equation degrees are at most $2D+1$ and
+the log-plus of every coefficient is at most $\log(24M)<16M_1$.
+Thus $h>F_{\rm AAC}:=F(71+4D,3,22,k)$, verified in
+Section~\ref{last}, suffices for both the threshold and coefficient
+conditions.
+
+Use ten positions, padding the last two tests by units.
+\begin{enumerate}
+\item Take the ten pair divisors $u_\nu$, each to exponent $b$.
+The cap is $b\sum_\nu w_{u_\nu}-1$.
+\item Use $t_0$ to exponent $g_0=N_0-2R^2+1$, where
+\[
+ N_0=R^4/c,\quad w=\log(t_0)/h,\quad
+ \text{cap}=N_0(w-c)+4R^2 .
+\]
+Since $8/9<w\le2$, the difference between $g_0w$ and this cap
+is at least $R^4-10R^2>1$.
+\item Choose the sign of $TS$ giving positive value. Use this divisor
+to exponent $K=R^{80}/c$ with cap $K(w_T+w_S)-1$.
+\end{enumerate}
+All caps are nonnegative, all exponents are below $k$, and the
+positive divisor values have log at most $4h\le J/4$.
+The pair products are coprime across positions by construction.
+One unit of slack suffices since $16M_1<k$. Fix the resulting
+prime $p>k$ for all three tests and put $P=p^{21}$.
+

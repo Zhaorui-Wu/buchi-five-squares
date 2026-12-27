@@ -1,0 +1,561 @@
+\clearpage
+\section{The short-relation alternative}\label{short}
+Set
+\[
+\begin{aligned}
+ M&=1500817361548655254536905144482021033383991463864258455627,\\
+ B_s&=2^{194},\quad B=256 M,\quad
+ K_0=252\lceil\log_2 B\rceil+2\cdot10^9\lceil\log_2(24000B)\rceil,\\
+ C_0&=12+4\cdot194+K_0=426000050684,\quad c=2^{-C_0}.
+\end{aligned}
+\]
+\begin{proposition}\label{shortprop}
+For a nontrivial integer quintuple with $H\ge T_3(216)$, there is no nonzero $P\in\Z[T,S]$ of total degree at most $8M$ vanishing at our point with log maximum coefficient at most $B_s^4(1+4ch)$.
+\end{proposition}
+The argument occupies the present section and the next two. The small coefficient of $h$ matters: none of the curve estimates will be used merely as a finiteness theorem. We use the four strict lower bounds on $\log_2 h$ given by
+\[
+\begin{gathered}
+ K_0+\max(3\lceil\log_2(16M)\rceil,4\cdot194+3)+14,\\
+ 4\cdot10^{16}\lceil\log_2(24000 B)\rceil+10,\\
+ (4\cdot10^{16}+10)\lceil\log_2(15B)\rceil,\\
+ 2^{210}+\lceil\log_2(24 B)\rceil+10 .
+\end{gathered}
+\]
+Indeed $\log_2 h\ge 2^{216}+\log_2(\log 2)>2^{216}-1$. Also $32B_s^4c\,2^{K_0}=1/128$. For later use put $R=2^{2048}$ and $k=R^{100}/c$, so $ch>R^{200}$.
+
+In particular $T\ne4$ follows from Proposition~\ref{shortprop} by
+taking $P=T-4$.
+\subsection{Projection with controlled height}
+Assume such a relation exists. Through the projection and eliminant estimates, let $R'=8M$, $B'=B_s^4(1+4ch)$ and $m=2R'$. Write $D'=16m=B$. We distinguish the degree ceiling $B$ from the degree of an actual plane component.
+Replace the roots by their absolute values. Write $X=Y_0$ and $Y=Y_1$. For a relation $P$ in Proposition~\ref{shortprop}, form
+\[
+ A(X,Y)=P(X^2,Y^2-X^2-1).
+\]
+The substitution is injective. First make an invertible affine change of the two variables, then substitute their squares. With $m=2R'$ one has
+\[
+ \deg A\le m,\qquad
+ \log\|A\|_1\le B'+2\log(R'+1)+R'\log 3\le B'+3m,
+\]
+where $\|\cdot\|_1$ is the sum of absolute coefficients.
+
+Use the degree-eight surface defined by the window equations in projective coordinates $[w:Y_0:\cdots:Y_4]$, given by the three second differences of the squares equal to $2w^2$. On $w=1$ the map to $(X,Y)$ is finite and dominant, with the other three roots satisfying
+\[
+ Y_i^2=f_i=(1-i)X^2+iY^2+i(i-1),\qquad i=2,3,4.
+\]
+The equations are monic in the three other roots, so the preimage of $A=0$ has curve components, and $A$ does not vanish identically on the surface. Choose a reduced irreducible curve over $\mathbb Q$ through our point in this section and denote its projective closure by $C$. Its degree $d$ is at most $8m$ by B\'ezout. It cannot be a signed consecutive line since its given point is nonconsecutive.
+
+
+Call the geometric points on the normalization above $w=0$ the
+boundary branches, and their images in the five root coordinates the
+boundary images. The divisor of $w$ has degree $d$. At a boundary
+image the five squares are in arithmetic progression, not all zero;
+thus at most one root vanishes. Choose $x=X$ or $Y$ nonzero at one
+such image; $x/w$ has a pole there and is therefore nonconstant. Write
+$y$ for the other coordinate, interchanging the arguments in $A,f_i$
+if necessary. We write affine functions without their denominator $w$.
+Put
+\[
+ U=8(8m)^2+10,\qquad C_*=U^4,\qquad Z=\sum_{i=0}^4 t^i Y_i.
+\]
+
+We may choose $1\le t\le U$ integral so that $x,Z$ generate $\Q(C)$,
+$Z$ is nonzero at every boundary image, and $x/Z$ separates all
+distinct boundary images with $x\ne0$. In fact $[\Q(C):\Q(x)]\le d$
+by hyperplane intersection. For every pair of distinct embeddings over
+$\Q(x)$ the equality of the two values of $Z$ excludes at most four $t$,
+as the five root functions generate the field. A boundary image
+excludes at most four more, and a pair with $x\ne0$ excludes at most
+four by normalizing both coordinate vectors at $x$. The total is at
+most $4(2\binom d2+d)<U$. Consequently $[w:x:Z]$ defines a finite
+birational projection onto its image. At the integral point
+$|x|\le H\le Z$ by nonnegativity.
+
+\subsection{Coefficient estimate}
+
+Let $V(x,y,Z)$ be the product of the eight expressions
+\[
+ Z-X-tY-\sum_{i=2}^4 t^i\epsilon_i\sqrt{f_i}
+\]
+over the independent signs, reducing even powers by the equations. This is monic in $Z$ and has total degree at most eight. Each $f_i$ has coefficient sum at most 19, so charging each radical a factor 5 gives $\|V\|_1\le(1+17 C_*)^8$. The eliminant $J=\operatorname{Res}_y(A,V)$ is nonzero, since over $\mathbb Q(x)$ the roots of $A$ are algebraic and $V$ remains monic in the independent variable $Z$. The polynomial $A$ depends on $y$ because $x$ is nonconstant on $C$.
+
+In the Sylvester matrix there are at most eight rows from $A$ and at most $m$ from $V$. In particular, putting $D'=16m$,
+\[
+ \deg J\le D',\qquad
+ \|J\|_1\le W=(m+8)!\exp(8B'+24m)(1+17 C_*)^{8m}. \tag{P}
+\]
+The coefficient of $B'$ in $\log W$ is independent of $m$. The primitive irreducible equation $F(x,Z)$ of the projected curve divides $J$ over the integers by Gauss's lemma. The substitution $(x,Z)=(v,v^{D'+1})$ preserves its individual coefficients. The univariate degree is at most $(D'+1)^2$, the Mahler measure is at most $W$ by multiplicativity and the specialized complementary factor having measure at least one, and the binomial coefficient bound gives
+\[
+ \log\max|\operatorname{coeff} F|\le L=(D'+1)^2\log2+\log W.
+\]
+Here and below the maximum concerns all coefficients of $F$. For $m\ge2^{21}$,
+\[
+ U\le513m^2,\quad \log(1+17 C_*)\le40\log m,\quad
+ \log((m+8)!)\le4m\log m,\quad (D'+1)^2\log2\le201m^2 .
+\]
+
+Since $201m^2+324m^2+24m+1+3(16m)^2\le m^3$, we obtain, with a
+reserve for an additional linear change of coordinates,
+\begin{equation}\label{eq:projection-room}
+ 1+\log\|F\|_\infty+3B^2\le \cL:=(16M)^3+8B_s^4+32B_s^4ch.
+\end{equation}
+The bounds on $\log_2 h$ give
+\[
+ B^{45}(\cL+1)<h,\qquad
+ (15B)^{2\cdot10^9}\cL+(15B)^{4\cdot10^{16}}<h:
+\]
+indeed $2^{K_0}\cL<h/64$ by the first bound and the slope $1/128$,
+and $(24000 B)^{4\cdot10^{16}}<h/1024$ by the second.
+
+\subsection{Regularity and genus}
+The coordinate $Z$ has a pole, so $F$ depends on $x$. If $F_x$
+vanishes at our point, its $Z$-coordinate is a root of
+$\operatorname{Res}_x(F,F_x)\ne0$, by irreducibility in characteristic
+zero. Its Sylvester matrix has size at most $2B$, with entry coefficient
+sums at most $B(B+1)e^{\cL}$. Expanding the determinant and using the
+integer polynomial root bound gives $\log Z\le B^{10}(\cL+1)$, a
+contradiction. Thus the integral point is smooth and lifts uniquely to
+the normalization. Also $F$ is absolutely irreducible: otherwise all
+its conjugate components would contain this rational point, making it
+singular.
+
+For geometric genus at least two we use the following result of \cite{aac11}: for an absolutely irreducible plane polynomial over $\Q$ of degree at most $b$ whose geometric function field has genus at least two, a rational affine zero satisfies
+\begin{equation}\label{mordell}
+\max(h_{\rm abs}(x),h_{\rm abs}(y))\le (15b)^{2\cdot10^9}(1+\eta)+(15b)^{4\cdot10^{16}},
+\end{equation}
+where $\eta$ bounds the absolute logarithmic heights of its individual coefficients. Here the distinguished first function is transcendental and the two coordinates generate the field. Take the coordinates $(x,Z)$, $b=B$ and $\eta=\cL-1$.
+The left side is at least $\log Z\ge h$, which rules out this case.
+Hence the normalization has genus zero or one.
+
+\subsection{An integral Runge estimate}
+Here is the quantitative separation argument we use. It works on the
+original projection and does not require expansions of its branches.
+
+\begin{lemma}[One orbit at large height]\label{lem:runge}
+Let $B\ge100$, $\ell\ge1$, and let $F\in\Z[x,Z]$ be irreducible
+of total degree $a\le B$ with $\deg_x F>0$ and
+$1+\log\|F\|_\infty\le\ell$. If $F$ has an integral zero with
+$|x|\le Z$ and $\log Z>B^{45}\ell$, all projective zeros of its
+leading form belong to a single Galois orbit.
+\end{lemma}
+\begin{proof}
+Otherwise partition the irreducible factors of the leading form, keeping
+all copies of each together, to write it as $GJ$ for coprime integral
+binary forms of positive degrees $g,j$. Each of $G,J,F$ has coefficient
+sum at most $\exp(B^5\ell)$: for the factors use the substitution and
+Mahler bound above on the leading form, then sum over its monomials.
+
+The linear map $(P,Q)\mapsto PG+QJ$ from forms of degrees $j-1,g-1$
+to forms of degree $a-1$ is an isomorphism over $\Q$ by coprimality.
+Its adjugate therefore expresses a nonzero integer multiple of $Z^{a-1}$
+in this way, with each coefficient at most
+$a!\exp(aB^5\ell)$ in absolute value. Evaluating and using $|x|\le Z$,
+after interchange we have
+\[
+ |J(x,Z)|\ge Z^j\exp(-B^{10}\ell).
+\]
+
+Put $m_0=a^2$ and $r=m_0+1$. We seek $U,V\in\Q[x,Z]$ with
+\[
+ F\nmid U,\qquad \deg U\le m_0,\qquad
+ \deg V\le m_0+rj,\qquad \deg(J^rU-FV)<rj .
+\]
+Start with $E_0=U$ of degree at most $m_0$. If $\deg E_i\le
+k_i=m_0+i(j-1)$, impose that its degree-$k_i$ part be $G W_i$.
+This costs at most $g$ linear conditions; $W_i$ is then linear in
+the surviving parameters. Take $E_{i+1}=JE_i-FW_i$ of degree at most
+$k_{i+1}$. After $r$ steps $k_r=rj-1$ and the stated bound on $V$
+follows by expanding the recursion. Since
+\[
+ \binom{m_0+2}{2}-rg>\binom{m_0-a+2}{2},
+\]
+the surviving $U$ cannot all be multiples of $F$.
+
+For integral size control, return to the single system in the
+coefficients of $U,V$ given by killing all terms of degree at least $rj$
+in $J^rU-FV$. There are at most $B^{11}$ unknowns, with entries bounded
+by $\exp((r+1)B^5\ell)$. Choose a nonsingular minor of maximal rank
+$q$, and successively set one free coordinate to its determinant and the
+others to zero. Cramer's rule yields a spanning family over $\Q$
+of integral solutions with coefficient sums at most
+$B^{11}q!\exp(q(r+1)B^5\ell)\le\exp(B^{30}\ell)$.
+At least one has $F\nmid U$. Evaluating its error polynomial gives
+\[
+ |U(x,Z)|\le
+ \frac{(\|J\|_1^r\|U\|_1+\|F\|_1\|V\|_1)Z^{rj-1}}
+      {Z^{rj}\exp(-rB^{10}\ell)}
+ \le \frac{\exp(B^{31}\ell)}{Z}<1.
+\]
+Hence $U(x,Z)=0$. Yet $\operatorname{Res}_x(F,U)$ is a nonzero
+integer polynomial in $Z$ by Gauss's lemma. Its coefficient sum is
+at most $(a+m_0)!\exp((a+m_0)B^{30}\ell)$ by determinant expansion.
+The root bound contradicts $\log Z>B^{45}\ell$.
+\end{proof}
+
+Apply the lemma with $\ell=\cL$. Every zero at infinity is hit by the
+normalization, since the projection is proper and onto. Its coordinates
+are $[x:Z]$ with $Z\ne0$, and at least one has $x\ne0$. By conjugacy
+all do. Our choice of projection now identifies the set of boundary
+images equivariantly with this single orbit. We will need its cardinality,
+not the number of branches counted with multiplicity.
+
+\subsection{The four-coordinate boundary test}\label{boundary}
+\begin{proposition}\label{prop:fourboundary}
+Let $C$ be a geometrically integral curve over $\Q$ on the projective
+five-square surface, not contained in $w=0$ and not a signed line
+$Y_i=s_i(v+iw)$, $s_i=\pm1$. If its boundary images form one
+Galois orbit, that orbit contains at least three points.
+\end{proposition}
+
+We prove the proposition in the remainder of this section. The test
+uses four coordinates at a time, but the last contradiction will
+require two different omissions. Count geometric points throughout.
+We work with the normalization of $C$ and
+pull back its basepoint-free coordinates $[w:y_0:\ldots:y_4]$. Their
+common line bundle has positive degree $d$. The squares have the form
+$y_i^2=u+i v+i^2 w^2$. The curve is not a sign line. For any four-index
+set $I$, the selected $w,y_i$ remain basepoint-free (at infinity at most
+one entry vanishes). They cannot lie on a sign line: the missing square
+would then force the remaining coordinate too.
+
+\paragraph{Contacts with signed lines.}
+For four or five indices and a sign assignment $s$, put $b_i=s_i y_i-iw$.
+Let $h_s$ be the degree of the common zero divisor of $b_j-b_i$, i.e.
+sum the minimum orders over the curve. Use a local trivialization at
+each point. No pair difference vanishes identically: equality for two
+indices determines $u,v$ and forces all the other signed roots. For
+any fixed pair of signs one has
+\begin{equation}\label{eq:four1}
+                  \sum_{s\ {\rm extending\ the\ pair}} h_s=d.
+\end{equation}
+Indeed, at a zero of $b_j-b_i$ of order $n>0$, put $b=b_i$. Then
+\[
+ y_k^2-(b+kw)^2=\frac{k-i}{j-i}(b_j-b_i)(s_j y_j+b+jw).
+\]
+At most one predicted root $b+kw$ vanishes in the residue field (otherwise
+all coordinates would vanish). For each remaining nonvanishing root there
+is a unique matching sign to order at least $n$. If a remaining root
+vanishes, the other factor on the right is a unit, and the orders of its
+two sign choices sum to $n$. This proves \eqref{eq:four1}, including intersections.
+The identical argument shows that four-index counts are sums of the two
+extensions to five: use a pair attaining the minimum order. If that
+minimum is zero the claim is immediate.
+
+Fix four indices $I$ and a reference sign $s$. Write $N(s)$ for the
+four single flips and the full reversal of signs $-s$. Then
+\begin{equation}\label{eq:four2}
+             3h_s+\sum_{t\in N(s)}h_t=2d.
+\end{equation}
+Indeed take twice the sum of the six pair identities matching $s$,
+plus the six matching $-s$, minus three times the total $\sum h_t=4d$.
+The result is three times the claimed identity.
+
+\paragraph{Projecting a quartet to a cubic.}
+Let $E_I$ be the smooth projective four-root curve at infinity
+($y_i^2=u+i v$). It has genus one: two independent square relations have
+Jacobian rank two, and over the ratio of $u,v$ the three square classes
+$(u+jv)/(u+iv)$ are independent by their distinct simple zeros. The degree
+eight map has four branch values with four points of index two each; or
+use the genus of a smooth intersection of two quadrics. Temporarily write $H$ for
+its degree-four hyperplane class and $P_t$ for the sign point ($P_t=P_{-t}$).
+
+For the projection take $i\in I$, write $r_j=j-i$,
+$u_i=s_i y_i$, and put $z_j=(s_j y_j-u_i)/r_j-w$ for $j\ne i$.
+These three coordinates project the curve to the plane after their
+common divisor is removed; that divisor has degree $h_s$. On $E_I$ this
+is the complete plane embedding $|H-P_s|$: three independent sections
+after removing the simple base point, degree three on a genus-one curve.
+Thus its image is a smooth cubic. The following calculation accounts for
+the extra intersection points, without computing an intersection matrix.
+
+Subtracting the square equations shows that for $b=v+2iw^2-2u_i w$ we have
+\[
+        b-2z_j u_i-2r_j z_j w=r_j z_j^2 .
+\]
+Locally in this argument put $Q=\det(1,-2z,-2rz)$ (columns)
+and $B=\det(1,-2z,rz^2)$.
+Cramer's identity gives $B(z)=wQ(z)$. The cubic $B$ is not the zero
+polynomial (one coordinate zero and two indeterminates suffice), so it
+defines the plane image of $E_I$. Write $q=z/\pi^h$ locally, where $h$
+is the local contact with $s$ and $\pi$ a uniformizer. Adjugating the
+same system for both $u_i,w$ gives $Q(z)$ of order at least $3h$
+when $h>0$, since one of them is a unit. More precisely, each neighbour
+$t$ with positive contact $n_t$ gives $q$ congruent to the projected
+point $P_t$ modulo $\pi^{n_t}$:
+
+\begin{itemize}
+\item For a single flip at $j$ use a pivot $i\ne j$ (a pivot change is an
+  invertible constant linear change of the three differences).
+  If $h=0$ the direction is the $j$-axis, by the definition of contact.
+  If $h>0$, the predicted $j$-root vanishes and all others are units.
+  Then $z_j$ has order at least $h$, $2u_i+2r_j w+r_j z_j$
+  has order at least $n_t$, hence $b$ has order at least $h+n_t$.
+  Both other $z$'s have order at least $h+n_t$ as their complementary
+  factors are units. The direction after division is again the $j$-axis.
+\item For $t=-s$, all $z_j+2w$ have order at least $n_t$. When $h=0$
+  this gives the diagonal direction. When $h>0$, $w$ vanishes and
+  $u_i$ is a unit. Subtracting the common-$b$ equations gives
+  $2u_i(z_j-z_k)=r_k z_k(z_k+2w)-r_j z_j(z_j+2w)$, hence
+  $\operatorname{ord}(z_j-z_k)\ge h+n_t$. This is the same diagonal
+  direction, the image at $P_s$ by the first-order expansion of
+  the four square roots on $E_I$.
+\end{itemize}
+
+Distinct neighbours project to distinct points. To see $Q(z)$ is not
+identically zero, work at the generic point. No $z_j$ is zero. Otherwise
+two signed roots already force a sign line. If $Q=0$ then $1/z_j$
+is affine in $r_j$, say $\alpha+\beta r_j$. By the equations $r_j z_j$
+is affine too. Multiplying out at the three distinct $r_j$ forces
+$\alpha\beta=0$. For constant $z_j$ the equations give $z_j=-2w$;
+for constant $r_j z_j$ they give $r_j z_j=-2u_i$. Both give sign
+lines, impossible.
+
+At these directions $Q$ and both cubic Cramer numerators vanish:
+for a single flip use the axis in the indicated pivot; for the diagonal
+use proportional columns. (For a flip at the pivot the direction is
+$z_j\propto1/r_j$, giving the same vanishing.) Thus $Q(z)$ has order
+at least $3h+\sum n_t$: when $h>0$ use the cubic numerator of whichever
+of $u_i,w$ is a unit and the congruence just proved; when $h=0$ use
+$Q(q)$ directly. Its total zero degree is $2d$, so \eqref{eq:four2} makes every bound
+exact. Consequently
+\[
+             \operatorname{ord} B(q)=\operatorname{ord} w+\sum n_t.
+\]
+At a zero of $w$ with $h=0$ the projected boundary image is immediate.
+If also $h>0$, then $z_j+2w$ vanishes for every $j$, so the
+neighbour $-s$ has positive contact and the image is the diagonal.
+In particular
+a simultaneous contribution lands at the same point. The projected
+curve is not constant: the computed divisor is nonempty but $B(q)$ is
+not identically zero.
+
+Let $D_I$ be the degree-$d$ sum of the boundary images on $E_I$ counted
+with orders of $w$. Put $k_0=d-h_s$. Restrict to the cubic
+a degree-$k_0$ equation for the image of the normalization under $q$,
+counting the mapping degree. The resulting divisor identity is
+\begin{equation}\label{eq:four3}
+             D_I+\sum_{t\in N(s)} h_t P_t
+              \sim (d-h_s)(H-P_s).
+\end{equation}
+
+Here is a determinant justification, to make explicit why multiple
+branches over the same image contribute additively. Let $\mathcal A$
+be the line bundle of the three differences after removal of their
+fixed divisor; its degree is $k_0>0$. Choose a basis $q_0,q_1,q_2$ of
+the plane coordinates with $q_0,q_1$ having no common zero on the
+normalization. Take a line bundle $\mathcal N$ with
+$H^0(\mathcal N)=H^1(\mathcal N)=0$. To obtain it, start with a
+divisor of sufficiently large degree $m'$ on the normalization of genus
+$g$. Its space of sections has dimension $m'+1-g$. As long as a
+nonzero section remains, subtract a point where it is nonzero. Each
+step lowers the dimension by exactly one; at degree $g-1$ both
+vanishings follow by Riemann--Roch.
+Multiplication by $q_0,q_1$ identifies two copies of
+$H^0(\mathcal N\otimes\mathcal A)$ with
+$H^0(\mathcal N\otimes\mathcal A^2)$ by the base-point-free pencil
+sequence. The first space has dimension $k_0$ by Riemann--Roch and
+$H^1(\mathcal N\otimes\mathcal A)=0$.
+Thus multiplication by $q_2$ is represented by two $k_0$-square
+matrices $A_0,A_1$. The form
+\[
+ D(X)=\det(X_2 I-X_0 A_0-X_1 A_1)
+\]
+is monic in $X_2$. For a general fiber of $[q_0:q_1]$, evaluation at
+its $k_0$ points gives an isomorphism on
+$H^0(\mathcal N\otimes\mathcal A)$ by the same vanishing for
+$\mathcal N$. The corresponding eigenvalues are precisely the values
+of $q_2/q_0$ in the chart $X_0=1$. Hence $D$ is the equation of the
+image raised to the mapping degree, by comparison on general fibers.
+It does not contain the cubic. The local length of its restriction
+to the smooth cubic is the sum of the computed intersection orders:
+for the reduced image, passing to its normalization preserves the length
+because multiplication by the cubic has kernel and cokernel of equal
+length on the finite-length normalization quotient; pullback to the
+source multiplies by the mapping degree. This proves \eqref{eq:four3},
+including coincident images and tangencies.
+
+\paragraph{Three elliptic quotients.}
+In the next calculations $k,c,e,T,B,H$ are local symbols, unrelated
+to the parameters of Proposition~\ref{shortprop}. Up to translating
+or reversing the indices, the four-index sets $0,i,j,b$ ($0<i<j<b$)
+give the following table:
+\[
+\begin{array}{c|rrrrr}
+ I & b& k&c&e&l\\ \hline
+ 0123&3&2&1&4&6\\
+ 0134&4&3&1&9&12\\
+ 0124&4&6&2&6&24
+\end{array}
+\quad
+\begin{aligned}
+ E&:\ y^2=x(x+c)(x+e),\\
+ E_I\longrightarrow E:\quad
+ x&=k(y_0/y_b)^2,\qquad y=l y_0 y_i y_j/y_b^3 .
+\end{aligned}
+\]
+The formulas follow from $x+c=(k+c)(y_i/y_b)^2$ and the corresponding
+identity for $j,e$. They extend across poles on the smooth curves. The
+images of the sign points are $\chi(s)T$ for $T=(k,l)$ and
+$\chi(s)=\prod_{i\in I}s_i$. The image of a hyperplane divisor has
+group sum zero: take $y_i=y_j$ for two distinct indices, giving the
+four sign points with this equality and balanced products.
+Pushforward respects linear equivalence by the field norm. Using \eqref{eq:four2}
+in \eqref{eq:four3}, the sum of the images in $D_I$ is
+\begin{equation}\label{eq:four4}
+                      nT,\qquad n=\chi(s)(d-2h_s-2h_{-s}).
+\end{equation}
+For the first two rows $2T=(0,0)$. For the last row $T$ has infinite
+order as proved below. Thus in that row $n$ is independent of $s$, and
+using signs of both products gives $-d\le n\le d$.
+
+
+\paragraph{A small rational height test.}
+Write $h(P)=\log\max(|A|,|B|)$ for coprime projective $x=[A:B]$,
+including infinity. The duplication pair is
+\[
+   U=(A^2-ceB^2)^2,\qquad V=4AB(A+cB)(A+eB).
+\]
+Its common divisor divides $4(ce)^2(e-c)^2\le20736$ by
+$\gcd(U,B)=1$ and the identity
+\[
+\begin{aligned}
+ 4(ce)^2(e-c)^2 B^7
+  &= B(-12A^2-8(c+e)AB+4(e-c)^2B^2)U\\
+  &\quad +(3A^3-(c+e)A^2B-5ceAB^2+2ce(c+e)B^3)V .
+\end{aligned}
+\]
+For $x\ge0$ or infinity, writing $H=H(P)=\exp h(P)$,
+\[
+               H^4/2\le\max(|U|,|V|)\le169 H^4.
+\]
+For the lower bound use $U$ on $[0,1]$ and $[8,\infty]$, and $V$ on
+$[1,8]$. This range is stable under doubling. In general $h(2P)=
+4h(P)+O(1)$ follows by compactness since the pair has no common
+projective zero. Hence $\lambda(P)=\lim 4^{-n}h(2^n P)$ exists and,
+on the nonnegative range,
+\[
+ h(P)-\tfrac13\log(41472)\le\lambda(P)\le h(P)+\tfrac13\log169 .
+\]
+Only the quadratic law $\lambda(mP)=m^2\lambda(P)$ is needed. For
+completeness, for distinct finite abscissas $u,v$ the abscissas of
+$P\pm Q$ are the roots of the binary quadratic with coefficients
+\[
+ (u-v)^2,\quad -2((u+v)(uv+ce)+2(c+e)uv),\quad(uv-ce)^2 .
+\]
+This follows by the chord formula. Clearing both denominators gives
+a quadratic of coefficient size $O(\exp(2h(P)+2h(Q)))$. Its primitive
+integer linear factors have product of max norms at most twice this
+bound (Gauss and the middle coefficient in the opposite-dominance case).
+Thus $h(P+Q)+h(P-Q)\le2h(P)+2h(Q)+O(1)$; equal abscissas and infinity
+follow directly by duplication. Double repeatedly and pass to the limit.
+Applying the resulting inequality to $P+Q,P-Q$ and using doubling gives
+the reverse inequality. The quadratic law follows by induction.
+
+For the last row $x(2T)=1/4$, $x(4T)=36481/3600$; hence
+$0<\lambda(T)<\log 3$ from the estimates at $4T$ divided by 16
+($36481^3\cdot169<3^{48}$). In particular $T$ is not torsion. In any
+row, if a rational point $P$ with $x(P)\ge0$ is torsion or satisfies $dP=nT$ with
+$|n|\le d$, the nonnegative-abscissa estimate gives
+$H(P)<3\sqrt[3]{41472}<105$.
+
+Suppose the quartet is projectively rational and its image $P$
+satisfies the preceding height bound. Necessarily $y_b\ne0$:
+otherwise the squared ratios of the remaining terms include a nonsquare
+(e.g. $b/(b-1)$). Write $|y_0/y_b|=a/b'$ in lowest terms.
+Then $H(P)=\max(k a^2,b'^2)/\gcd(k,b'^2)$, so $a^2<105$ and
+$b'^2<105\gcd(6,b'^2)$. Both
+$(k+c)(ka^2+cb'^2)$ and $(k+e)(ka^2+eb'^2)$ are integral squares.
+This forces $a=b'$. We give reproducible finite checks for this
+assertion and a second test needed below. In the pseudocode
+$\operatorname{sq}(n)$ means $\lfloor\sqrt n\rfloor^2=n$
+using the integer square root.
+\[
+\begin{array}{l}
+ \text{For each row and every }0\le a\le10,\ 1\le b'\le25:\\
+ \quad\text{if } b'^2<105\gcd(6,b'^2)
+ \text{ and both square tests hold, record }a-b'.\\
+ \quad\text{The set recorded for each row is }\{0\}.\\[2pt]
+ \text{For every }0\le a\le10,\ 1\le b'\le10:\\
+ \quad\text{if }\operatorname{sq}(a^2+b'^2)\text{ and }
+ \operatorname{sq}(a^2+4b'^2),\text{ record }a.\\
+ \quad\text{The set recorded is }\{0\}.
+\end{array}
+\]
+The second test implies that a finite rational torsion point on
+the first row with $x,x+1,x+4$ all rational squares has $x=0$:
+write $x=(a/b')^2$ in lowest terms and use $H(P)<105$.
+
+\paragraph{The trace on consecutive quartets.}
+Suppose now that the orbit has size at most two. Its coordinates,
+normalized at any nonzero entry, belong to $\Q$ or a quadratic field;
+write a bar for the identity or conjugation, respectively.
+First suppose the boundary squares have nonzero common difference $v$,
+and write $t=u/v$. For a consecutive quartet starting at index
+$i=0,1$, set $t'=t+i$. We claim
+\[
+ \overline{t'}=t'\qquad\text{or}\qquad \overline{t'}=-3-t'.
+\]
+If $t'+3=0$ this is immediate. Otherwise in the first row of the table
+the abscissa of its image $P$ is $x=2t'/(t'+3)$; if $x=\bar x$
+the claim follows. Suppose $x\ne\bar x$. Apply conjugation and add in
+\eqref{eq:four4}: every boundary branch contributes its multiplicity
+times $P+\bar P$, irrespective of which conjugate it maps to.
+Consequently $d(P+\bar P)=2nT$, so $P+\bar P$ is rational torsion.
+
+The secant through $P,\bar P$ has rational equation $Y=mX+b$.
+With $r=x(P+\bar P)$,
+\[
+ X(X+1)(X+4)-(mX+b)^2=(X-x)(X-\bar x)(X-r).
+\]
+For $s=0,1,4$, substituting $X=-s$ gives
+$(x+s)(\bar x+s)(r+s)=(b-ms)^2$. The first two factors have
+nonzero square product in $\Q$, since $x+s$ is respectively $2,3,6$
+times a square in the quadratic field. Thus $r,r+1,r+4$ are rational
+squares. The second test forces $r=0$, hence $b=0$; comparing linear
+coefficients gives $x\bar x=4$. This is exactly
+$\overline{t'}=-3-t'$. The two quartets would require different
+reflections $\bar t=-3-t$ and $\bar t=-5-t$ if $t$ were not rational.
+It follows that $t\in\Q$.
+
+\paragraph{The two square classes.}
+No term is zero: the ratios of differences from a zero index would
+require both $\sqrt2,\sqrt3$ or both $\sqrt{-1},\sqrt2$ in a field
+of degree at most two. After scaling by one coordinate, each entry has
+rational square, hence is rational or a rational multiple of a fixed
+quadratic radical. There are at most two exceptions to the majority
+class. If at most one, take a quartet in that class. Its coordinates
+are projectively rational and all branches give the same image $P$.
+By \eqref{eq:four4}, $dP=nT$ with either $T$ torsion or $|n|\le d$.
+The first test forces equal outside squares, contradicting $v\ne0$.
+
+With two exceptions choose primitive integer representatives $A+iB$
+of the five squares, allowing negative values. Their signed squarefree
+parts are two distinct integers, say $b$ occurring three times, $c$ twice.
+Make $b$ positive by an overall sign. Each prime in either part divides
+the differences of all indices of its class, since $\gcd(A,B)=1$.
+Consequently $b=1$ or $2$, and $c\in\{\pm1,\pm2,\pm3\}$.
+If $B$ is odd, the odd terms are pairwise distinct modulo 8, and each class
+admits just one possible odd residue. Hence there must be exactly two odd
+terms and both classes must be odd. But then among the three even terms
+one is $2\bmod 4$, impossible for either odd part times a square.
+If $B$ is even all terms are odd, so $b=1$. At most two residues occur
+modulo 8, whence $B=0$ or $4\bmod 8$. The former forces $c=1$; the latter
+forces the exceptional indices to be 1 and 3, so $|c|$ divides 2 but
+$c=5\bmod8$. Both are impossible.
+
+\paragraph{A single sign point.}
+The remaining case $v=0$ gives just one rational sign point $P_u$
+with $u_i=\pm1$. Apply \eqref{eq:four4} to the two asymmetric
+quartets, omitting $1$ and $3$. Since $T$ has infinite order,
+$n=d\chi(u)$ forces $h_s=h_{-s}=0$ whenever $\chi(s)=\chi(u)$
+on that quartet. Every five-sign assignment of positive contact must
+therefore have both products opposite to the corresponding products
+for $u$. Multiplying forces $s_1s_3=u_1u_3$. This contradicts
+\eqref{eq:four1} with the opposite choice of pair product.
+Proposition~\ref{prop:fourboundary} follows. \hfill$\square$
+
+Returning to our projection, we have an absolutely irreducible
+$F(x,Z)$ of actual degree $a\le B$ satisfying
+\eqref{eq:projection-room}, a smooth integral point with
+$F_x\ne0$ and $Z\ge H$, and a single orbit of at least three distinct
+zeros of the leading form, all with $xZ\ne0$. The next two sections
+treat the two possible genera.
