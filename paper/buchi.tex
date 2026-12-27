@@ -43,20 +43,20 @@
 \end{center}
 \thispagestyle{plain}
 \begin{abstract}
-Let five integer squares have constant second difference two.
-Unless they are consecutive squares, every root has absolute value
-strictly less than $2^{2^{2^{216}}}$. Thus the least length at which
-there are only finitely many nontrivial integer sequences is
-$M_f(\mathbb Z)=5$. The bound does not show that this finite set is empty.
-Over $\mathbb Q[t]$ and $\mathbb Z[t]$ we prove that five is the sharp
-length for triviality of nonconstant sequences.
-The integer proof separates points on curves of controlled complexity
-from points admitting a prime with suitable vanishing properties.
-Two tools are a construction of small plane models by finite jets
-and an interpolation bound for one projection of a common zero set.
-The integer bound and its finiteness and length consequences have been
-formalized in Lean. A separate appendix examines two arguments in
-Xiao's version~3.
+Let $Y_0,\ldots,Y_4$ be integers whose squares have constant second
+difference two. We prove that unless $Y_i^2=(v+i)^2$ for some integer
+$v$ and all $i$, we have $\max_i |Y_i|<U$, where $U=2^{2^{2^{216}}}$.
+Together with Hensley's four-term family, this gives $M_f(\mathbb{Z})=5$:
+five is the least length for which there are only finitely many
+nontrivial integer sequences. The bound does not rule out exceptions
+at length five, but it implies triviality for all lengths $n\ge 2U+1$.
+Over $\mathbb{Q}[t]$ and $\mathbb{Z}[t]$, five is the least length forcing
+triviality for sequences with at least one nonconstant entry.
+The integer proof uses finite jets to construct small plane models and
+weighted interpolation to bound the number of distinct values of a
+projection of a common zero set. We formalize the integer height bound,
+effective finiteness and the sufficient length bound in Lean 4.35.0.
+A separate appendix examines two arguments in Xiao's version~3.
 \end{abstract}
 \section{Introduction}
 How many consecutive square values force a monic quadratic to be a square?
@@ -229,7 +229,7 @@ first root would force the translation to be $6$ or $-6$. This is
 incompatible with the second square $23^2$. The same example works
 over $\Z[t]$.
 \end{proof}
-The proof uses no numerical height bound. For longer lists, the first
+This proof does not use Theorem~\ref{thm}. For longer lists, the first
 two squares determine the entire quadratic, so a nonconstant list
 cannot have a constant initial window.
 
@@ -265,9 +265,10 @@ a nonzero value to vanish.
 
 \paragraph{Two routes to the threshold five.}
 Corollary~\ref{cor:mf} combines the integer height bound with the
-known four-term family. Theorem~\ref{thm:poly} needs only the
-four-coordinate boundary test in Section~\ref{boundary}, with no
-degree restriction or arithmetic estimate. The polynomial conclusion
+known four-term family. Theorem~\ref{thm:poly} imposes no degree bound.
+The boundary test in Section~\ref{boundary} uses an auxiliary estimate
+$H(P)<105$, but not the external results of Section~\ref{inputs}.
+The polynomial conclusion
 also follows from the single-boundary-point obstruction in
 \href{https://arxiv.org/pdf/2612.33538v1\#page=8}{version~1, Section~2.4};
 here we give a different proof of that obstruction.
@@ -305,8 +306,10 @@ Appendix~\ref{xia} examines the matrix arguments in Xiao's public
 version~3. The proof of Theorem~\ref{thm} does not use these calculations.
 
 \paragraph{Where to enter the formal proof.}
-These files are starting points for reading the argument,
-not a list of all imports. Paths are relative to the Lean archive.
+Paths below are relative to the
+\href{https://github.com/Zhaorui-Wu/buchi-five-squares/tree/58fff7483d929c93237007d250a62405af099713/lean}{Lean source directory}
+at revision \texttt{58fff74}.
+For build instructions and the axiom audit, see page~\pageref{repro}.
 \begin{center}
 \small
 \renewcommand{\arraystretch}{1.09}

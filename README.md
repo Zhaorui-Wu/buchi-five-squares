@@ -4,7 +4,7 @@
 
 [Read the paper (PDF, 61 pages)](paper/buchi.pdf) · [LaTeX source (ZIP)](paper/Buchi-v2-LaTeX.zip) · [Browse LaTeX](paper/buchi.tex)
 
-[Browse the Lean proof](lean/) · [Lean source and build scripts (ZIP)](lean/Buchi-Lean-T3-216-2026-12-27-verified.zip) · [Reproduction guide](lean/REPRODUCE.md) · [Axiom checks](lean/VERIFICATION.txt)
+[Browse the Lean proof](lean/) · [Lean source and build scripts (ZIP)](lean/Buchi-Lean-T3-216-2026-12-27-verified.zip) · [Reproduction guide](lean/REPRODUCE.md) · [Clean build and axiom audit](verification/lean-4.35.0.txt)
 
 Every nontrivial integer Büchi quintuple has all five roots bounded in absolute value by an explicit tower of three powers of two. The height bound, effective finiteness and a sufficient length for triviality have been checked in Lean 4.35.0. **The bound does not show that the exceptional set is empty.** It is far too large for exhaustive search.
 
@@ -29,7 +29,7 @@ $$
 The height bound is unchanged. The paper now follows the formal proof, including the four-coordinate boundary test in §2, the finite-jet arguments in §§3–4 and weighted interpolation in §10.
 
 - **Integer sequences.** The height bound makes the exceptional set effectively finite. Together with Hensley's infinite four-term family, this gives the exact threshold $M_f(\mathbb Z)=5$ for finiteness, not necessarily for the absence of exceptions.
-- **Polynomial sequences.** Five consecutive inputs force triviality over $\mathbb Q[t]$ and $\mathbb Z[t]$ when at least one entry is nonconstant. Four do not suffice. The proof needs no numerical height bound.
+- **Polynomial sequences.** Five consecutive inputs force triviality over $\mathbb Q[t]$ and $\mathbb Z[t]$ when at least one entry is nonconstant. Four do not suffice. The proof imposes no degree bound and does not use the integer height theorem or the external results of §1.3. The [boundary test](paper/s2.tex) in §2.5 uses the auxiliary estimate $H(P)<105$.
 - **Weighted interpolation.** [Theorem 3](paper/s10.tex) bounds the number of distinct projection values even when the fibres have positive dimension. For two or more selected points, the extra degree allowance is $(d-1)t$, independent of the jet order. Here $d$ is the degree of the eliminant and $t$ bounds the weighted degree of the projection.
 
 ## What Lean checks
@@ -42,7 +42,7 @@ Start with the [expanded statements](lean/project11/Project11Audit.lean) to read
 | Exact finite set of nontrivial quintuples | `effective_finiteness` | `finite_exceptions` |
 | Triviality at every length at least $2T_3(216)+1$ | `effective_length` | `length_bound` |
 
-The [selected build output](lean/VERIFICATION.txt) records only `propext`, `Classical.choice` and `Quot.sound` for these six declarations and the 21 separate [appendix checks](lean/s12/README.md). These are Lean build and axiom checks, not an independent kernel replay.
+The [clean build record](verification/lean-4.35.0.txt) reports 2,698 Project 11 modules rebuilt from source with prepared Mathlib objects and no cached Project 11 modules. These six declarations and the 21 [appendix checks](lean/s12/XiaoCheck.lean) use only `propext`, `Classical.choice` and `Quot.sound`. This was a Lean build and axiom audit, not an independent kernel replay. The [earlier incremental build](lean/VERIFICATION.txt) is recorded separately.
 
 The four-term sharpness argument, the polynomial theorem and the sharper degree allowance in Theorem 3 are paper proofs. The [Lean interpolation proof](lean/s10/FixedSelectors.lean) uses a uniform allowance without needing the sharper value.
 

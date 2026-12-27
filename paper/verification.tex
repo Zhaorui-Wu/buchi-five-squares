@@ -32,11 +32,17 @@ The sharper bound $H_0=(d-1)t$ for $N\ge2$ in
 Theorem~\ref{thm:weighted-jets} is proved on paper only.
 
 \paragraph{How to reproduce the build.}
-Use Lean 4.35.0 on Linux, the Project~11 source in Section~\ref{inputs}
-and \href{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679}{Mathlib revision}
-\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
-Following \texttt{REPRODUCE.md}, prepare Mathlib and run from the
-extracted source directory, with the two absolute paths indicated:
+The \href{https://github.com/Zhaorui-Wu/buchi-five-squares/tree/58fff7483d929c93237007d250a62405af099713/lean}{Lean sources},
+\href{https://github.com/Zhaorui-Wu/buchi-five-squares/blob/58fff7483d929c93237007d250a62405af099713/lean/REPRODUCE.md}{build instructions}
+and \href{https://github.com/Zhaorui-Wu/buchi-five-squares/blob/58fff7483d929c93237007d250a62405af099713/verification/lean-4.35.0.txt}{clean build and axiom audit}
+are available in the GitHub repository
+\href{https://github.com/Zhaorui-Wu/buchi-five-squares/tree/58fff7483d929c93237007d250a62405af099713}{\texttt{Zhaorui-Wu/buchi-five-squares}}
+at revision \texttt{58fff74}.
+On Linux, use Lean 4.35.0 and the Project~11 sources in
+Section~\ref{inputs}. Prepare the following
+\href{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679}{Mathlib revision}:
+\begin{center}\small\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.\end{center}
+From the Lean source directory, run the following command with absolute paths:
 \begin{quote}\small
 \verb|bash verify.sh /path/to/mathlib4 /path/to/project11/src 2|
 \end{quote}
