@@ -1,0 +1,54 @@
+Integer Buchi quintuples | Lean 4.35.0 | Clean build and axiom audit
+
+Selected lines from the clean build on 27 December 2026 (UTC).
+The local Lean sources are in lean/ at revision cec1ea789daf2847f50443c62c0688edcf72fb7b.
+For the pinned inputs and build command, see lean/REPRODUCE.md.
+
+Mathlib and its dependencies were prepared in advance. The required
+Project 11 modules were built from source with the compatibility patches
+in lean/. The module counts below refer to Project 11, not Mathlib.
+The final 27 entries are the 21 appendix checks followed by the three
+linked integer results and their three expanded statements. Earlier
+repeated output, progress lines and machine-specific paths are omitted.
+This records a Lean build and axiom audit, not an independent kernel replay.
+
+Build
+-----
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, Project 11 91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14, jobs=32
+Chapter files: 1249 bridge files: 6
+Modules: 2698 lines: 353248 max depth: 219 cached: 0
+Finished: 2698 ready, 0 failures, 0 blocked dependents.
+
+Final axiom checks
+------------------
+Buchi.Xiao.recover_atoms propext, Classical.choice, Quot.sound
+Buchi.Xiao.free_atom_count propext, Classical.choice, Quot.sound
+Buchi.Xiao.Defect.quartet_ratio propext, Classical.choice, Quot.sound
+Buchi.Xiao.Defect.quartet_moments propext, Classical.choice, Quot.sound
+Buchi.Xiao.Defect.omitted_one propext, Classical.choice, Quot.sound
+Buchi.Xiao.Params.corrected_kernel propext, Classical.choice, Quot.sound
+Buchi.Xiao.Params.corrected_rank propext, Classical.choice, Quot.sound
+Buchi.Xiao.Params.corrected_minor propext, Classical.choice, Quot.sound
+Buchi.Xiao.Params.corrected_delete propext, Classical.choice, Quot.sound
+Buchi.Xiao.Params.corrected_integral propext, Classical.choice, Quot.sound
+Buchi.Xiao.Factors.rank_on_atoms propext, Classical.choice, Quot.sound
+Buchi.Xiao.Params.singleton_kernel propext, Classical.choice, Quot.sound
+Buchi.Xiao.Params.singleton_rank propext, Classical.choice, Quot.sound
+Buchi.Xiao.Params.numeric_rank propext, Classical.choice, Quot.sound
+Buchi.Xiao.minor01579 propext, Classical.choice, Quot.sound
+Buchi.Xiao.minor45679 propext, Classical.choice, Quot.sound
+Buchi.Xiao.minor03579 propext, Classical.choice, Quot.sound
+Buchi.Xiao.minor01579_imp propext, Classical.choice, Quot.sound
+Buchi.Xiao.Defect.defect_formula propext, Classical.choice, Quot.sound
+Buchi.Xiao.Defect.numbered propext, Classical.choice, Quot.sound
+Buchi.Xiao.Defect.positive_terms propext, Classical.choice, Quot.sound
+Buchi.integer_height propext, Classical.choice, Quot.sound
+Buchi.effective_finiteness propext, Classical.choice, Quot.sound
+Buchi.effective_length propext, Classical.choice, Quot.sound
+Buchi.Audit.signed_height propext, Classical.choice, Quot.sound
+Buchi.Audit.finite_exceptions propext, Classical.choice, Quot.sound
+Buchi.Audit.length_bound propext, Classical.choice, Quot.sound
+6 main and 21 appendix axiom checks passed
+BUILD AND AUDIT PASSED
+exit=0 at 2026-12-27T05:12:18Z
