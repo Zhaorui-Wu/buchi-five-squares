@@ -64,3 +64,7 @@ The checks compare fixed computations with [recorded outputs](06-controls/REPLAY
 ## Separate appendix
 
 [On the public v3 of Xiao's preprint](05-xiao-public-v3-audit/README.md) examines a matrix argument using exact computations. Neither the height bound nor the finiteness argument depends on this appendix. The computations do not address unpublished revisions.
+
+## Supplementary material
+
+[A finite Euler-operator test for integrality](supplementary/euler-integrality.md) gives a linear criterion and proof for an entire fibre without expanding individual branches. It is independent of the height bound.
